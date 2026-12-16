@@ -22,7 +22,7 @@
     "灰色背景指标（1871:20192）": ".gj-m-metric-tile.gj-m-metric-tile-gray，放在 .gj-m-metric-card 内"
   },
   "valueMap": {
-    "stat": "{\"value\": \"默认 N4_NUM-S 20/30（设计方 2026-10-14 定，Figma 为 N3 24/36）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同组一致；单位 P5_CN-R Text/Primary，间距 4\", \"label\": \"P5_CN-R Text/Secondary；信息图标 icf_system_info 16（Text/Tiatery，热区 44）\", \"tone\": {\"rise\": \"Feedback/error&rise\", \"decline\": \"Feedback/success&decline\", \"empty\": \"「--」Text/Tiatery\"}, \"align\": \"居中（默认）/ .gj-m-metric-left\", \"labelTop\": \"标签写在数值前\"}",
+    "stat": "{\"value\": \"默认 N4_NUM-S 20/30（2026-12-16 核对 Metric_Stat 为 N4）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同组一致；单位 P5_CN-R Text/Primary，间距 4\", \"label\": \"P5_CN-R Text/Secondary；信息图标 icf_system_info 16（Text/Tiatery，热区 44）\", \"tone\": {\"rise\": \"Feedback/error&rise\", \"decline\": \"Feedback/success&decline\", \"empty\": \"「--」Text/Tiatery\"}, \"align\": \"居中（默认）/ .gj-m-metric-left\", \"labelTop\": \"标签写在数值前\"}",
     "grid": "{\"columns\": \"4（默认）/ .gj-m-metric-grid-3\", \"left\": \".gj-m-metric-grid-left（无内边距）\", \"columnGap\": 8}",
     "card": "{\"padding\": 16, \"radius\": \"Radius-LG 12\", \"gap\": 16, \"title\": \"H4-CN-S Text/Primary\", \"desc\": \"P3_CN-R Text/Tiatery，与标题间距 4\"}",
     "trend": "{\"icon\": \"上涨 icf_Arrow_arrow-up-large（Line F087），下跌 icf_Arrow_arrow-down-large（Line F0B9）；持平 icf_Arrow_flat；16\", \"text\": \"H7-CN-S 12/18\", \"flat\": \"文字和横线 Text/Tiatery\"}",
@@ -55,6 +55,7 @@
     "trend": ".gj-m-trend"
   },
   "markup": {
+    "grayTileWithStat": "<div class=\"gj-m-metric-tiles\"><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><div class=\"gj-m-metric gj-m-metric-left gj-m-metric-n6\"><span class=\"gj-m-metric-label\">指标名称</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">12.34</span></span></div></div></div>",
     "stat": "<div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span></span><span class=\"gj-m-metric-label\">指标</span></div>",
     "withUnit": "<div class=\"gj-m-metric gj-m-metric-left gj-m-metric-n3\"><span class=\"gj-m-metric-label\">报销金额（元）</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">3,286.50</span></span></div>",
     "card": "<section class=\"gj-m-metric-card\"><div class=\"gj-m-metric-card-head\"><h3 class=\"gj-m-metric-card-title\">团队业绩</h3><p class=\"gj-m-metric-card-desc\">数据截至 10/14 15:00</p></div><div class=\"gj-m-metric-grid\"><div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span></span><span class=\"gj-m-metric-label\">指标</span></div><div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">12</span></span><span class=\"gj-m-metric-label\">指标</span></div><div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">240</span></span><span class=\"gj-m-metric-label\">指标</span></div><div class=\"gj-m-metric is-rise\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">+3.4</span></span><span class=\"gj-m-metric-label\">指标</span></div></div></section>",
@@ -63,7 +64,8 @@
     "fromPreview_metric_grid_metric_n3": "<div class=\"gj-m-metric-grid\"><div class=\"gj-m-metric-n3\"><div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span><span class=\"gj-m-metric-unit\">万</span></span><span class=\"gj-m-metric-label\">字号 24</span></div></div><div class=\"\"><div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span><span class=\"gj-m-metric-unit\">万</span></span><span class=\"gj-m-metric-label\">字号 20</span></div></div><div class=\"gj-m-metric-n5\"><div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span><span class=\"gj-m-metric-unit\">万</span></span><span class=\"gj-m-metric-label\">字号 18</span></div></div><div class=\"gj-m-metric-n6\"><div class=\"gj-m-metric\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span><span class=\"gj-m-metric-unit\">万</span></span><span class=\"gj-m-metric-label\">字号 16</span></div></div></div>",
     "tiles": "<div class=\"gj-m-metric-tiles\"><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道新增资产</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">318</span><span class=\"gj-m-metric-unit\">万</span></span></div></div>",
     "grid": "<div class=\"gj-m-metric-grid\"><div class=\"gj-m-metric gj-m-metric-n5\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">6</span></span><span class=\"gj-m-metric-label\">拜访次数</span></div><div class=\"gj-m-metric gj-m-metric-n5\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">2</span></span><span class=\"gj-m-metric-label\">活动次数</span></div></div>",
-    "fromPreview_metric_card_tiles": "<section class=\"gj-m-metric-card\" style=\"box-shadow:var(--ds-effect-shadow-small)\"><div class=\"gj-m-metric-card-head\"><h3 class=\"gj-m-metric-card-title\">我的渠道</h3></div><div class=\"gj-m-metric-tiles\"><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道新增资产</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span><span class=\"gj-m-metric-unit\">万元</span><span class=\"gj-m-trend is-rise\" aria-label=\"较上期上涨 21%\"><span aria-hidden=\"true\">21%</span></span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道新增有效户</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">42</span><span class=\"gj-m-metric-unit\">户</span><span class=\"gj-m-trend is-rise\" aria-label=\"较上期上涨 8%\"><span aria-hidden=\"true\">8%</span></span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道新增开户数</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">23</span><span class=\"gj-m-metric-unit\">户</span><span class=\"gj-m-trend is-flat\" aria-label=\"较上期持平\"><span aria-hidden=\"true\">持平</span></span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">名下渠道数</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">8</span><span class=\"gj-m-metric-unit\">个</span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道经营积分</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">1240</span><span class=\"gj-m-metric-unit\">分</span><span class=\"gj-m-trend is-rise\" aria-label=\"较上期上涨 8%\"><span aria-hidden=\"true\">8%</span></span></span></div></div></section>"
+    "fromPreview_metric_card_tiles": "<section class=\"gj-m-metric-card\" style=\"box-shadow:var(--ds-effect-shadow-small)\"><div class=\"gj-m-metric-card-head\"><h3 class=\"gj-m-metric-card-title\">我的渠道</h3></div><div class=\"gj-m-metric-tiles\"><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道新增资产</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">246</span><span class=\"gj-m-metric-unit\">万元</span><span class=\"gj-m-trend is-rise\" aria-label=\"较上期上涨 21%\"><span aria-hidden=\"true\">21%</span></span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道新增有效户</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">42</span><span class=\"gj-m-metric-unit\">户</span><span class=\"gj-m-trend is-rise\" aria-label=\"较上期上涨 8%\"><span aria-hidden=\"true\">8%</span></span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道新增开户数</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">23</span><span class=\"gj-m-metric-unit\">户</span><span class=\"gj-m-trend is-flat\" aria-label=\"较上期持平\"><span aria-hidden=\"true\">持平</span></span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">名下渠道数</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">8</span><span class=\"gj-m-metric-unit\">个</span></span></div><div class=\"gj-m-metric-tile gj-m-metric-tile-gray\"><span class=\"gj-m-metric-label\">银行渠道经营积分</span><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">1240</span><span class=\"gj-m-metric-unit\">分</span><span class=\"gj-m-trend is-rise\" aria-label=\"较上期上涨 8%\"><span aria-hidden=\"true\">8%</span></span></span></div></div></section>",
+    "record": "<div class=\"gj-m-metric-record\"><div class=\"gj-m-metric gj-m-metric-n6\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">157起</span></span><span class=\"gj-m-metric-label\">预计到期收益(元)</span></div><div class=\"gj-m-metric gj-m-metric-n6\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">1.50%或5.00%</span></span><span class=\"gj-m-metric-label\">约定年化</span></div><div class=\"gj-m-metric gj-m-metric-n6\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">182天</span></span><span class=\"gj-m-metric-label\">产品期限</span></div><div class=\"gj-m-metric gj-m-metric-n6\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">89天</span></span><span class=\"gj-m-metric-label\">持有时长</span></div></div>"
   },
   "accessibility": {
     "trend": "趋势加 aria-label（如“较上期上涨 20%”），可见文字 aria-hidden",
@@ -72,9 +74,15 @@
   "composition": {
     "numbers": "金融数字用 GJTypeDisplay 等宽数字；同组单位、精度、口径一致；缺失值“--”",
     "tone": "涨跌色只用于有方向的数据",
-    "tiles": "绩效卡两列 .gj-m-metric-tiles；灰底指标 .gj-m-metric-tile-gray 放在指标卡内"
+    "tiles": "绩效卡两列 .gj-m-metric-tiles；灰底指标 .gj-m-metric-tile-gray 放在指标卡内",
+    "comparison": "主要指标 .gj-m-metric-n4，对比指标可选 .gj-m-metric-n6，混合字号居中试排用 alignRows"
   },
-  "pageRules": {},
+  "pageRules": {
+    "PR-015": "缺失日期或数值显示 --，缺失涨跌中性，零值保留 0。无基准不造对比。无权限按业务隐藏或禁用，不适用按口径处理。无图表数据、筛选无结果在受影响区域展示空态。",
+    "PR-019": "独立金融数字和产品代码优先 GJTypeDisplay。普通日期、时间及叙述内数量跟随系统正文，日期默认常规字重。组件已规定时优先遵循。",
+    "PR-021": "页面、卡片、分组、记录逐级区分。总览核心数字最突出，主要指标次之，基准等对比数字至少低一级。附属数据与字段协调，单位可弱化。GJTypeDisplay 强调数字统一绑定对应 NUM-S 字重 700，常规 400 和中等 500 保留。中文半粗体沿用 600。",
+    "PR-024": "按内容、权重和空间分列。数值行、字段名行分别对齐，列内方向一致。常规组统一对齐，紧凑业务行末列可靠右。长金额、区间、百分比与中文单位先试排，优先重分宽度或减列，保留单位及精度，不截断、不擅自换算。"
+  },
   "pending": {
     "MT-M-002": "上涨 / 下跌箭头图标不在图标库，暂不处理"
   },
@@ -105,7 +113,7 @@
       "params": "items：[{label, num, unit, gray, empty, trend(metric.trend HTML)}]"
     },
     "grid": {
-      "tpl": "<div class=\"gj-m-metric-grid{{#n3}} gj-m-metric-grid-3{{/n3}}{{#left}} gj-m-metric-grid-left{{/left}}\">{{#items}}<div class=\"gj-m-metric {{#size}}gj-m-metric-{{size}}{{/size}}{{^size}}gj-m-metric-n5{{/size}}{{#tone}} is-{{tone}}{{/tone}}\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">{{{num}}}</span></span><span class=\"gj-m-metric-label\">{{label}}</span></div>{{/items}}</div>",
+      "tpl": "<div class=\"gj-m-metric-grid{{#n3}} gj-m-metric-grid-3{{/n3}}{{#left}} gj-m-metric-grid-left{{/left}}\"{{#alignRows}} data-align-rows{{/alignRows}}>{{#items}}<div class=\"gj-m-metric {{#size}}gj-m-metric-{{size}}{{/size}}{{^size}}gj-m-metric-n5{{/size}}{{#tone}} is-{{tone}}{{/tone}}\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">{{{num}}}</span></span><span class=\"gj-m-metric-label\">{{label}}</span></div>{{/items}}</div>",
       "example": {
         "items": [
           {
@@ -118,7 +126,31 @@
           }
         ]
       },
-      "params": "n3：三列；left：左对齐（卡片内数据行）；size：数字字号 n3 / n4 / n5（默认）/ n6；items：[{num(HTML), label, tone(rise / decline / empty)}]"
+      "params": "n3：三列；left：左对齐（卡片内数据行）；size：数字字号 n3 / n4 / n5（默认）/ n6；items：[{num(HTML), label, tone(rise / decline / empty)}]。混合字号的居中组可用 alignRows:true 共用行轨道。"
+    },
+    "record": {
+      "tpl": "<div class=\"gj-m-metric-record\">{{#items}}<div class=\"gj-m-metric gj-m-metric-n6{{#missing}} is-empty{{/missing}}\"><span class=\"gj-m-metric-value\"><span class=\"gj-m-metric-num\">{{#missing}}--{{/missing}}{{^missing}}{{num}}{{/missing}}</span></span><span class=\"gj-m-metric-label\">{{label}}</span></div>{{/items}}</div>",
+      "example": {
+        "items": [
+          {
+            "num": "157起",
+            "label": "预计到期收益(元)"
+          },
+          {
+            "num": "1.50%或5.00%",
+            "label": "约定年化"
+          },
+          {
+            "num": "182天",
+            "label": "产品期限"
+          },
+          {
+            "num": "89天",
+            "label": "持有时长"
+          }
+        ]
+      },
+      "params": "紧凑记录，按可用宽度减少列数。缺失传 missing=true，保留 0。"
     }
   }
 }

@@ -5,7 +5,40 @@
   "source": {
     "page": "161:7811",
     "set": "161:7826",
-    "readOnly": true
+    "readOnly": true,
+    "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+    "components": {
+      "skeleton": {
+        "nodeId": "161:7826",
+        "name": "skeleton",
+        "componentSetKey": "6df65dd95d54128590767fcb33ea91e301d0da85",
+        "defaultVariantId": "161:7825",
+        "variants": [
+          {
+            "nodeId": "161:7825",
+            "componentKey": "c1ea37262e468493af5141ca5809f81dd979f337",
+            "properties": {
+              "Property 1": "Text"
+            }
+          },
+          {
+            "nodeId": "161:7827",
+            "componentKey": "d6cd35f533dc1ddaba27b817456db8dd55dd86d7",
+            "properties": {
+              "Property 1": "Image"
+            }
+          },
+          {
+            "nodeId": "161:7832",
+            "componentKey": "f25eb56797505dc4319ad846f92d09b96dd8e328",
+            "properties": {
+              "Property 1": "avatar"
+            }
+          }
+        ]
+      }
+    },
+    "keyRegisteredAt": "2026-11-11"
   },
   "prototypeOnly": true,
   "types": [

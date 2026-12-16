@@ -42,7 +42,11 @@ for s in read('styles.json').get('gridStyles',[]):
 for width in [320,375,450,600,960]:
  root=min(width/3.75,120)
  assert abs(float(p['dimension']['Interval/space-16']['cssValue'][:-3])*root-16*min(width/375,1.2))<1e-8
+line_heights = {}
 for s in read('typography.json')['textStyles']:
+ family_size = (s['fontFamily'], s['fontSize']['value'])
+ line_height = s['lineHeight']['value']
+ assert line_heights.setdefault(family_size, line_height) == line_height, (family_size, s['name'])
  t=p['typography']['styles'][s['name']]
  assert t['source']==s['source']
  assert abs(float(t['cssDeclarations']['font-size'][:-3])*100-s['fontSize']['value'])<1e-8

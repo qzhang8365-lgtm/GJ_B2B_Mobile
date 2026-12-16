@@ -9,7 +9,19 @@
     "usage": "997:73",
     "full": "994:934",
     "extractedAt": "2026-10-09",
-    "readOnly": true
+    "readOnly": true,
+    "relatedComponents": {
+      "footer bar": {
+        "nodeId": "226:5206",
+        "componentKey": "4e5a45d6093601c4ce5cf70fc7381a022fab18ba",
+        "role": "系统手势条，用于预览示例"
+      },
+      "tabBar_comp": {
+        "nodeId": "994:934",
+        "componentKey": "4c9723d7c790b45821afc72b3a65b349cdf89de8",
+        "role": "带手势区的完整导航示例"
+      }
+    }
   },
   "prototypeOnly": true,
   "variants": [
@@ -23,7 +35,8 @@
             "Icon": "true",
             "Badge": "false",
             "Title": "true"
-          }
+          },
+          "componentKey": "579570ec29cbe6de93c820773c78d526bff88964"
         },
         {
           "id": "58:569",
@@ -32,7 +45,8 @@
             "Icon": "true",
             "Badge": "true",
             "Title": "true"
-          }
+          },
+          "componentKey": "06b6ddba70e1333a94332f9bf96d54e68528ab35"
         },
         {
           "id": "58:574",
@@ -41,7 +55,8 @@
             "Icon": "true",
             "Badge": "false",
             "Title": "true"
-          }
+          },
+          "componentKey": "6f2bcaff817219dbd960b5d0e5267e9ed751207e"
         },
         {
           "id": "58:578",
@@ -50,7 +65,8 @@
             "Icon": "true",
             "Badge": "true",
             "Title": "true"
-          }
+          },
+          "componentKey": "bd2d83086cec9bfd8ee581d8c0003f9e01de25f2"
         },
         {
           "id": "58:583",
@@ -59,7 +75,8 @@
             "Icon": "false",
             "Badge": "false",
             "Title": "true"
-          }
+          },
+          "componentKey": "173a8201d3e6bc0719c356e5443172b2373d9c63"
         },
         {
           "id": "58:586",
@@ -68,7 +85,8 @@
             "Icon": "false",
             "Badge": "true",
             "Title": "true"
-          }
+          },
+          "componentKey": "d535814894bec9261fa27ef4e688662853e28b8c"
         },
         {
           "id": "58:590",
@@ -77,7 +95,8 @@
             "Icon": "false",
             "Badge": "false",
             "Title": "true"
-          }
+          },
+          "componentKey": "4311f09acffd477a8b61549fe391ed42342ecec5"
         },
         {
           "id": "58:593",
@@ -86,42 +105,85 @@
             "Icon": "false",
             "Badge": "true",
             "Title": "true"
-          }
+          },
+          "componentKey": "6a351edc6a9c3fb165b602f04c778da1328240d2"
         },
         {
           "id": "58:597",
           "properties": {
             "Active": "true",
-            "Icon": "false",
+            "Icon": "true",
             "Badge": "false",
             "Title": "false"
-          }
+          },
+          "componentKey": "73c6d3251ffdf742c14df1fbb5194f5fd2fa69c1"
         },
         {
           "id": "58:600",
           "properties": {
             "Active": "true",
-            "Icon": "false",
+            "Icon": "true",
             "Badge": "true",
             "Title": "false"
-          }
+          },
+          "componentKey": "c4e103ccf735aca56f66e4130de51cdd87503de8"
         },
         {
           "id": "58:604",
           "properties": {
             "Active": "false",
-            "Icon": "false",
+            "Icon": "true",
             "Badge": "false",
             "Title": "false"
-          }
+          },
+          "componentKey": "7a55bfea5f1df7b0f7825c3206e2aa32b8e2250f"
         },
         {
           "id": "58:607",
           "properties": {
             "Active": "false",
-            "Icon": "false",
+            "Icon": "true",
             "Badge": "true",
             "Title": "false"
+          },
+          "componentKey": "0d450b548b3feab430d2c70ff86157cefa469ee6"
+        }
+      ],
+      "componentSetKey": "d44c764a6180b12e580255ad4af6913edbeee194",
+      "defaultVariantId": "58:565",
+      "defaultInstanceSwaps": [
+        {
+          "property": "TabBarIcon#93:0",
+          "boundComponent": {
+            "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+            "nodeId": "1592:12338",
+            "name": "icf_user_user",
+            "componentKey": "b26af6fb806b1fd42648d87820a16434a3763695",
+            "remote": false
+          },
+          "libraryComponent": {
+            "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+            "nodeId": "2399:65",
+            "componentKey": "5452dcba378390dc5bf75f7b123d53ee02028f96",
+            "name": "icf_user_user",
+            "matchedBy": "General manifest 规范图标名精确匹配"
+          }
+        },
+        {
+          "property": "TabBarIcon_active#1595:94",
+          "boundComponent": {
+            "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+            "nodeId": "1592:12336",
+            "name": "icf_user_user-fill",
+            "componentKey": "61fc9121effa6499ef620f6a29d1d6244b2779d4",
+            "remote": false
+          },
+          "libraryComponent": {
+            "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+            "nodeId": "4026:10350",
+            "componentKey": "dd32db1104358a41ad60ec9fe6ef5be036ed6d0c",
+            "name": "icf_user_user-fill",
+            "matchedBy": "General manifest 规范图标名精确匹配"
           }
         }
       ]
@@ -133,21 +195,26 @@
           "id": "58:612",
           "properties": {
             "Content": "icon+text"
-          }
+          },
+          "componentKey": "bd6c25748f5c14a960d037281750a2e1e7292b9a"
         },
         {
           "id": "58:617",
           "properties": {
             "Content": "text"
-          }
+          },
+          "componentKey": "c050523e6edc2afdef028ce326fcb78b7c51b9c6"
         },
         {
           "id": "58:622",
           "properties": {
             "Content": "icon"
-          }
+          },
+          "componentKey": "1835fb4bdcfc73a8aa549e6850bd7b280c59fb6c"
         }
-      ]
+      ],
+      "componentSetKey": "0ee4fe4cab4fc9786cea80610376104cf6c3d809",
+      "defaultVariantId": "58:612"
     }
   ],
   "layout": {

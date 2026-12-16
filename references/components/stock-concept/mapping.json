@@ -1,0 +1,101 @@
+{
+  "$schema": "gj-design-skill/mobile-component-mapping/v2",
+  "component": "stock-concept",
+  "prototypeClass": "gj-m-stock-concept",
+  "pending": [],
+  "tokenMap": {
+    "tint": "--ds-background-bt-r* / --ds-background-bt-g*",
+    "neutral": "--ds-background-tiatery",
+    "outline": "--ds-feedback-error-rise / --ds-feedback-success-decline / --ds-text-tiatery",
+    "rate": "N7_NUM-S 字号和字重，紧凑行高 16，涨红跌绿"
+  },
+  "composition": {
+    "use": "依次引入 gj-m-templates.js、gj-m-markup.js、gj-m-stock-concept.js。调用 GJStockConcept.mount(host, items, options)，输入见 schema.json。静态生成先用 model 转换为模板参数。"
+  },
+  "accessibility": {
+    "select": "按钮支持键盘和 aria-pressed，默认单选，再次选择取消。纯展示无按钮。"
+  },
+  "templates": {
+    "group": {
+      "tpl": "<div class=\"gj-m-stock-concept\" role=\"group\" aria-label=\"股票概念\">{{#cells}}<{{#selectable}}button type=\"button\" aria-pressed=\"{{pressed}}\"{{/selectable}}{{^selectable}}div{{/selectable}} class=\"gj-m-stock-concept-cell\" data-id=\"{{id}}\" data-direction=\"{{direction}}\" style=\"--gj-weight:{{weight}};{{#tint}}--gj-tint:var(--ds-background-bt-{{tint}}){{/tint}}\"><span class=\"gj-m-stock-concept-name\">{{name}} <span class=\"gj-m-stock-concept-count\">{{count}}只</span></span>{{#rate}}<span class=\"gj-m-stock-concept-rate\">{{rate}}</span>{{/rate}}</{{#selectable}}button{{/selectable}}{{^selectable}}div{{/selectable}}>{{/cells}}</div>",
+      "example": {
+        "selectable": true,
+        "cells": [
+          {
+            "id": "C",
+            "name": "C",
+            "count": 3,
+            "rate": "+6%",
+            "direction": "rise",
+            "weight": 3.333333333333333,
+            "tint": "r10",
+            "pressed": false
+          },
+          {
+            "id": "A",
+            "name": "A",
+            "count": 3,
+            "rate": "+3%",
+            "direction": "rise",
+            "weight": 1.6666666666666665,
+            "tint": "r5",
+            "pressed": false
+          },
+          {
+            "id": "D",
+            "name": "D",
+            "count": 3,
+            "rate": "0%",
+            "direction": "flat",
+            "weight": 0,
+            "tint": "",
+            "pressed": false
+          },
+          {
+            "id": "B",
+            "name": "B",
+            "count": 3,
+            "rate": "-9%",
+            "direction": "decline",
+            "weight": 5,
+            "tint": "g15",
+            "pressed": true
+          },
+          {
+            "id": "E",
+            "name": "E",
+            "count": 3,
+            "rate": "--",
+            "direction": "missing",
+            "weight": 0,
+            "tint": "",
+            "pressed": false
+          },
+          {
+            "id": "rest",
+            "name": "其他",
+            "count": 5,
+            "rate": "",
+            "direction": "summary",
+            "weight": 0,
+            "tint": "",
+            "pressed": false
+          }
+        ]
+      }
+    }
+  },
+  "markup": {
+    "group": "<div class=\"gj-m-stock-concept\" role=\"group\" aria-label=\"股票概念\"><button type=\"button\" aria-pressed=\"false\" class=\"gj-m-stock-concept-cell\" data-id=\"C\" data-direction=\"rise\" style=\"--gj-weight:3.333333333333333;--gj-tint:var(--ds-background-bt-r10)\"><span class=\"gj-m-stock-concept-name\">C <span class=\"gj-m-stock-concept-count\">3只</span></span><span class=\"gj-m-stock-concept-rate\">+6%</span></button><button type=\"button\" aria-pressed=\"false\" class=\"gj-m-stock-concept-cell\" data-id=\"A\" data-direction=\"rise\" style=\"--gj-weight:1.6666666666666665;--gj-tint:var(--ds-background-bt-r5)\"><span class=\"gj-m-stock-concept-name\">A <span class=\"gj-m-stock-concept-count\">3只</span></span><span class=\"gj-m-stock-concept-rate\">+3%</span></button><button type=\"button\" aria-pressed=\"false\" class=\"gj-m-stock-concept-cell\" data-id=\"D\" data-direction=\"flat\" style=\"--gj-weight:0;\"><span class=\"gj-m-stock-concept-name\">D <span class=\"gj-m-stock-concept-count\">3只</span></span><span class=\"gj-m-stock-concept-rate\">0%</span></button><button type=\"button\" aria-pressed=\"true\" class=\"gj-m-stock-concept-cell\" data-id=\"B\" data-direction=\"decline\" style=\"--gj-weight:5;--gj-tint:var(--ds-background-bt-g15)\"><span class=\"gj-m-stock-concept-name\">B <span class=\"gj-m-stock-concept-count\">3只</span></span><span class=\"gj-m-stock-concept-rate\">-9%</span></button><button type=\"button\" aria-pressed=\"false\" class=\"gj-m-stock-concept-cell\" data-id=\"E\" data-direction=\"missing\" style=\"--gj-weight:0;\"><span class=\"gj-m-stock-concept-name\">E <span class=\"gj-m-stock-concept-count\">3只</span></span><span class=\"gj-m-stock-concept-rate\">--</span></button><button type=\"button\" aria-pressed=\"false\" class=\"gj-m-stock-concept-cell\" data-id=\"rest\" data-direction=\"summary\" style=\"--gj-weight:0;\"><span class=\"gj-m-stock-concept-name\">其他 <span class=\"gj-m-stock-concept-count\">5只</span></span></button></div>"
+  },
+  "figmaComponent": "Stock_concept 2380:11219",
+  "propertyMap": {
+    "Direction": "data-direction",
+    "Selected": "aria-pressed",
+    "名称与只数": "name + count + 只",
+    "涨跌幅": "change（百分数）"
+  },
+  "pageRules": {
+    "PR-040": "股票概念分布按涨跌排序、按幅度分配剩余面积。上涨和下跌分别按涨幅、跌幅从大到小排名，同幅同色。每组按去重名次依次映射深、中、浅三档，首名最深。平盘、缺失及汇总不参与排名。"
+  }
+}

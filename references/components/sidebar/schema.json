@@ -15,7 +15,54 @@
       "usage": "974:1066"
     },
     "extractedAt": "2026-10-12（同日复核：间距调整）",
-    "readOnly": true
+    "readOnly": true,
+    "components": {
+      "item": {
+        "nodeId": "196:9221",
+        "name": "sidebar-item/item_button",
+        "componentSetKey": "d51859e284f5402d242c9668080072bc93441242",
+        "defaultVariantId": "196:9220",
+        "defaultInstanceSwaps": [
+          {
+            "property": "icon#196:4",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:2120",
+              "name": "icf_AI_classify-2-ai-line",
+              "componentKey": "42fb8ae1a2426406e4f6a5a878014e65f1f2c2be",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "4046:10344",
+              "componentKey": "85ab70c055d68ea8697b8ca238abd437d045e2a3",
+              "name": "icf_AI_classify-2-ai-line",
+              "matchedBy": "General manifest 规范图标名精确匹配"
+            }
+          }
+        ]
+      },
+      "list": {
+        "nodeId": "1118:8267",
+        "name": "sidebar-item/list",
+        "componentKey": "6cb76bf7ab66e9474671f76bd1ff7e172eeae505"
+      },
+      "sectionTitle": {
+        "nodeId": "1704:1090",
+        "name": "sidebar-item/item_button_title",
+        "componentKey": "dba8be5e7d7c554405b8f9f40b1756eb741cee9d"
+      },
+      "brand": {
+        "nodeId": "1118:8271",
+        "name": "sidebar-item/system_Logo",
+        "componentKey": "66c6e20d97c0e3817cdae335ebed7c62ae56f802"
+      },
+      "sidebar": {
+        "nodeId": "1124:8626",
+        "name": "Sidebar",
+        "componentKey": "37326a86d7478fb10f2777218df3265cb3daf821"
+      }
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -42,6 +89,140 @@
     "props": [
       "icon",
       "title"
+    ],
+    "entries": [
+      {
+        "id": "196:9220",
+        "setNodeId": "196:9221",
+        "componentKey": "48314b5d3bb1e1194cb74ec554019988408ffd24",
+        "properties": {
+          "active": "false",
+          "badge": "true",
+          "count": "false",
+          "state": "Default"
+        }
+      },
+      {
+        "id": "1118:8114",
+        "setNodeId": "196:9221",
+        "componentKey": "fdd6f2e8a24245a0c14672880b0358b83dae6f01",
+        "properties": {
+          "active": "false",
+          "badge": "true",
+          "count": "false",
+          "state": "pressed"
+        }
+      },
+      {
+        "id": "196:9222",
+        "setNodeId": "196:9221",
+        "componentKey": "5dd29e22ad23709184d5c2bd9de5af9fcd45e6ca",
+        "properties": {
+          "active": "true",
+          "badge": "true",
+          "count": "false",
+          "state": "Default"
+        }
+      },
+      {
+        "id": "1118:8118",
+        "setNodeId": "196:9221",
+        "componentKey": "981c00c0a60b7f139a02429400052ece8118ff43",
+        "properties": {
+          "active": "true",
+          "badge": "true",
+          "count": "false",
+          "state": "pressed"
+        }
+      },
+      {
+        "id": "196:9219",
+        "setNodeId": "196:9221",
+        "componentKey": "92e77a14d65a91d2c4bdab2cbffa8120110a5e98",
+        "properties": {
+          "active": "false",
+          "badge": "true",
+          "count": "true",
+          "state": "Default"
+        }
+      },
+      {
+        "id": "1118:8122",
+        "setNodeId": "196:9221",
+        "componentKey": "0930cf9e241c52b883deddd7e7835cbb7de466d7",
+        "properties": {
+          "active": "false",
+          "badge": "true",
+          "count": "true",
+          "state": "pressed"
+        }
+      },
+      {
+        "id": "196:9229",
+        "setNodeId": "196:9221",
+        "componentKey": "3ccebd9054bc33719dff2d294c83a0b68ff5fc0d",
+        "properties": {
+          "active": "true",
+          "badge": "true",
+          "count": "true",
+          "state": "Default"
+        }
+      },
+      {
+        "id": "1118:8126",
+        "setNodeId": "196:9221",
+        "componentKey": "38ceca79547d01d821fd2302bdfcb77bca6bf690",
+        "properties": {
+          "active": "true",
+          "badge": "true",
+          "count": "true",
+          "state": "pressed"
+        }
+      },
+      {
+        "id": "196:9218",
+        "setNodeId": "196:9221",
+        "componentKey": "715b3347b2ca6f7e84fac1fd3fe3b5d4d129e72b",
+        "properties": {
+          "active": "false",
+          "badge": "false",
+          "count": "false",
+          "state": "Default"
+        }
+      },
+      {
+        "id": "1118:8130",
+        "setNodeId": "196:9221",
+        "componentKey": "7f6e548b4f26a8d0e7993262f4dfcab98a97ac79",
+        "properties": {
+          "active": "false",
+          "badge": "false",
+          "count": "false",
+          "state": "pressed"
+        }
+      },
+      {
+        "id": "196:9226",
+        "setNodeId": "196:9221",
+        "componentKey": "ce03c1094114c96d1eab5a4ef39d45a97108523f",
+        "properties": {
+          "active": "true",
+          "badge": "false",
+          "count": "false",
+          "state": "Default"
+        }
+      },
+      {
+        "id": "1118:8133",
+        "setNodeId": "196:9221",
+        "componentKey": "7a481b9112d860fe419cff2d32df5c5d79dfc1e8",
+        "properties": {
+          "active": "true",
+          "badge": "false",
+          "count": "false",
+          "state": "pressed"
+        }
+      }
     ]
   },
   "nav": {

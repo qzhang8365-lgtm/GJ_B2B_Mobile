@@ -174,7 +174,9 @@
       "pageRules": [
         "PR-005",
         "PR-012",
-        "PR-030"
+        "PR-027",
+        "PR-030",
+        "PR-038"
       ]
     },
     {
@@ -236,7 +238,6 @@
         "pending": [
           "GN-M-001（待确认）：1680:7538 写“最长标题不超过 6 字，超出省略”；设计方建议 4 字以内、优先精简或减少列数。",
           "GN-M-002（待确认）：1683:287、1683:373 仍是分割线说明文案。",
-          "GN-M-003（待确认）：未提供按压、禁用、加载状态变体。",
           "GN-M-004（待确认）：5 列时列宽 75、左右内边距 16，可用宽 43 小于四字 48。"
         ],
         "note": "六个变体已提取并提供375预览；320小屏、键盘分页及点击反馈已核对。触屏手势尚需真机验证。"
@@ -323,7 +324,10 @@
       "pageRules": [
         "PR-001",
         "PR-002",
-        "PR-013"
+        "PR-006",
+        "PR-010",
+        "PR-013",
+        "PR-023"
       ]
     },
     {
@@ -430,6 +434,25 @@
       ]
     },
     {
+      "id": "tooltip",
+      "name": "工具提示 Tooltip",
+      "dir": "tooltip/",
+      "figma": "页面 1936:24759，母版 1936:24766",
+      "references": "references/components/tooltip/schema.json",
+      "status": {
+        "extracted": true,
+        "foundation": true,
+        "published": false,
+        "pending": [],
+        "previewVerified": true
+      },
+      "scenes": [
+        "工具提示"
+      ],
+      "foundationClass": ".gj-m-tooltip",
+      "preview": "preview/tooltip/index.html"
+    },
+    {
       "id": "keyboard",
       "name": "键盘 Keyboard",
       "dir": "keyboard/",
@@ -497,7 +520,8 @@
       ],
       "notFor": "2–3 个选项 → radio；日期 → datepicker",
       "pageRules": [
-        "PR-018"
+        "PR-018",
+        "PR-021"
       ]
     },
     {
@@ -786,6 +810,7 @@
     {
       "id": "markdown",
       "name": "Markdown 文章 Markdown Article",
+      "category": "数据展示组件",
       "dir": "markdown/",
       "figma": "1097:8 Markdown 内容组件，1098:8027 Markdown / Article",
       "foundationClass": ".gj-m-markdown / .gj-m-markdown-article",
@@ -883,7 +908,11 @@
         "二次确认",
         "操作结果"
       ],
-      "notFor": "轻量结果反馈 → notice（toast）"
+      "notFor": "轻量结果反馈 → notice（toast）",
+      "pageRules": [
+        "PR-021",
+        "PR-032"
+      ]
     },
     {
       "id": "notice",
@@ -1108,7 +1137,13 @@
         "统计数字",
         "涨跌"
       ],
-      "notFor": "多组数据趋势 → chart"
+      "notFor": "多组数据趋势 → chart",
+      "pageRules": [
+        "PR-015",
+        "PR-019",
+        "PR-021",
+        "PR-024"
+      ]
     },
     {
       "id": "table",
@@ -1160,8 +1195,11 @@
         "PR-005",
         "PR-007",
         "PR-011",
+        "PR-015",
         "PR-020",
-        "PR-032"
+        "PR-027",
+        "PR-032",
+        "PR-038"
       ]
     },
     {
@@ -1191,8 +1229,10 @@
       "pageRules": [
         "PR-007",
         "PR-008",
+        "PR-013",
         "PR-016",
         "PR-017",
+        "PR-021",
         "PR-026",
         "PR-027",
         "PR-028",
@@ -1217,9 +1257,7 @@
         "partial": "坐标轴、图例",
         "pending": [
           "CH-M-001（部分修复）：命名：坐标轴单元已改 `chart_item/y_axis`、`chart_item/x_axis`（2026-10-1",
-          "LG-M-003（待确认）：环形图、饼图、分段进度条仍在用旧的 `1.Chart / Legend`（style=block, with data）",
-          "ID-M-001（待确认）：indicator 未做成变体（无 Series=Single/Multiple 属性），固定两个节点；节点用 Fram",
-          "TY-M-001（待确认）：曲线、横向正负柱、柱状百分比、环状进度、词云在移动端 Figma 暂无组件；其余类型只有旧版 `1.Chart / …`"
+          "LG-M-003（待确认）：环形图、饼图、分段进度条仍在用旧的 `1.Chart / Legend`（style=block, with data）"
         ],
         "previewVerified": true,
         "previewVerifiedNote": "2026-10-16：375 / 320 两档逐个示例检查无横向溢出、无脚本错误。"
@@ -1236,7 +1274,38 @@
       "pageRules": [
         "PR-003",
         "PR-004",
-        "PR-022"
+        "PR-015",
+        "PR-022",
+        "PR-033",
+        "PR-034",
+        "PR-036"
+      ]
+    },
+    {
+      "id": "stock-concept",
+      "name": "股票概念色块 Stock Concept",
+      "category": "数据展示组件",
+      "dir": "stock-concept/",
+      "preview": "preview/stock-concept/index.html",
+      "foundationClass": ".gj-m-stock-concept",
+      "status": {
+        "extracted": true,
+        "foundation": true,
+        "published": true,
+        "prototypeOnly": true,
+        "previewVerified": false,
+        "pending": []
+      },
+      "scenes": [
+        "股票概念",
+        "板块涨跌",
+        "概念分布",
+        "概念色块",
+        "概念热力图"
+      ],
+      "notFor": "时间趋势、普通占比 → chart",
+      "pageRules": [
+        "PR-040"
       ]
     },
     {

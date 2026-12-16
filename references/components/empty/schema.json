@@ -8,7 +8,212 @@
     "set": "161:5439",
     "illustrations": "612:25",
     "readOnly": true,
-    "chart": "1063:160 type=no chart"
+    "chart": "1063:160 type=no chart",
+    "pageNodeId": "161:5438",
+    "keyRegisteredAt": "2026-12-10",
+    "components": {
+      "Empty": {
+        "nodeId": "161:5439",
+        "name": "Empty",
+        "componentSetKey": "7afd58d7e7a41363214d47b13c24e177db10b913",
+        "defaultVariantId": "1849:71",
+        "variants": [
+          {
+            "nodeId": "1849:71",
+            "name": "Type=text, Text=true, button=false",
+            "componentKey": "1a3c4fa016d1205f30a8cc889a480b222845b4bc",
+            "properties": {
+              "Type": "text",
+              "Text": "true",
+              "button": "false"
+            }
+          },
+          {
+            "nodeId": "1849:74",
+            "name": "Type=text, Text=true, button=true",
+            "componentKey": "49e8cc3e6fb296913a021dc068444a9a89165055",
+            "properties": {
+              "Type": "text",
+              "Text": "true",
+              "button": "true"
+            }
+          },
+          {
+            "nodeId": "161:5447",
+            "name": "Type=empty, Text=true, button=false",
+            "componentKey": "a3525aa58cd89f802101cd82010e05a0a1a15483",
+            "properties": {
+              "Type": "empty",
+              "Text": "true",
+              "button": "false"
+            }
+          },
+          {
+            "nodeId": "1037:12453",
+            "name": "Type=empty, Text=true, button=true",
+            "componentKey": "df9c24baf321558efe18643a7d328cc474017927",
+            "properties": {
+              "Type": "empty",
+              "Text": "true",
+              "button": "true"
+            }
+          },
+          {
+            "nodeId": "1849:79",
+            "name": "Type=search, Text=true, button=false",
+            "componentKey": "453581648893e6cf1078796fcb38fe95c5abf220",
+            "properties": {
+              "Type": "search",
+              "Text": "true",
+              "button": "false"
+            }
+          },
+          {
+            "nodeId": "1849:82",
+            "name": "Type=search, Text=true, button=true",
+            "componentKey": "6db6441c759f76ee9097ab3e780fe783f86dd5e4",
+            "properties": {
+              "Type": "search",
+              "Text": "true",
+              "button": "true"
+            }
+          },
+          {
+            "nodeId": "1849:87",
+            "name": "Type=network, Text=true, button=false",
+            "componentKey": "45927d92fba54132a35d3c9720b7f87824b7ce55",
+            "properties": {
+              "Type": "network",
+              "Text": "true",
+              "button": "false"
+            }
+          },
+          {
+            "nodeId": "1849:90",
+            "name": "Type=network, Text=true, button=true",
+            "componentKey": "dd54ca8f36857102ad857bd40c00eeccb446a1e2",
+            "properties": {
+              "Type": "network",
+              "Text": "true",
+              "button": "true"
+            }
+          },
+          {
+            "nodeId": "1849:95",
+            "name": "Type=permission, Text=true, button=false",
+            "componentKey": "6df4d377cd33d0f0d346b2045325582e6280fa79",
+            "properties": {
+              "Type": "permission",
+              "Text": "true",
+              "button": "false"
+            }
+          },
+          {
+            "nodeId": "1849:98",
+            "name": "Type=permission, Text=true, button=true",
+            "componentKey": "97a6a5959bb5266472ab683bad9f921d950a5011",
+            "properties": {
+              "Type": "permission",
+              "Text": "true",
+              "button": "true"
+            }
+          },
+          {
+            "nodeId": "1849:103",
+            "name": "Type=error, Text=true, button=false",
+            "componentKey": "95ae67147d8c8170dbcfdc325cf58325d6370e0e",
+            "properties": {
+              "Type": "error",
+              "Text": "true",
+              "button": "false"
+            }
+          },
+          {
+            "nodeId": "1849:106",
+            "name": "Type=error, Text=true, button=true",
+            "componentKey": "d88297d95b6d32604e6d2401905f2044dd9a003a",
+            "properties": {
+              "Type": "error",
+              "Text": "true",
+              "button": "true"
+            }
+          },
+          {
+            "nodeId": "161:5547",
+            "name": "Type=empty, Text=fasle, button=false",
+            "componentKey": "eb06a3dd17bb37ecb12288ee1eb11e107e2a3a4d",
+            "properties": {
+              "Type": "empty",
+              "Text": "fasle",
+              "button": "false"
+            }
+          }
+        ]
+      },
+      "Item/Placeholder_Img": {
+        "nodeId": "612:25",
+        "name": "Item/Placeholder_Img",
+        "componentSetKey": "6c071e1011f3ab413daf70953f75f901507f6da6",
+        "defaultVariantId": "612:26",
+        "variants": [
+          {
+            "nodeId": "612:26",
+            "name": "type=Empty",
+            "componentKey": "521a407836caf8a5cf0859c5427ae10d6f7d7907",
+            "properties": {
+              "type": "Empty"
+            }
+          },
+          {
+            "nodeId": "612:38",
+            "name": "type=notfound",
+            "componentKey": "b6c0d0b85d267fb2c948869c9199b8bc66e9c3ee",
+            "properties": {
+              "type": "notfound"
+            }
+          },
+          {
+            "nodeId": "612:59",
+            "name": "type=disconnected",
+            "componentKey": "c4671d02a0b044cae4041e61b9a629eb5fce5d83",
+            "properties": {
+              "type": "disconnected"
+            }
+          },
+          {
+            "nodeId": "1063:160",
+            "name": "type=no chart",
+            "componentKey": "de5c0fa001abb06954cca16305b35728fe9f789a",
+            "properties": {
+              "type": "no chart"
+            }
+          },
+          {
+            "nodeId": "1063:175",
+            "name": "type=lock",
+            "componentKey": "ac7ccf94e46e2a4ad39d28e9c2164d016a599826",
+            "properties": {
+              "type": "lock"
+            }
+          },
+          {
+            "nodeId": "1063:183",
+            "name": "type=no data",
+            "componentKey": "21854b588cf700955f8c98b110d5a644f922928e",
+            "properties": {
+              "type": "no data"
+            }
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1078:24",
+        "name": "Empty 空状态组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "prototypeOnly": true,
   "types": [

@@ -45,7 +45,7 @@
     @media(max-width:960px){.grid2,.palette,.notes{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(5,minmax(0,1fr))}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.rules{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -54,6 +54,10 @@
     <h1>图表 Chart</h1>
     <p>先判断数据关系，再选图形类型：趋势用折线 / 曲线，离散比较用柱状，构成用饼 / 环 / 百分比，多维比较用雷达，单目标达成用仪表或进度，关键词热度用词云。同一页面保持颜色映射稳定，不用临时颜色替代图表色。</p>
   </header>
+  <article class="docs-sheet" style="margin-bottom:24px"><section class="docs-section">
+    <header class="docs-section-head"><div><h2>双轴趋势</h2><p>左右刻度按实际字宽预留，沿外缘对齐。轴日期、数值及单位固定 12px、400。指示点位于绘图区上层，缩放后仍为正圆。</p></div></header>
+    <label>示例场景　<select id="case-mode"><option>定位 12 月 3 日</option><option>隐藏指示器</option><option>无数据</option></select></label><div data-component="chart" id="case-stage" style="margin-top:16px"></div>
+  </section></article>
 
   <article class="docs-sheet" id="chart-color">
     <header class="sheet-head"><div><h2>图表配色规则<span class="sub">Color</span></h2><p>所有图表共同的前置规则：先建立稳定的系列映射，再进入具体图表；状态语义色不占用系列色序列。</p></div></header>
@@ -107,7 +111,7 @@
         <div class="panel gray"><span class="docs-stage-label">多系列 · 数据卡（多指标）· 靠右放左侧</span><div data-demo="idMulti"></div></div>
       </div>
       <div class="notes">
-        <div><b>指示器</b>竖线 1px 虚线 MK_20；节点 8 圆点，系列色 + 白色内描边。</div>
+        <div><b>指示器</b>Single 显示一个数据点；Multiple 显示全部可见系列。竖线 1px 虚线 MK_20；节点 8 圆点，系列色 + 白色内描边。</div>
         <div><b>数据卡</b>MK_60 底、圆角 8、内边距 12；贴绘图区顶部，靠右时放到左侧。</div>
         <div><b>交互</b>吸附最近数据点，抬手保持，再点同一点取消；隐藏的系列不显示。</div>
       </div>
@@ -183,8 +187,10 @@
     <header class="sheet-head"><div><h2>曲线图<span class="sub">Curve</span></h2><p>用平滑曲线表现连续趋势，适合强调变化平滑性的场景，如客户增长、流量波动。样式、取色、风格与折线图一致。</p></div></header>
     <section class="docs-section">
       <div class="grid2">
-        <div class="panel gray"><span class="docs-stage-label">单指标 · Fill</span><div data-demo="cvSingle"></div></div>
-        <div class="panel gray"><span class="docs-stage-label">多指标 · Default</span><div data-demo="cvMulti"></div></div>
+        <div class="panel gray"><span class="docs-stage-label">单系列 · Default</span><div data-demo="cvSingle"></div></div>
+        <div class="panel gray"><span class="docs-stage-label">双系列 · Default</span><div data-demo="cvMulti"></div></div>
+        <div class="panel gray"><span class="docs-stage-label">单系列 · Fill</span><div data-demo="cvSingleFill"></div></div>
+        <div class="panel gray"><span class="docs-stage-label">双系列 · Fill</span><div data-demo="cvMultiFill"></div></div>
       </div>
       <div class="notes">
         <div><b>平滑方式</b>单调三次插值，曲线经过每个数据点，不越过相邻点的高低范围，不制造原数据没有的波峰波谷。</div>
@@ -373,7 +379,7 @@
 
 
   /* ================= 图表类型 ================= */
-  const CARD=(inner,style='')=>`<div class="scr gj-m-card"><div class="gj-m-card-body"${style?` style="${style}"`:''}>${inner}</div></div>`;
+  const CARD=(inner,style='',chart='')=>`<div class="scr gj-m-card"><div class="gj-m-card-body"${chart?` data-gj-chart="${chart}"`:''}${style?` style="${style}"`:''}>${inner}</div></div>`;
   const LEGH=(names,mark='line',vals)=>`<div class="gj-m-chart-legend">${names.map((n,i)=>LG(n,i+1,mark,vals?{value:vals[i]}:{})).join('')}</div>`;
   const LEGV=(names,mark,vals)=>`<div class="gj-m-chart-legend-v">${names.map((n,i)=>LG(n,i+1,mark,{value:vals[i]})).join('')}</div>`;
 
@@ -387,8 +393,10 @@
       lines+=`<path class="gj-m-chart-line gj-m-chart-s${s}" d="${d}"/>`});
     return `<svg class="gj-m-chart-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${defs?`<defs>${defs}</defs>`:''}${areas}${lines}</svg>`};
   const CV1=[12,18,16,24,30,28,36,42,40,48],CV2=[8,10,15,14,20,26,24,30,34,33],CV3=[5,9,8,12,13,18,22,21,25,29];
-  show('cvSingle',CARD(UNIT('单位：万户')+AXES([60,45,30,15,0],{h:140,plot:CURVESVG([{v:CV1,s:1}],0,60,{fill:1})})+XAXIS(['1月','4月','7月','10月'])));
-  show('cvMulti',CARD(`<div style="margin-bottom:.12rem">${LEGH(['新开户','有效户','高净值'])}</div>`+UNIT('单位：万户')+AXES([60,45,30,15,0],{h:140,plot:CURVESVG([{v:CV1,s:1},{v:CV2,s:2},{v:CV3,s:3}],0,60)})+XAXIS(['1月','4月','7月','10月'])));
+  show('cvSingle',CARD(LEGH(['新开户'])+UNIT('单位：万户')+AXES([60,45,30,15,0],{h:140,plot:CURVESVG([{v:CV1,s:1}],0,60)})+XAXIS(['1月','4月','7月','10月']),'','curve'));
+  show('cvMulti',CARD(LEGH(['新开户','有效户'])+UNIT('单位：万户')+AXES([60,45,30,15,0],{h:140,plot:CURVESVG([{v:CV1,s:1},{v:CV2,s:2}],0,60)})+XAXIS(['1月','4月','7月','10月']),'','curve'));
+  show('cvSingleFill',CARD(LEGH(['新开户'])+UNIT('单位：万户')+AXES([60,45,30,15,0],{h:140,plot:CURVESVG([{v:CV1,s:1}],0,60,{fill:1})})+XAXIS(['1月','4月','7月','10月']),'','curve'));
+  show('cvMultiFill',CARD(LEGH(['新开户','有效户'])+UNIT('单位：万户')+AXES([60,45,30,15,0],{h:140,plot:CURVESVG([{v:CV1,s:1},{v:CV2,s:2}],0,60,{fill:1})})+XAXIS(['1月','4月','7月','10月']),'','curve'));
 
   /* 柱状 */
   const MON=['5月','6月','7月','8月','9月','10月'];
@@ -401,7 +409,7 @@
   show('barStack',CARD(`<div style="margin-bottom:.12rem">${LEGH(['股票','债券','货币'],'stack')}</div>`+UNIT('单位：亿元')+AXES([120,90,60,30,0],{h:140,yw:36,plot:VBARS(MON,[BA,BB,BC],120,{stack:1})})+XAXIS(MON,{band:1,yw:36})));
   /* 横向正负：类目在左，0 基线位于 --zero */
   const PN=[['新能源',12.6],['半导体',8.2],['医药',-3.4],['消费',4.1],['地产',-9.8]];const lo=-20,hi=20,zero=(0-lo)/(hi-lo)*100,PT=[-20,-10,0,10,20];
-  show('barPN',CARD(UNIT('单位：%')+`<div class="gj-m-chart-axes gj-m-chart-axes-v" style="--gj-m-chart-h:1.6rem;--gj-m-chart-y-w:.48rem">${PT.map((v,i)=>`<div class="gj-m-chart-vtick${v===0?' is-solid':''}" style="left:${i/4*100}%"></div>`).join('')}${PN.map(([c],i)=>`<div class="gj-m-chart-ycat" style="top:${(i+.5)/PN.length*100}%"><span class="gj-m-chart-ylabel">${c}</span></div>`).join('')}<div class="gj-m-chart-plot"><div class="gj-m-chart-bars-h is-updown" style="--zero:${zero}">${PN.map(([c,v])=>`<div class="gj-m-chart-bar-group"><div class="gj-m-chart-bar ${v<0?'is-negative gj-m-chart-s2':'gj-m-chart-s1'}" style="--v:${Math.abs(v)/(hi-lo)*100}"><span class="gj-m-chart-bar-label">${v>0?'+':''}${v}</span></div></div>`).join('')}</div></div></div>`+XAXIS(PT,{yw:48})));
+  show('barPN',CARD(UNIT('单位：%')+`<div class="gj-m-chart-axes gj-m-chart-axes-v" style="--gj-m-chart-h:1.6rem;--gj-m-chart-y-w:.48rem">${PT.map((v,i)=>`<div class="gj-m-chart-vtick${v===0?' is-solid':''}" style="left:${i/4*100}%"></div>`).join('')}${PN.map(([c],i)=>`<div class="gj-m-chart-ycat" style="top:${(i+.5)/PN.length*100}%"><span class="gj-m-chart-ylabel">${c}</span></div>`).join('')}<div class="gj-m-chart-plot"><div class="gj-m-chart-bars-h is-updown" style="--zero:${zero}">${PN.map(([c,v])=>`<div class="gj-m-chart-bar-group"><div class="gj-m-chart-bar ${v<0?'is-negative gj-m-chart-s2':'gj-m-chart-s1'}" style="--v:${Math.abs(v)/(hi-lo)*100}"><span class="gj-m-chart-bar-label">${v>0?'+':''}${v}</span></div></div>`).join('')}</div></div></div>`+XAXIS(PT,{yw:48}),'','diverging-bar'));
 
   /* 饼 / 环：viewBox 100，r=50，环内径 74% */
   const ARC=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];return {p0:p(a0),p1:p(a1),large:a1-a0>Math.PI?1:0}};
@@ -558,5 +566,5 @@
 
 })();
 </script>
-</body>
+<script src="../../assets/scripts/gj-m-markup.js?v=20261216-mobile"></script><script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script><script src="../component-cases.js?v=20261216-mobile"></script></body>
 </html>

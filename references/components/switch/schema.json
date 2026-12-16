@@ -9,7 +9,92 @@
     "page": "开关switch（58:3153）",
     "nodes": { "switch": "58:3154（Checked × Disabled × Size，8 变体）", "usage": "1015:2" },
     "extractedAt": "2026-10-12",
-    "readOnly": true
+    "readOnly": true,
+    "keyRegistrationExcluded": {
+      "1015:2": "组件说明页（FRAME），非母版"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "switch": {
+      "nodeId": "58:3154",
+      "componentSetKey": "a9ef1343288cc235aea5031a8b12d54e5c64952a",
+      "defaultVariantId": "58:3177",
+      "variants": [
+        {
+          "nodeId": "58:3161",
+          "componentKey": "73c1ce3db353792969f0e0394fff103fe0bb5879",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "false",
+            "Size": "Default"
+          }
+        },
+        {
+          "nodeId": "170:8604",
+          "componentKey": "3241f2e6183d3c5a4c2eb130f30b44ea7029b519",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "false",
+            "Size": "small"
+          }
+        },
+        {
+          "nodeId": "58:3163",
+          "componentKey": "3d1557eb635a4bc769546fa51fc3911a071cbf3d",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "true",
+            "Size": "Default"
+          }
+        },
+        {
+          "nodeId": "170:8606",
+          "componentKey": "cbbfdc29be2e7a24d334340716c0cc80ba2c261c",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "true",
+            "Size": "small"
+          }
+        },
+        {
+          "nodeId": "58:3177",
+          "componentKey": "e789c86e8c4e4d37994ad2b1083458f48a240795",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "false",
+            "Size": "Default"
+          }
+        },
+        {
+          "nodeId": "170:8608",
+          "componentKey": "488ce45fa38e2fdc502bb246ef161fca29917cc6",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "false",
+            "Size": "small"
+          }
+        },
+        {
+          "nodeId": "58:3179",
+          "componentKey": "eb12f04155b5edb6d4067f44f9d8432b96031831",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "true",
+            "Size": "Default"
+          }
+        },
+        {
+          "nodeId": "170:8610",
+          "componentKey": "b46c11747c31f54585d854ea77c11ba9d3a2732a",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "true",
+            "Size": "small"
+          }
+        }
+      ]
+    }
   },
   "foundation": { "file": "assets/styles/gj-b2b-mobile-components.css", "class": ".gj-m-switch / .gj-m-switch-sm", "note": "原型基座" },
   "sizes": {

@@ -17,7 +17,155 @@
       "usage": "1741:5389"
     },
     "extractedAt": "2026-10-12",
-    "readOnly": true
+    "readOnly": true,
+    "components": {
+      "Selection Sheet/Confirmable": {
+        "nodeId": "148:1226",
+        "componentKey": "fe1f426d0cd8ae5ace550c7eb6e2dc2d8a7b739f",
+        "note": "独立主组件"
+      }
+    },
+    "keyRegistrationExcluded": {
+      "170:4782": "历史节点：Selection List/Indicator 组件集已从页面移除（节点无父级），不计入现行覆盖",
+      "1741:5389": "组件说明页（FRAME），非母版",
+      "148:1191": "历史节点：Selection List Type=indicator 变体，2026-11-09 设计方已删除，不计入现行覆盖"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Selection List/Item": {
+      "nodeId": "58:4766",
+      "componentSetKey": "a586bbda6dad44209dd16a966565589a1d07a0bc",
+      "defaultVariantId": "58:4767",
+      "variants": [
+        {
+          "nodeId": "58:4767",
+          "componentKey": "75ed516cb6878e6582e49daca3e5aadff1280477",
+          "properties": {
+            "Type": "plain",
+            "State": "default",
+            "Align": "left"
+          }
+        },
+        {
+          "nodeId": "58:4770",
+          "componentKey": "c73196d7901b77d9970efe39962f8e34d0ce91f7",
+          "properties": {
+            "Type": "plain",
+            "State": "selected",
+            "Align": "left"
+          }
+        },
+        {
+          "nodeId": "158:1501",
+          "componentKey": "7d16daa9e27a1105000ebc1386ecd5464c9bb8b7",
+          "properties": {
+            "Type": "plain",
+            "State": "selected",
+            "Align": "center"
+          }
+        },
+        {
+          "nodeId": "58:4776",
+          "componentKey": "4d758e80c628012bc7203885558041cbfee66564",
+          "properties": {
+            "Type": "plain",
+            "State": "disabled",
+            "Align": "left"
+          }
+        },
+        {
+          "nodeId": "158:1508",
+          "componentKey": "df60bbd6321e57044e2127a81cd0280ec7663364",
+          "properties": {
+            "Type": "plain",
+            "State": "disabled",
+            "Align": "center"
+          }
+        },
+        {
+          "nodeId": "158:1488",
+          "componentKey": "04b1b36562757e23391ac9f84fcec0b69cb8fa9f",
+          "properties": {
+            "Type": "plain",
+            "State": "default",
+            "Align": "center"
+          }
+        }
+      ]
+    },
+    "Selection List": {
+      "nodeId": "158:1890",
+      "componentSetKey": "85e71d682999dc7e029ce332d316850fd7054526",
+      "defaultVariantId": "58:4786",
+      "variants": [
+        {
+          "nodeId": "58:4786",
+          "componentKey": "cb91fab43b1e0828f95b6364d540d9ec4b6c7f42",
+          "properties": {
+            "Type": "plain",
+            "Align": "left"
+          }
+        },
+        {
+          "nodeId": "158:1891",
+          "componentKey": "704b86009c9fca39129e7e1d383b55e9e9348ea4",
+          "properties": {
+            "Type": "plain",
+            "Align": "center"
+          }
+        }
+      ]
+    },
+    "Choice Chip/Item": {
+      "nodeId": "158:1520",
+      "componentSetKey": "312bb127fb37e9ddb9919c6e1a3ec61d1ef8c313",
+      "defaultVariantId": "158:1519",
+      "variants": [
+        {
+          "nodeId": "158:1519",
+          "componentKey": "c45b600d7f3aa6a0e4ef7f09f8e77a2bcb351655",
+          "properties": {
+            "State": "default"
+          }
+        },
+        {
+          "nodeId": "158:1521",
+          "componentKey": "a8bd2ec9b0d950a85ecef087e40ec3f829c8a1a8",
+          "properties": {
+            "State": "selected"
+          }
+        },
+        {
+          "nodeId": "1935:10408",
+          "componentKey": "fc28b00e1ce48d5278e82218a88747c76f416946",
+          "properties": {
+            "State": "disabled"
+          }
+        }
+      ]
+    },
+    "Choice Chip/Group": {
+      "nodeId": "158:2018",
+      "componentSetKey": "8aca2ef32d629c3e6a8660c689cd24c67b0771e5",
+      "defaultVariantId": "158:1778",
+      "variants": [
+        {
+          "nodeId": "158:1675",
+          "componentKey": "1d978bde7cfe6a959292e8c7496d3c2166c814d7",
+          "properties": {
+            "Layout": "grid"
+          }
+        },
+        {
+          "nodeId": "158:1778",
+          "componentKey": "f5b81f15b4a5ae8f4fe67e5c16c333f164e56cab",
+          "properties": {
+            "Layout": "list"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

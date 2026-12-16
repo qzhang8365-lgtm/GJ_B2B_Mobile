@@ -15,7 +15,245 @@
       "usage": "1004:42"
     },
     "extractedAt": "2026-10-12",
-    "readOnly": true
+    "readOnly": true,
+    "components": {
+      "Picker_popup": {
+        "nodeId": "158:2542",
+        "componentKey": "5c556de098f234efb877937bd4eabf11e6043df5",
+        "note": "独立主组件"
+      }
+    },
+    "keyRegistrationExcluded": {
+      "58:4611": "引用：弹窗Dialog 页（58:5100）组件集，Figma 现名 Dialog_item/Panel_header，归属弹窗 Dialog，不在本分类登记",
+      "1004:42": "组件说明页（FRAME），非母版"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Select": {
+      "nodeId": "907:3644",
+      "componentSetKey": "18df3d19bfea671c11bd2a8bf80c697687d5e17c",
+      "defaultVariantId": "1619:12037",
+      "defaultInstanceSwaps": [
+        {
+          "property": "Icon#1619:116",
+          "name": "icf_map_location",
+          "componentKey": "6d52a089fdf77600287abcd72411b0762a593b5e",
+          "nodeId": "2399:69",
+          "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+          "boundComponent": {
+            "nodeId": "1592:11129",
+            "componentKey": "dc2e57fc941b45283afe732e913a2caa05606e96",
+            "name": "icf_map_location",
+            "remote": false
+          }
+        }
+      ],
+      "note": "插槽绑定本文件「1.图标icon」页的本地图标（boundComponent）；componentKey 登记图标库母版（与 references/icons/manifest.json 一致）。2026-11-09 用户确认保留本地绑定",
+      "variants": [
+        {
+          "nodeId": "1619:12037",
+          "componentKey": "59fd7ecf184ca5e4fe67dcfd94b3126821b83869",
+          "properties": {
+            "State": "default",
+            "Size": "L",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12454",
+          "componentKey": "487524b8fb20765537157543ca44ffc755a9f120",
+          "properties": {
+            "State": "default",
+            "Size": "L",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1619:12041",
+          "componentKey": "53c2b862e11ad4fabe90c3f03ce15b0d30bcd1d9",
+          "properties": {
+            "State": "default",
+            "Size": "M",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12463",
+          "componentKey": "320f5ff17f13facc3fc10bf623ae5fcc21084cca",
+          "properties": {
+            "State": "default",
+            "Size": "M",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1619:12045",
+          "componentKey": "391816aa47be7333664362ef6fc93066a3ac6ec0",
+          "properties": {
+            "State": "filled",
+            "Size": "L",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12472",
+          "componentKey": "47282b828507a11eba1f55a4175a4b1de141b4db",
+          "properties": {
+            "State": "filled",
+            "Size": "L",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1619:12049",
+          "componentKey": "5336341f5ac2cbc903d67eeee1d0bf9c72af8bda",
+          "properties": {
+            "State": "filled",
+            "Size": "M",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12481",
+          "componentKey": "23dd6b63111fbf8c1e315992bd78bd697ef5b580",
+          "properties": {
+            "State": "filled",
+            "Size": "M",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1619:12053",
+          "componentKey": "4252ad0e344e59798348ead1c03bf5896f08c4c2",
+          "properties": {
+            "State": "active",
+            "Size": "L",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1741:6275",
+          "componentKey": "2a82c236012fe5124a61188db199dc2da6ba4697",
+          "properties": {
+            "State": "error",
+            "Size": "L",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12490",
+          "componentKey": "5643898769097dbff683a3c4d6e69dd2634ff10e",
+          "properties": {
+            "State": "active",
+            "Size": "L",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1741:6280",
+          "componentKey": "08c3cf76afd929ba57cb8d02523064a105dd6ee2",
+          "properties": {
+            "State": "error",
+            "Size": "L",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1619:12057",
+          "componentKey": "6cc264b8ab30b95c0d576f73dec8b15104b2d116",
+          "properties": {
+            "State": "active",
+            "Size": "M",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1741:6285",
+          "componentKey": "f88a9962dfa759af011fb6585e23b7708468316f",
+          "properties": {
+            "State": "error",
+            "Size": "M",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12499",
+          "componentKey": "e3e852f89994bf866630b144492abf285de63c46",
+          "properties": {
+            "State": "active",
+            "Size": "M",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1741:6290",
+          "componentKey": "d6685e987d50cfc073c0def5ddc5c37e45e37707",
+          "properties": {
+            "State": "error",
+            "Size": "M",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1619:12061",
+          "componentKey": "4ba293c00888ebd0c703ae760a5ed653a64dc7fc",
+          "properties": {
+            "State": "disabled",
+            "Size": "L",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12508",
+          "componentKey": "1cd96f7cf1cbffa89a205c1c124b1e7e2e819cd4",
+          "properties": {
+            "State": "disabled",
+            "Size": "L",
+            "Style": "stroke"
+          }
+        },
+        {
+          "nodeId": "1619:12065",
+          "componentKey": "72c0b4df3232c003e28283b663a7711929ec309a",
+          "properties": {
+            "State": "disabled",
+            "Size": "M",
+            "Style": "default"
+          }
+        },
+        {
+          "nodeId": "1619:12517",
+          "componentKey": "cb7bae2750aa04ca00601af3d60128d5b95618be",
+          "properties": {
+            "State": "disabled",
+            "Size": "M",
+            "Style": "stroke"
+          }
+        }
+      ]
+    },
+    "Picker_view": {
+      "nodeId": "158:2359",
+      "componentSetKey": "e0490130edbd2322a16b14155c1cf35b714e6a19",
+      "defaultVariantId": "158:2358",
+      "variants": [
+        {
+          "nodeId": "158:2358",
+          "componentKey": "3da82bf174c7f0667831c0e8e3f2dcf9e4d58742",
+          "properties": {
+            "Columns": "1"
+          }
+        },
+        {
+          "nodeId": "158:2360",
+          "componentKey": "b1f98904a3631d2a3ec5c4589d1302262126d902",
+          "properties": {
+            "Columns": "2"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -51,6 +289,6 @@
   "popup": {
     "mask": "Figma 黑 55%（未绑定）→ 基座 Background/MK_60",
     "panel": "Background/Container，Picker 顶部圆角 8；Selection Sheet 16",
-    "header": "高 52，内边距 10/12，标题 P2 16/24 Text/Primary 居中，关闭 icf_system_close-md 24 Text/Tiatery"
+    "header": "高 52，内边距 10/12，标题 H4-CN-S 16/24 600 Text/Primary 居中，关闭 icf_system_close-md 24 Text/Tiatery"
   }
 }

@@ -13,7 +13,7 @@ const PAGE=10;
 function rows(st){let r=DATA.filter(d=>(!st.q||d.name.includes(st.q)||d.id.includes(st.q))&&(!st.f.type||d.type===st.f.type)&&(!st.f.risk||d.risk===st.f.risk)&&(!st.f.status||d.status===st.f.status));
   if(st.f.sort==='资产从高到低')r=r.slice().sort((a,b)=>b.asset-a.asset);return r}
 /* 组件写法统一由各组件 mapping.json 的 templates 渲染（唯一来源，见 assets/scripts/gj-m-markup.js）；本文件只拼装页面容器（lf-*）与数据。 */
-const M=window.GJMarkup;if(!M||!window.GJ_M_TEMPLATES)throw new Error('list-filter.js 需要先加载 assets/scripts/gj-m-markup.js 与 gj-m-templates.js');
+const M=window.GJMarkup;if(!M||!window.GJ_M_TEMPLATES)throw new Error('list-filter.js 需要先加载 assets/scripts/gj-m-markup.js 与 gj-m-templates.js?v=20261216-mobile');
 M.root=ROOT;const R=(c,n,d)=>M.render(c,n,d);
 const hi=(t,q)=>{if(!q)return esc(t);const i=t.indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+R('searchbar','highlight',{text:q})+esc(t.slice(i+q.length))};
 const avatar=n=>R('listbar','avatar',{src:`${ROOT}assets/images/avatar/person-${n}.svg`});

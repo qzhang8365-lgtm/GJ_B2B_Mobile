@@ -6,7 +6,7 @@
  * 示例固定按 1 倍显示（不提供倍率切换）；仅在 fit 且容器过窄时整体缩小画框，不改变 iframe 的逻辑宽度和其中的尺寸值。
  *
  * 用法（文档页位于 preview/<page>/index.html）：
- *   <script src="../phone-stage.js"></script>
+ *   <script src="../phone-stage.js?v=20261216-mobile"></script>
  *   const stage = GJPhone.mount(document.getElementById('demo'), {
  *     html: '<div class="m-button">提交</div>',   // 放进 .page 的示例结构
  *     css: '',                                     // 仅本示例需要的补充样式（rem 书写）
@@ -23,16 +23,26 @@
   const ROOT = new URL('../', script ? script.src : location.href).href;
   const STYLES = [
     'assets/styles/gj-b2b-mobile-tokens.css?v=20261020-display',
-    'assets/styles/gj-b2b-mobile-components.css?v=20261029-biz1'  // 更新基座后同步改版本号，避免浏览器沿用旧样式
+    'assets/styles/gj-b2b-mobile-components.css?v=20261216-rank'  // 更新基座后同步改版本号，避免浏览器沿用旧样式
   ];
   const DEFAULT_WIDTHS = [320, 375, 450, 600, 960];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+  // 离线遮罩在 SVG 数据就绪后再启用，避免浏览器先请求 file: 图标。
+  const offline = location.protocol === 'file:';
+  const maskGuard = '*,*::before,*::after{mask-image:none!important}';
+  if (offline) {
+    const guard = document.createElement('style');
+    guard.dataset.maskGuard = '';
+    guard.textContent = maskGuard;
+    document.head.appendChild(guard);
+  }
   function buildDoc(html, css, background) {
     return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">' +
       '<base href="' + esc(ROOT) + '">' +
+      (offline ? '<style data-mask-guard>' + maskGuard + '</style>' : '') +
       STYLES.map(h => '<link rel="stylesheet" href="' + h + '">').join('') +
       '<style>' +
       'html{font-size:min(calc(100vw / 3.75), 120px)}' +
@@ -41,7 +51,7 @@
       'body{margin:0;font-size:.14rem;line-height:.22rem;font-family:var(--ds-font-family-ui);color:var(--ds-text-primary);background:' + (background || 'var(--ds-background-background)') + ';-webkit-text-size-adjust:100%}' +
       '.page{display:flow-root;width:100%}@media (min-width:960px){.page{max-width:960px;margin-inline:auto}}' +
       (css || '') +
-      '</style></head><body><div class="page">' + (html || '') + '</div></body></html>';
+      '</style></head><body><div class="page">' + window.GJPhone.inlineIcons(html || '') + '</div></body></html>';
   }
 
   /* 记录画框文档上挂的监听和计时器，原地更新内容时统一清理，避免重复绑定 */
@@ -198,7 +208,7 @@
 
   /* 文档页属性控制面板：把原生选择器 / 多选框 / 单选框 / 滑块 / 输入框 / 按钮套上基座组件样式（px 换算版 preview/docs-controls.css）。
    * 只改外观与结构包裹，保留原控件元素、id 和事件，页面脚本无需改动。 */
-  const CTL_CSS = 'preview/docs-controls.css?v=20261029-r102';
+  const CTL_CSS = 'preview/docs-controls.css?v=20261105-tabs-stack';
   function upgradeControls(scope) {
     scope.querySelectorAll('.playground .controls').forEach(panel => {
       panel.querySelectorAll('select:not([data-gj-ctl])').forEach(sel => {
@@ -262,6 +272,7 @@
       const SVG = (window.GJ_ICON_CONTENT || {}).svg || {}, cache = {};
       const toData = name => cache[name] !== undefined ? cache[name] : (cache[name] = SVG[name] ? 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SVG[name]) + '")' : null);
       const swap = v => v.replace(/url\((['"]?)([^'")]*\/)?([^\/'")]+\.svg)\1\)/g, (m, q, dir, name) => toData(name) || m);
+      window.GJPhone.inlineIcons = html => html.replace(/url\((?:[\x27"])?[^)]+\.svg[\x27"]?\)/g, value => swap(value).replace(/"/g, "&quot;"));
       const cssText = ((window.GJ_PREVIEW_DATA || {}).iconRules || []).map(r => r[1] + '{' + r[2] + ':' + swap(r[3]) + '}').join('\n');
       const fixEl = el => { const st = el.getAttribute && el.getAttribute('style'); if (st && st.indexOf('.svg') > -1) { const n = swap(st); if (n !== st) el.setAttribute('style', n); } };
       const scan = node => {
@@ -274,6 +285,7 @@
         const style = d.createElement('style'); style.dataset.gjFileIcons = '1'; style.textContent = cssText;
         (d.body || d.documentElement).appendChild(style); // 放在所有样式表之后，同优先级时覆盖原规则
         scan(d.documentElement);
+        d.querySelectorAll('style[data-mask-guard]').forEach(el => el.remove());
         new MutationObserver(ms => ms.forEach(m => { if (m.type === 'attributes') fixEl(m.target); else m.addedNodes.forEach(scan); }))
           .observe(d.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
       }
@@ -284,9 +296,11 @@
       }
       const start = () => fixDoc(document);
       if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
-    }).catch(() => { /* 图标数据缺失时保持原样 */ });
+    }).catch(() => {
+      document.querySelectorAll('style[data-mask-guard]').forEach(el => el.remove());
+    });
   }
   initFileIcons();
 
-  window.GJPhone = { mount, swatch, ROOT, STYLES, upgradeControls };
+  window.GJPhone = { inlineIcons: html => html, mount, swatch, ROOT, STYLES, upgradeControls };
 })();

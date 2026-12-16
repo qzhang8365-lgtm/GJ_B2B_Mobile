@@ -458,8 +458,14 @@
 .gj-m-gridnav[data-columns="5"] .gj-m-gridnav-item img{width:.36rem;height:.36rem}
 .gj-m-gridnav-item span{max-width:100%;text-align:center;overflow-wrap:anywhere}
 .gj-m-gridnav-item:focus-visible{outline:1px solid var(--ds-brand-gj-blue);outline-offset:0}
-/* Active feedback is prototype interaction policy, not a Figma state variant. */
-.gj-m-gridnav-item:active{background:var(--ds-background-background)}
+/* 2026-12-10：对齐设计方要求的 Grid Item 状态，加载占位保持原内容尺寸。 */
+.gj-m-gridnav-item:is(:active,[data-state="pressed"]):not(:disabled,[aria-disabled="true"]){background:var(--ds-background-background)}
+.gj-m-gridnav-item:is(:disabled,[aria-disabled="true"]){cursor:default}
+.gj-m-gridnav-item:is(:disabled,[aria-disabled="true"]):not([aria-busy="true"]){opacity:.4}
+.gj-m-gridnav-item[aria-busy="true"]>:is(.gj-m-gridnav-media,span){position:relative}
+.gj-m-gridnav-item[aria-busy="true"]>:is(.gj-m-gridnav-media,span)::after{position:absolute;inset:0;border-radius:var(--Radius-XS);background:var(--ds-background-secondary);content:""}
+.gj-m-gridnav-item[aria-busy="true"]>span{color:transparent}
+.gj-m-gridnav-item[aria-busy="true"]>.gj-m-gridnav-media>img{visibility:hidden}
 .gj-m-gridnav-pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .gj-m-gridnav-pages::-webkit-scrollbar{display:none}
 .gj-m-gridnav-pages>.gj-m-gridnav{flex:0 0 100%;scroll-snap-align:start;align-content:start}
@@ -539,12 +545,32 @@
 .gj-m-tabs[data-kind=round],.gj-m-tabs[data-kind=rectangle]{padding-block:max(0px,calc(var(--space-8) - (44px - var(--control-S)) / 2))}
 .gj-m-tabs[data-kind=round][data-size=medium],.gj-m-tabs[data-kind=rectangle][data-size=medium]{padding-block:max(0px,calc(var(--space-8) - (44px - var(--control-M)) / 2))}
 .gj-m-tabs[data-kind=round] .gj-m-tab,.gj-m-tabs[data-kind=rectangle] .gj-m-tab{flex:0 0 auto}
-.gj-m-tabs[data-kind=round] .gj-m-tab-face,.gj-m-tabs[data-kind=rectangle] .gj-m-tab-face{min-height:var(--control-S);padding:0 .12rem;font-size:var(--ds-type-p5-cn-r-font-size);font-weight:var(--ds-type-p5-cn-r-font-weight);line-height:var(--ds-type-p5-cn-r-line-height);background:var(--ds-background-secondary);border-radius:var(--Radius-full)}
+.gj-m-tabs[data-kind=round] .gj-m-tab-face,.gj-m-tabs[data-kind=rectangle] .gj-m-tab-face{min-height:var(--control-S);padding:0 .12rem;font-size:var(--ds-type-p5-cn-r-font-size);font-weight:var(--ds-type-p5-cn-r-font-weight);line-height:var(--ds-type-p5-cn-r-line-height);background:var(--ds-background-background);border-radius:var(--Radius-full)}
 /* 按钮式页签 Medium（2026-10-16 设计方确认）：单独使用且项数少（如 2 项）时，尺寸同 Button Medium：高 32、左右 16、P3 14/22。默认 Small（高 28、左右 12、P5 12/18）用于跟在二级页签下的筛选。 */
 .gj-m-tabs[data-kind=round][data-size=medium] .gj-m-tab-face,.gj-m-tabs[data-kind=rectangle][data-size=medium] .gj-m-tab-face{min-height:var(--control-M);padding:0 .16rem;font-size:var(--ds-type-p3-cn-r-font-size);font-weight:var(--ds-type-p3-cn-r-font-weight);line-height:var(--ds-type-p3-cn-r-line-height)}
-.gj-m-tabs[data-kind=round] .gj-m-tab[aria-selected=true] .gj-m-tab-face{background:var(--ds-button-primary-bg-default);color:var(--ds-text-reversal)}
-.gj-m-tabs[data-kind=rectangle] .gj-m-tab-face{border:1px solid var(--ds-border-secondary);border-radius:.06rem;background:var(--ds-background-container)}
-.gj-m-tabs[data-kind=rectangle] .gj-m-tab[aria-selected=true] .gj-m-tab-face{border-color:var(--ds-text-blue);background:var(--ds-background-bt-b10);color:var(--ds-text-blue)}
+/* 2381:452 · 形状与强调程度独立，Medium 实心，Small 描边。 */
+.gj-m-tabs[data-kind=rectangle] .gj-m-tab-face{border-radius:var(--Radius-SM)}
+.gj-m-tabs:is([data-kind=round],[data-kind=rectangle])[data-size=medium] .gj-m-tab[aria-selected=true] .gj-m-tab-face{background:var(--ds-button-primary-bg-default);color:var(--ds-text-reversal)}
+.gj-m-tabs:is([data-kind=round],[data-kind=rectangle]):not([data-size=medium]){gap:var(--space-4)}
+.gj-m-tabs:is([data-kind=round],[data-kind=rectangle]):not([data-size=medium]) .gj-m-tab-face{border:1px solid var(--ds-border-secondary);padding-inline:calc(var(--space-12) - 1px);background:var(--ds-background-container)}
+.gj-m-tabs:is([data-kind=round],[data-kind=rectangle]):not([data-size=medium]) .gj-m-tab[aria-selected=true] .gj-m-tab-face{border-color:var(--ds-text-blue);background:var(--ds-background-bt-b10);color:var(--ds-text-blue)}
+.gj-m-tab-dot{position:absolute;left:100%;top:-.04rem;box-sizing:border-box;width:.10rem;height:.10rem;border:1px solid var(--ds-background-container);border-radius:50%;background:var(--ds-feedback-error-rise)}
+.gj-m-tabs:is([data-kind=text],[data-kind=indicator]){gap:.24rem;--label-size:.18rem;--label-height:.26rem}
+.gj-m-tabs:is([data-kind=text],[data-kind=indicator])[data-level=L3]{--label-size:.16rem;--label-height:.24rem}
+.gj-m-tabs[data-kind=text][data-level=L4]{--label-size:.14rem;--label-height:.22rem}
+.gj-m-tabs[data-kind=text][data-level=L5]{--label-size:.12rem;--label-height:.18rem}
+.gj-m-tabs:is([data-kind=text],[data-kind=indicator]) .gj-m-tab{flex:0 0 auto}
+.gj-m-tabs:is([data-kind=text],[data-kind=indicator]) .gj-m-tab-face{font-size:max(12px,var(--label-size));font-weight:400;line-height:max(18px,var(--label-height));padding:0}
+.gj-m-tabs:is([data-kind=text],[data-kind=indicator]) .gj-m-tab[aria-selected=true],.gj-m-tabs[data-kind=text][data-level=L1] .gj-m-tab{color:var(--ds-text-primary)}
+.gj-m-tabs:is([data-kind=text],[data-kind=indicator]) .gj-m-tab[aria-selected=true] .gj-m-tab-face{font-weight:600}
+.gj-m-tabs[data-kind=text][data-level=L1]{gap:.20rem}
+.gj-m-tabs[data-kind=text][data-level=L1] .gj-m-tab[aria-selected=true] .gj-m-tab-face{font-size:.20rem;line-height:.30rem}
+.gj-m-tabs[data-kind=text] .gj-m-tab-face::after{display:none}
+.gj-m-tabs[data-kind=indicator]{gap:.20rem;--cursor:.24rem;--tail:.05rem}
+.gj-m-tabs[data-kind=indicator][data-level=L3]{gap:.18rem;--cursor:.12rem;--tail:.04rem}
+.gj-m-tabs[data-kind=indicator] .gj-m-tab-face{padding-bottom:var(--tail)}
+.gj-m-tabs[data-kind=indicator] .gj-m-tab[aria-selected=true] .gj-m-tab-face::after{left:50%;transform:translateX(-50%);width:var(--cursor);bottom:calc((var(--t-face, .35rem) - var(--label-height) - var(--tail))/2);background:var(--ds-text-blue)}
+.gj-m-tabs:is([data-kind=text],[data-kind=indicator]) .gj-m-tab:disabled{opacity:.4;color:var(--ds-text-secondary)}
 .gj-m-tabs[data-kind=round] .gj-m-tab-face::after,.gj-m-tabs[data-kind=rectangle] .gj-m-tab-face::after,.gj-m-tabs[data-kind=segment] .gj-m-tab-face::after{display:none}
 .gj-m-tabs[data-kind=segment]{position:relative;width:3.01rem;max-width:100%;gap:0;padding:.02rem;overflow:visible;min-height:44px;margin:.08rem auto}
 .gj-m-tabs[data-kind=segment]::before{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:var(--tabs-segment-height,.32rem);border-radius:.08rem;background:var(--ds-background-background);z-index:-1}
@@ -1046,13 +1072,18 @@ a.gj-m-list-item, button.gj-m-list-item { cursor: pointer; }
 /* Popup 底部弹层（Picker_popup 与 Selection Sheet 共用；弹层头部取自 弹窗Popover 页 modal_item/panel-header 58:4611）
  * .gj-m-popup：铺满容器的遮罩（Figma 黑色 55% 未绑定变量，暂取 Background/MK_60，见 select/audit.md）；.gj-m-popup-panel 贴底，Background/Container，顶部圆角。
  *   底部弹层顶部圆角统一 16（Radius-XL，2026-10-16 设计方确定，SE-M-008）；.gj-m-popup-panel-sm 保留类名，不再改圆角。底部留出安全区。
- * .gj-m-popup-header：高 52，内边距 10/12，标题居中 P2 16/24 Text/Primary；关闭 icf_system_close-md 24 Text/Tiatery，右 12，热区 44。 */
+ * .gj-m-popup-header：高 52，内边距 10/12，底部标题 H4 16/24 Text/Primary；关闭 icf_system_close-md 24 Text/Tiatery，右 12，热区 44。 */
 .gj-m-popup { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; background: var(--ds-background-mk-60); font-family: var(--ds-font-family-ui); }
 .gj-m-popup[hidden] { display: none; }
 .gj-m-popup-panel { box-sizing: border-box; width: 100%; max-height: 90%; padding-bottom: env(safe-area-inset-bottom, 0px); overflow: hidden; border-radius: var(--Radius-XL) var(--Radius-XL) 0 0; background: var(--ds-background-container); }
 .gj-m-popup-panel-sm { border-radius: var(--Radius-XL) var(--Radius-XL) 0 0; }
 .gj-m-popup-header { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 0.52rem; padding: 0.10rem var(--space-12); background: var(--ds-background-container); }
 .gj-m-popup-title { min-width: 0; max-width: calc(100% - 0.72rem); overflow: hidden; color: var(--ds-text-primary); font-size: var(--ds-type-p2-cn-r-font-size); font-weight: var(--ds-type-p2-cn-r-font-weight); line-height: var(--ds-type-p2-cn-r-line-height); white-space: nowrap; text-overflow: ellipsis; }
+.gj-m-popup-panel .gj-m-popup-header .gj-m-popup-title {
+  font-size: var(--ds-type-h4-cn-s-font-size);
+  font-weight: var(--ds-type-h4-cn-s-font-weight);
+  line-height: var(--ds-type-h4-cn-s-line-height);
+}
 .gj-m-popup-close { position: absolute; right: var(--space-12); top: 50%; display: flex; margin: 0; padding: 0; border: 0; background: none; color: var(--ds-text-tiatery); transform: translateY(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .gj-m-popup-close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 .gj-m-popup-close .gj-icon { width: 0.24rem; height: 0.24rem; }
@@ -1920,7 +1951,7 @@ button.gj-m-image:focus-visible { outline: 2px solid var(--ds-border-focused); o
 
 .gj-m-form-slider { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; padding: var(--space-8) 0 var(--space-12); font-family: var(--ds-font-family-ui); }
 .gj-m-form-slider-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-width: 0; }
-.gj-m-form-slider-value { flex: none; color: var(--ds-text-primary); font-family: var(--ds-type-n4-num-m-font-family); font-size: var(--ds-type-n4-num-s-font-size); font-weight: var(--ds-type-n4-num-s-font-weight, 600); line-height: var(--ds-type-n4-num-s-line-height); font-variant-numeric: tabular-nums; }
+.gj-m-form-slider-value { flex: none; color: var(--ds-text-primary); font-family: var(--ds-type-n4-num-m-font-family); font-size: var(--ds-type-n4-num-s-font-size); font-weight: var(--ds-type-n4-num-s-font-weight, 700); line-height: var(--ds-type-n4-num-s-line-height); font-variant-numeric: tabular-nums; }
 
 /* Dialog 弹窗 — 移动端 Figma 页面 弹窗Dialog 58:5100（Dialog_center 161:4250、Dialog_bottom 1037:12071、Dialog_item/Header 161:4104、Dialog_item/Panel_header 58:4611、
  *   Dialog_item/Panel_bar 313:8560、组件说明 1043:47，只读提取 2026-10-14）。底部弹层沿用 .gj-m-popup 系列（Select / DatePicker / Filter 已在用）。
@@ -2098,7 +2129,7 @@ button.gj-m-image:focus-visible { outline: 2px solid var(--ds-border-focused); o
 .gj-m-metric-left { align-items: flex-start; text-align: left; }
 .gj-m-metric-value { display: flex; align-items: center; gap: var(--space-4); max-width: 100%; }
 .gj-m-metric-num { font-family: var(--ds-font-family-numeric); font-size: var(--gj-m-metric-num-size, var(--ds-type-n4-num-s-font-size)); line-height: var(--gj-m-metric-num-lh, var(--ds-type-n4-num-s-line-height)); font-weight: var(--ds-type-n4-num-s-font-weight); font-variant-numeric: tabular-nums; color: var(--ds-text-primary); white-space: nowrap; }
-/* 数字字号可按场景在 16–24 之间选择（设计方 2026-10-14）：加在指标、指标组、卡片或任意外层容器上，默认 N4 20/30（Figma 为 N3 24/36，设计方 2026-10-14 定默认 20）。 */
+/* 数字字号可按场景在 16–24 之间选择（设计方 2026-10-14）：加在指标、指标组、卡片或任意外层容器上，默认 N4 20/30（Metric_Stat 默认 N4 20/30）。 */
 .gj-m-metric-n3 { --gj-m-metric-num-size: var(--ds-type-n3-num-s-font-size); --gj-m-metric-num-lh: var(--ds-type-n3-num-s-line-height); }
 .gj-m-metric-n4 { --gj-m-metric-num-size: var(--ds-type-n4-num-s-font-size); --gj-m-metric-num-lh: var(--ds-type-n4-num-s-line-height); }
 .gj-m-metric-n5 { --gj-m-metric-num-size: var(--ds-type-n5-num-s-font-size); --gj-m-metric-num-lh: var(--ds-type-n5-num-s-line-height); }
@@ -2265,10 +2296,10 @@ a.gj-m-card-header:focus-visible, button.gj-m-card-header:focus-visible { outlin
 .gj-m-chart-axes { --gj-m-chart-line: var(--ds-border-default); position: relative; box-sizing: border-box; height: var(--gj-m-chart-h, 1.66rem); margin: 0.09rem 0 0 var(--gj-m-chart-y-w, 0.28rem); font-family: var(--ds-font-family-ui); }
 .gj-m-chart-ytick { position: absolute; left: 0; right: 0; height: 1px; margin-top: -0.5px; background: repeating-linear-gradient(90deg, var(--gj-m-chart-line) 0 2px, transparent 2px 4px); }
 .gj-m-chart-ytick.is-solid, .gj-m-chart-axes-solid .gj-m-chart-ytick { background: var(--gj-m-chart-line); }
-.gj-m-chart-ylabel, .gj-m-chart-xlabel { position: absolute; color: var(--ds-text-tiatery); font-size: var(--ds-type-p5-cn-r-font-size); font-size: max(var(--ds-type-p5-cn-r-font-size), 12px); line-height: var(--ds-type-p5-cn-r-line-height); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gj-m-chart-ylabel, .gj-m-chart-xlabel { position: absolute; color: var(--ds-text-tiatery); font-size: 12px; font-weight: 400; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gj-m-chart-ylabel { right: calc(100% + var(--space-8)); top: 50%; transform: translateY(-50%); text-align: right; }
 /* 单位 .gj-m-chart-unit（Figma Y Axis_group 2026-10-15）：放在坐标轴上方，与图表左边缘（Y 标签左侧）对齐，P5 12/18 Text/Tiatery；与首条网格单元间距 8（网格线在单元内 7，即单位底到首条网格线 15）。 */
-.gj-m-chart-unit { margin: 0; color: var(--ds-text-tiatery); font-family: var(--ds-font-family-ui); font-size: var(--ds-type-p5-cn-r-font-size); font-size: max(var(--ds-type-p5-cn-r-font-size), 12px); line-height: var(--ds-type-p5-cn-r-line-height); white-space: nowrap; }
+.gj-m-chart-unit { margin: 0; color: var(--ds-text-tiatery); font-family: var(--ds-font-family-ui); font-size: 12px; font-weight: 400; line-height: 18px; white-space: nowrap; }
 .gj-m-chart-unit + .gj-m-chart-axes { margin-top: calc(var(--space-8) + 0.07rem); }
 .gj-m-chart-plot { position: absolute; inset: 0; overflow: visible; }
 .gj-m-chart-plot > svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -2920,3 +2951,207 @@ textarea.gj-m-ai-input-field{display:block;min-height:.24rem;max-height:1.2rem;o
 .gj-m-share-icon.is-func>.gj-icon{width:.28rem;height:.28rem}
 .gj-m-share-label{color:var(--ds-text-primary);font-size:var(--ds-type-p3-cn-r-font-size);line-height:var(--ds-type-p3-cn-r-line-height);font-weight:var(--ds-type-p3-cn-r-font-weight);white-space:nowrap}
 .gj-m-share-hint{margin:.20rem var(--space-16) 0;color:var(--ds-text-tiatery);font-size:var(--ds-type-p3-cn-r-font-size);line-height:var(--ds-type-p3-cn-r-line-height);text-align:center}
+
+/* 2026-11-05 双层/单层紧凑Tabs正式组合：视觉条带负责布局；横滚viewport真实容纳完整44点击单元。
+ * 安全护栏是热区的外溢预留，不是设计gap。双层共享边界仅由stack的space-8负责，不叠加两条带的padding。
+ * 旧2026-10-16/19补偿仅兼容未升级DOM；新模板/运行时frame不使用页面负外边距。 */
+.gj-m-tabs-layout{--t-face:.31rem;--t-top:var(--space-8);--t-bottom:0px;--t-hit:max(44px,var(--t-face));--t-offset:calc((var(--t-hit) - var(--t-face))/2);--t-before:max(0px,calc(var(--t-offset) - var(--t-top)));--t-after:max(0px,calc(var(--t-offset) - var(--t-bottom)));position:relative;box-sizing:border-box;width:100%;min-width:0;height:calc(var(--t-top) + var(--t-face) + var(--t-bottom));margin-block:var(--t-before) var(--t-after);overflow:visible}
+.gj-m-tabs-layout[data-kind=secondary]{--t-face:.28rem}
+.gj-m-tabs-layout:is([data-kind=round],[data-kind=rectangle]){--t-face:var(--control-S);--t-bottom:var(--space-8)}
+.gj-m-tabs-layout:is([data-kind=round],[data-kind=rectangle])[data-size=medium]{--t-face:var(--control-M)}
+.gj-m-tabs-layout[data-kind=segment]{--t-face:.32rem;--t-bottom:var(--space-8);width:3.01rem;margin-inline:auto}
+.gj-m-tabs-layout[data-kind=segment][data-size=small]{--t-face:.28rem;width:1.45rem;min-width:min(100%,calc(132px + .04rem))}
+.gj-m-tabs-layout[data-kind=segment][data-size=Large]{--t-face:.40rem}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind]{position:absolute;top:calc(var(--t-top) - var(--t-offset));left:0;right:0;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:var(--t-hit);min-height:var(--t-hit);padding-block:0;margin:0;overflow-x:auto;overflow-y:hidden;align-items:stretch}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind]>.gj-m-tab{box-sizing:border-box;min-width:44px;min-height:var(--t-hit);height:var(--t-hit);align-items:flex-start;justify-content:center}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind]>.gj-m-tab::before{display:none}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind]>.gj-m-tab>.gj-m-tab-face{box-sizing:border-box;flex:none;height:var(--t-face);min-height:var(--t-face);margin-top:var(--t-offset)}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=segment]{padding-inline:.02rem}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=segment]>.gj-m-tab>.gj-m-tab-face{height:calc(var(--t-face) - .04rem);min-height:calc(var(--t-face) - .04rem);margin-top:calc(var(--t-offset) + .02rem)}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=segment]::before{top:calc(var(--t-offset) + var(--t-face)/2);height:var(--t-face)}
+.gj-m-tabs-layout>.gj-m-tabs[data-scroll=true]>.gj-m-tab{flex:0 0 auto}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=segment][data-scroll=true]>.gj-m-tab{flex:1 0 auto}
+.gj-m-card .gj-m-tabs-layout{--t-top:0px;--t-bottom:0px;margin-block:max(0px,calc(var(--t-before) - var(--space-16))) max(0px,calc(var(--t-after) - var(--space-16)))}
+.gj-m-card .gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary]{padding-inline:0}
+.gj-m-card .gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary]>.gj-m-tab{justify-content:flex-start}
+.gj-m-card .gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary]>.gj-m-tab>.gj-m-tab-face{width:max-content}
+/* stack参数只表达类型/大小及从属关系，业务文档不填写高度。 */
+.gj-m-tabs-stack{--t-upper:.28rem;--t-lower:var(--control-S);--t-top:var(--space-8);--t-bottom:var(--space-8);--t-gap:var(--space-8);--t-hu:max(44px,var(--t-upper));--t-hl:max(44px,var(--t-lower));--t-a:calc(var(--t-top) + (var(--t-upper) - var(--t-hu))/2);--t-b:calc(var(--t-top) + var(--t-upper) + var(--t-gap) + (var(--t-lower) - var(--t-hl))/2);--t-overlap:max(0px,calc(var(--t-a) + var(--t-hu) + 1px - var(--t-b)));--t-au:calc(var(--t-a) - var(--t-overlap)/2 + var(--t-shift,0px));--t-al:calc(var(--t-b) + var(--t-overlap)/2 + var(--t-shift,0px));--t-stack-top:var(--t-top);--t-visual:calc(var(--t-top) + var(--t-upper) + var(--t-gap) + var(--t-lower) + var(--t-bottom));--t-before:max(0px,calc(1px - var(--t-au)));--t-after:max(0px,calc(var(--t-al) + var(--t-hl) + 1px - var(--t-visual)));position:relative;box-sizing:border-box;isolation:isolate;min-width:0;width:100%;height:var(--t-visual);margin-block:var(--t-before) var(--t-after);overflow:visible}
+.gj-m-tabs-stack[data-upper-kind=primary]{--t-upper:.31rem}
+.gj-m-tabs-stack:is([data-upper-kind=round],[data-upper-kind=rectangle]){--t-upper:var(--control-S)}
+.gj-m-tabs-stack:is([data-upper-kind=round],[data-upper-kind=rectangle])[data-upper-size=medium]{--t-upper:var(--control-M)}
+.gj-m-tabs-stack[data-upper-kind=segment]{--t-upper:.32rem}
+.gj-m-tabs-stack[data-upper-kind=segment][data-upper-size=small]{--t-upper:.28rem}
+.gj-m-tabs-stack[data-upper-kind=segment][data-upper-size=Large]{--t-upper:.40rem}
+.gj-m-tabs-stack[data-lower-kind=primary]{--t-lower:.31rem;--t-bottom:0px}
+.gj-m-tabs-stack[data-lower-kind=secondary]{--t-lower:.28rem;--t-bottom:0px}
+.gj-m-tabs-stack:is([data-lower-kind=round],[data-lower-kind=rectangle])[data-lower-size=medium]{--t-lower:var(--control-M)}
+.gj-m-tabs-stack[data-lower-kind=segment]{--t-lower:.32rem}
+.gj-m-tabs-stack[data-lower-kind=segment][data-lower-size=small]{--t-lower:.28rem}
+.gj-m-tabs-stack[data-lower-kind=segment][data-lower-size=Large]{--t-lower:.40rem}
+.gj-m-tabs-stack>.gj-m-tabs-layout{position:absolute;left:0;right:0;width:100%;min-width:0;margin:0;--t-top:0px;--t-bottom:0px}
+.gj-m-tabs-stack>.gj-m-tabs-layout:first-child{top:var(--t-stack-top);height:var(--t-upper);--t-face:var(--t-upper);--t-hit:var(--t-hu);--t-offset:calc(var(--t-stack-top) - var(--t-au))}
+.gj-m-tabs-stack>.gj-m-tabs-layout:last-child{top:calc(var(--t-stack-top) + var(--t-upper) + var(--t-gap));height:var(--t-lower);--t-face:var(--t-lower);--t-hit:var(--t-hl);--t-offset:calc(var(--t-stack-top) + var(--t-upper) + var(--t-gap) - var(--t-al))}
+.gj-m-tabs-stack .gj-m-tabs-layout>.gj-m-tabs[data-kind]{top:calc(0px - var(--t-offset))}
+.gj-m-tabs-stack .gj-m-tabs[data-kind=secondary] .gj-m-tab-face::after{bottom:0}
+.gj-m-card .gj-m-tabs-stack{--t-shift:clamp(0px,calc(1px - var(--space-12) - var(--t-a) + var(--t-overlap)/2),1.5px);--t-top:0px;--t-bottom:0px;margin-block:max(0px,calc(var(--t-before) - var(--space-16))) max(0px,calc(var(--t-after) - var(--space-16)))}
+.gj-m-card:has(> .gj-m-tabs-layout:is([data-kind=primary],[data-kind=secondary]):first-child, > :first-child > .gj-m-tabs-layout:is([data-kind=primary],[data-kind=secondary]):first-child, > .gj-m-tabs-stack:first-child, > :first-child > .gj-m-tabs-stack:first-child){padding-top:var(--space-12)}
+.gj-m-card>.gj-m-tabs-layout:first-child,.gj-m-card>:first-child:not(.gj-m-tabs-stack)>.gj-m-tabs-layout:first-child{margin-top:max(0px,calc(var(--t-before) - var(--space-12)))}
+.gj-m-card>.gj-m-tabs-stack:first-child,.gj-m-card>:first-child>.gj-m-tabs-stack:first-child{margin-top:max(0px,calc(var(--t-before) - var(--space-12)))}
+
+/* 双层真实命中行额外留1px物理分界，防止横滚视口子像素取整在共享边界误触；不改变space-8视觉间距。 */
+
+/* 外侧邻控件同样保留1px实际命中分界，避免320等分数坐标下外溢热区抢占相邻控件边缘。 */
+
+/* 小屏只兜住Tabs既有可读下限，不以缩字压缩组合高度；解决旧active规则优先级越过下限。 */
+@media(max-width:359px){
+ .gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary] .gj-m-tab-face,.gj-m-tabs-layout>.gj-m-tabs[data-kind=segment] .gj-m-tab-face{font-size:max(.14rem,12px)}
+ .gj-m-tabs-layout>.gj-m-tabs:is([data-kind=round],[data-kind=rectangle]) .gj-m-tab-face{font-size:max(.12rem,12px)}
+ .gj-m-tabs-layout>.gj-m-tabs:is([data-kind=round],[data-kind=rectangle])[data-size=medium] .gj-m-tab-face{font-size:max(.14rem,12px)}
+ .gj-m-tabs-layout>.gj-m-tabs[data-kind=segment][data-size=small] .gj-m-tab-face,.gj-m-tabs-layout>.gj-m-tabs[data-kind=segment][data-size=small] .gj-m-tab[aria-selected=true] .gj-m-tab-face{font-size:max(.12rem,12px)}
+}
+
+/* 次级短文字仍按源24视觉间距，不把每个短词强制扩成44布局宽度；viewport内承接真实横向热区。
+ * 45 - gap的最小槽确保相邻44命中区间至少1px分界；卡片viewport扩到已存在的内边距，文字位置不变。 */
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary]>.gj-m-tab{min-width:max(0px,calc(45px - var(--space-24)))}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary]>.gj-m-tab::before{display:block;content:'';position:absolute;left:50%;top:0;width:max(100%,44px);height:var(--t-hit);transform:translateX(-50%)}
+.gj-m-card .gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary]{left:calc(0px - var(--space-16));right:auto;width:calc(100% + var(--space-16)*2);max-width:none;padding-inline:var(--space-16)}
+
+/* 源目录回归：非横滚segment保留既有外侧阴影；真实44点击行仍在布局内，不靠裁切隐藏问题。 */
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=segment]:not([data-scroll=true]){overflow:visible}
+
+/* 2026-12-11 · Tooltip（Figma 1936:24766）：复用母版的反色文字、半透明底、内边距、圆角和箭头。 */
+.gj-m-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--space-8));
+}
+.gj-m-tooltip:not([data-positioned]) { visibility: hidden; }
+.gj-m-tooltip-body {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: calc(1.60rem + 2 * var(--space-12));
+  padding: var(--space-12);
+  border-radius: var(--Radius-MD);
+  background: var(--ds-background-mk-60);
+  color: var(--ds-text-reversal);
+  font: var(--ds-type-p3-cn-r-font-weight) max(var(--ds-type-p3-cn-r-font-size), 12px)/var(--ds-type-p3-cn-r-line-height) var(--ds-font-family-ui);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.gj-m-tooltip-arrow {
+  display: block;
+  position: relative;
+  inline-size: .128187rem;
+  block-size: .056302rem;
+  inset-inline-start: var(--gj-m-tooltip-arrow-x, 50%);
+  transform: translateX(-50%) scaleY(-1);
+}
+.gj-m-tooltip[data-side="below"] .gj-m-tooltip-arrow {
+  position: absolute;
+  inset-block-end: 100%;
+  transform: translateX(-50%);
+}
+.gj-m-tooltip[data-side="below"] { margin-top: .056302rem; }
+
+/* 分割线由可见组合外层负责，不改变点击行高度。 */
+.gj-m-tabs-region { display: flow-root; position: relative; min-width: 0; }
+.gj-m-tabs-region[data-divider=true]:not(:empty)::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 1px;
+  background: var(--ds-border-default); pointer-events: none;
+}
+
+/* 双轴的外列由实际刻度字宽决定，X 轴和 SVG 共用中列。 */
+.gj-m-chart-dual {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content;
+  column-gap: var(--space-8); align-items: stretch;
+}
+.gj-m-chart-dual > .gj-m-chart-axes { margin: 9px 0 0; }
+.gj-m-chart-dual > .gj-m-chart-xaxis { grid-column: 2; margin: 0; }
+.gj-m-chart-scale { display: flex; flex-direction: column; justify-content: space-between; margin-bottom: -9px; }
+.gj-m-chart-scale > .gj-m-chart-ylabel { position: static; transform: none; text-align: left; }
+.gj-m-chart-scale[data-side=right] > .gj-m-chart-ylabel { text-align: right; }
+
+/* 紧凑业务行按列共享数值与标签轨道。窄容器可折行，常规 Metric_Grid 不受影响。 */
+.gj-m-metric-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 1.36rem), 1fr)); gap: var(--space-8); }
+.gj-m-metric-record > .gj-m-metric { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; justify-items: start; text-align: left; }
+.gj-m-metric-record .gj-m-metric-num { white-space: normal; overflow-wrap: anywhere; }
+.gj-m-metric-record .gj-m-metric-label { align-self: start; font-size: max(12px, var(--ds-type-p5-cn-r-font-size)); }
+
+/* 可换行对象头。标签组是一个换行单元，关键值独立占列。 */
+.gj-m-info-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-8); align-items: start; }
+.gj-m-info-identity, .gj-m-info-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); min-width: 0; }
+.gj-m-info-identity { overflow-wrap: anywhere; }
+.gj-m-info-code { font-family: var(--ds-font-family-numeric); color: var(--ds-text-secondary); }
+.gj-m-info-key { font: var(--ds-type-n6-num-s-font-weight) max(.16rem, 14px)/1.5 var(--ds-font-family-numeric); font-variant-numeric: tabular-nums; }
+
+/* 股票概念色块。先留足文字，再按绝对涨跌分配余宽。 */
+.gj-m-stock-concept { display: flex; gap: var(--space-4); overflow-x: auto; min-width: 0; align-items: stretch; }
+.gj-m-stock-concept-cell {
+  box-sizing: border-box; flex: var(--gj-weight, 0) 0 .60rem; min-width: max-content; min-height: max(.44rem, 44px);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--Radius-SM);
+  background: var(--gj-tint, var(--ds-background-tiatery)); color: var(--ds-text-primary);
+  font: var(--ds-type-h7-cn-s-font-weight) max(.12rem, 12px)/max(.16rem, 16px) var(--ds-font-family-ui);
+  text-align: left;
+}
+.gj-m-stock-concept-cell[aria-pressed] { cursor: pointer; }
+.gj-m-stock-concept-cell[aria-pressed=true] { outline: 1px solid var(--gj-stroke, var(--ds-text-tiatery)); outline-offset: -1px; }
+.gj-m-stock-concept:has([aria-pressed=true]) [aria-pressed=false] { opacity: .55; }
+.gj-m-stock-concept-cell:focus-visible { box-shadow: inset 0 0 0 3px var(--ds-text-blue); }
+.gj-m-stock-concept-cell[data-direction=rise] { --gj-stroke: var(--ds-feedback-error-rise); }
+.gj-m-stock-concept-cell[data-direction=decline] { --gj-stroke: var(--ds-feedback-success-decline); }
+.gj-m-stock-concept-cell[data-direction=summary] {
+  min-width: 0; flex: 0 0 .58rem; padding-inline: .04rem;
+  align-items: center; text-align: center; color: var(--ds-text-tiatery);
+}
+.gj-m-stock-concept-name { max-width: 9em; overflow-wrap: anywhere; }
+.gj-m-stock-concept-count { white-space: nowrap; }
+.gj-m-stock-concept-rate {
+  font: var(--ds-type-n7-num-s-font-weight) max(12px, var(--ds-type-n7-num-s-font-size))/max(.16rem, 16px) var(--ds-font-family-numeric);
+  color: var(--gj-stroke, var(--ds-text-secondary)); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.gj-m-metric-grid[data-align-rows] > .gj-m-metric {
+  display: grid; grid-row: span 2; grid-template-rows: subgrid;
+  justify-items: center; align-items: center;
+}
+.gj-m-metric-grid[data-align-rows] .gj-m-metric-label { font-size: max(12px, var(--ds-type-p5-cn-r-font-size)); }
+
+/* 指示线继承原有 primary、secondary 入口，分别对应原节点 58:722、161:7882。 */
+.gj-m-tabs-layout[data-kind=text]{--t-face:.35rem}
+.gj-m-tabs-layout[data-kind=indicator]:has([data-level=L3]){--t-face:.28rem}
+.gj-m-tabs[data-kind=primary] .gj-m-tab:not(:disabled),
+.gj-m-tabs[data-kind=secondary] .gj-m-tab:not(:disabled){color:var(--ds-text-secondary)}
+.gj-m-tabs:is([data-kind=primary],[data-kind=secondary]) .gj-m-tab[aria-selected=true]:not(:disabled){color:var(--ds-text-primary)}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=primary] .gj-m-tab-face{padding-bottom:.05rem;font-size:.18rem;line-height:.26rem;font-weight:400}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary] .gj-m-tab-face{padding-bottom:.04rem;font-size:.16rem;line-height:.24rem;font-weight:400}
+.gj-m-tabs-layout>.gj-m-tabs:is([data-kind=primary],[data-kind=secondary]) .gj-m-tab[aria-selected=true] .gj-m-tab-face{font-weight:600}
+.gj-m-tabs-layout>.gj-m-tabs:is([data-kind=primary],[data-kind=secondary]) .gj-m-tab-face::after{width:.24rem;left:50%;transform:translateX(-50%);bottom:0;background:var(--ds-text-blue)}
+.gj-m-tabs-layout>.gj-m-tabs[data-kind=secondary] .gj-m-tab-face::after{width:.12rem}
+
+/* 透明定位外壳不拦截相邻页签的热区。 */
+.gj-m-tabs-stack>.gj-m-tabs-layout{pointer-events:none}
+.gj-m-tabs-stack>.gj-m-tabs-layout>.gj-m-tabs{pointer-events:auto}
+
+.gj-m-tabs-stack .gj-m-tabs[data-kind=segment]::before{pointer-events:none}
+
+/* L2 通知红点，兼容旧模板的数字角标。 */
+.gj-m-tabs:is([data-kind=primary],[data-kind=indicator][data-level=L2]) .gj-m-tab:has(.gj-m-tab-badge){padding-right:0}
+.gj-m-tabs:is([data-kind=primary],[data-kind=indicator][data-level=L2]) :is(.gj-m-tab-badge,.gj-m-tab-dot){box-sizing:border-box;left:calc(100% - .01rem);top:-.03rem;width:.10rem;height:.10rem;min-width:0;min-height:0;padding:0;border:1px solid var(--ds-background-container);border-radius:50%;font-size:0;overflow:hidden}
+.gj-m-tabs:is([data-kind=primary],[data-kind=indicator][data-level=L2]) .gj-m-tab:disabled :is(.gj-m-tab-badge,.gj-m-tab-dot){opacity:.5}
+
+/* 连续三层及以上。外侧只留一次边距，行内可用空间按可见高度分配。 */
+.gj-m-tabs-series{display:grid;grid-template-columns:minmax(0,1fr);row-gap:1px;padding-block:var(--space-8)}
+.gj-m-tabs-series>.gj-m-tabs-layout{height:var(--t-hit);margin-block:0;--t-offset:var(--series-offset,calc((var(--t-hit) - var(--t-face))/2))}
+.gj-m-tabs-series>.gj-m-tabs-layout>.gj-m-tabs[data-kind]{top:0}
+.gj-m-tabs-series>.gj-m-tabs-layout[data-kind=text][data-level=L1]{--t-face:.30rem}
+.gj-m-tabs-series>.gj-m-tabs-layout[data-kind=text][data-level=L2]{--t-face:.26rem}
+.gj-m-tabs-series>.gj-m-tabs-layout[data-kind=text][data-level=L3]{--t-face:.24rem}
+.gj-m-tabs-series>.gj-m-tabs-layout[data-kind=text][data-level=L4]{--t-face:.22rem}
+.gj-m-tabs-series>.gj-m-tabs-layout[data-kind=text][data-level=L5]{--t-face:.18rem}

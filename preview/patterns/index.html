@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="../docs.css">
   <link rel="stylesheet" href="pattern-doc.css?v=20261016-pat2">
   <script src="../_data/package.js?v=20261020-pkg1"></script>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
   <script src="../../assets/scripts/gj-m-markup.js?v=20261019-tpl2"></script>
-  <script src="../../assets/scripts/gj-m-templates.js?v=20261020-src1"></script>
+  <script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script>
   <script src="kit.js?v=20261020-src1"></script>
   <script src="workbench/workbench.js?v=20261020-src1"></script>
   <script src="list-filter/list-filter.js?v=20261020-src1"></script>
@@ -56,7 +56,7 @@
     <div class="docs-eyebrow">页面模式 · Patterns</div>
     <h1>页面模式</h1>
     <p>Skill 内置 7 个已确认的页面模式。生成页面时由 AI 读取模式数据（骨架、状态、交互与适用的页面生成规则）组装页面；这里平铺展示全部 7 个模式的示例页面，端到端示例可在下方切换查看。</p>
-  </header>
+  <p>按业务口径划分筛选范围。相邻一级卡片使用 --space-card-l1-gap，局部空状态保留操作入口。</p></header>
   <article class="docs-sheet">
     <section class="docs-section">
       <header class="docs-section-head"><div><h2>模式示例</h2><p>375 宽示例，可在预览内滚动、操作；示例数据为虚构。</p></div></header>
@@ -66,7 +66,7 @@
       <header class="docs-section-head"><div><h2>端到端示例</h2><p>只依据 Skill 资料从需求生成的完整页面，用来验证模式与规则；可在预览内操作。</p></div></header>
       <div class="pt-switch pt-switch-wrap" role="tablist" aria-label="端到端示例"><button type="button" role="tab" id="e2e-customer" aria-selected="true" tabindex="0" data-k="customer">客户账户</button><button type="button" role="tab" id="e2e-stock-diagnosis" aria-selected="false" tabindex="-1" data-k="stock-diagnosis">宁德时代 · 个股诊断</button><button type="button" role="tab" id="e2e-approval" aria-selected="false" tabindex="-1" data-k="approval">费用报销审批</button><button type="button" role="tab" id="e2e-article" aria-selected="false" tabindex="-1" data-k="article">知识库文章</button><button type="button" role="tab" id="e2e-esign" aria-selected="false" tabindex="-1" data-k="esign">国金智慧签</button><button type="button" role="tab" id="e2e-esign-login" aria-selected="false" tabindex="-1" data-k="esign-login">国金智慧签 · 登录</button><button type="button" role="tab" id="e2e-leave" aria-selected="false" tabindex="-1" data-k="leave">请假申请</button></div>
       <div class="pt-more" role="tabpanel" id="e2e-panel" aria-labelledby="e2e-customer">
-        <div class="panel"><div class="pt-frame"><iframe id="e2e-frame" title="客户账户" src="../../planning/e2e/customer.html"></iframe></div></div>
+        <div class="panel"><div class="pt-frame"><iframe id="e2e-frame" title="客户账户"></iframe></div></div>
         <div class="pt-info" id="e2e-info"></div>
       </div>
     </section>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国金移动端设计规范 · 股票概念色块 Stock Concept</title>
+<link rel="stylesheet" href="../../assets/styles/gj-b2b-mobile-tokens.css?v=20261020-display">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
+<style>
+body{background:var(--ds-background-background)}
+.docs-sheet+.docs-sheet{margin-top:24px}
+.docs-sheet,.docs-section{scroll-margin-top:24px}
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.state,.demo{display:flex;flex-direction:column;min-width:0;padding:20px;border-radius:var(--docs-panel-radius);background:var(--ds-background-background)}
+.state .phone-stage,.demo .phone-stage{padding:0;background:transparent;width:100%;margin-block:auto}
+.phone-frame{border-radius:0;box-shadow:none}
+.phone-viewport{overflow:hidden}
+.demo{align-self:stretch;min-height:var(--docs-interaction-stage-min-height);justify-content:center}
+.feedback{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--ds-border-default);color:var(--ds-text-secondary);line-height:22px}
+.check input{accent-color:var(--ds-text-blue)}
+.docs-spec-table{min-width:0}
+.docs-spec-table th:first-child{width:clamp(128px,16vw,200px)}
+@media(max-width:1050px){.states{grid-template-columns:1fr}}
+@media(max-width:650px){
+ .state,.demo{padding:12px}
+ .docs-spec-table th:first-child{width:94px}
+ .docs-spec-table :is(td,th){padding-inline:10px}
+}
+</style>
+</head>
+<body>
+<main class="docs-shell">
+ <header class="docs-page-head">
+  <div class="docs-eyebrow">数据展示组件 · Data Display</div>
+  <h1>股票概念色块 Stock Concept</h1>
+  <p>在同一组色块中对比各概念的涨跌幅和股票只数。颜色表示涨跌方向，色块宽度反映波动幅度，底色深浅反映同方向排名。</p>
+ </header>
+ <article class="docs-sheet" id="stock-states">
+  <section class="docs-section">
+   <header class="docs-section-head"><div><h2>组件状态</h2><p>默认显示全部概念。选中后，描边跟随涨跌方向，其余色块降低至 55% 不透明度。</p></div></header>
+   <div class="states">
+    <div class="state"><span class="docs-stage-label">默认态 · 全部概念</span><div id="stock-default"></div></div>
+    <div class="state"><span class="docs-stage-label">选中态 · 下跌概念</span><div id="stock-selected"></div></div>
+   </div>
+  </section>
+ </article>
+ <article class="docs-sheet">
+  <section class="docs-section" id="stock-interactive">
+   <header class="docs-section-head"><div><h2>交互演示</h2><p>点击色块选中，再次点击取消。内容超出 375 宽画幅时，可左右滑动查看。</p></div></header>
+   <div class="playground">
+    <div class="demo"><div data-component="stock-concept" id="case-stage"></div></div>
+    <aside class="controls docs-surface-white">
+     <h3 class="control-title">属性控制</h3>
+     <div class="control-fields">
+      <div class="field"><label for="case-mode">数据场景</label>
+       <select id="case-mode"><option>概念与只数</option><option>混合涨跌</option><option>全部下跌</option><option>全部平盘</option><option>全部缺失</option><option>相同幅度</option><option>长名称</option></select>
+      </div>
+      <div class="field"><label for="stock-choice">选中概念</label><select id="stock-choice"><option value="">未选中</option></select></div>
+     </div>
+     <label class="check"><input type="checkbox" checked id="summary">显示“其他”汇总项</label>
+     <p class="feedback" id="feedback" aria-live="polite">当前未选中概念</p>
+    </aside>
+   </div>
+  </section>
+  <section class="docs-section" id="stock-rules">
+   <header class="docs-section-head"><div><h2>使用规则</h2><p>同组概念使用相同的统计时点和计算口径。</p></div></header>
+   <div class="docs-spec-table-wrap">
+    <table class="docs-spec-table" aria-label="股票概念色块使用规则">
+     <thead><tr><th scope="col">主题</th><th scope="col">规则</th></tr></thead>
+     <tbody>
+      <tr><td>内容</td><td>首行展示概念名称和股票只数，第二行展示带正负号的涨跌幅。</td></tr>
+      <tr><td>排列顺序</td><td>按涨跌幅从高到低排列，缺失值排在有效值之后。</td></tr>
+      <tr><td>涨跌颜色</td><td>上涨用红色，下跌用绿色。上涨和下跌分别按涨幅、跌幅从大到小排名，同幅同色。每组按去重名次依次映射深、中、浅三档，首名最深。平盘、缺失及汇总不参与排名。</td></tr>
+      <tr><td>色块宽度</td><td>先保证文字和数值完整，再按涨跌幅绝对值分配剩余宽度。空间不足时横向滚动。</td></tr>
+      <tr><td>平盘与缺失</td><td>平盘显示 0%，缺失显示 --，均使用中性色。</td></tr>
+      <tr><td>其他</td><td>仅展示名称和只数，固定宽度并置于末尾，不参与排序和涨跌着色。</td></tr>
+      <tr><td>选择反馈</td><td>同一时间只选中一个概念。上涨、下跌分别使用红色、绿色描边，平盘、缺失和“其他”使用中性描边。</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+ </article>
+</main>
+<script src="../phone-stage.js?v=20261216-tabs14"></script>
+<script src="../../assets/scripts/gj-m-stock-concept.js?v=20261216-rank"></script>
+<script src="../../assets/scripts/gj-m-markup.js?v=20261216-mobile"></script>
+<script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script>
+<script src="../component-cases.js?v=20261216-stock2"></script>
+</body></html>

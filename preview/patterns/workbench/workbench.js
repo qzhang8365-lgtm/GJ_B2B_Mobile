@@ -13,8 +13,9 @@ const TOOLS=[['渠道新增','building'],['渠道流转','transactionProgress'],
 /* 标签按层级选样式（PR-012）：上报需求两级——紧急程度 filled、状态 default；超时关注只有一级——类型 default */
 const URG={'紧急':'red','普通':'grey'};
 const entry=([t,c,name,desc,who,when,urg],alert)=>`<a class="pk-entry" href="javascript:void 0" data-go="${K.esc(name)}"><div class="pk-entry-head">${alert?K.tag(t,c,{small:1}):''}<p class="pk-entry-title">${K.esc(name)}</p>${alert?'':K.tag(t,c,{small:1})}</div><p class="pk-entry-desc">${K.esc(desc)}</p><div class="pk-entry-meta">${urg?K.tag(urg,URG[urg],{small:1,filled:1}):''}<span>${who}</span><span class="${alert?'is-alert':''}">${when}</span></div></a>`;
-function focusCard(o){const list=FOCUS[o.focus||'report'];const body=o.focusEmpty?`<p class="pk-note pk-center">暂无需要关注的事项</p>`:`<div>${list.slice(0,3).map(e=>entry(e,o.focus==='overdue')).join('')}</div><div class="pk-more">${K.textBtn('查看全部 '+(list.length+2)+' 条',{arrow:1,data:'data-more="重点关注"'})}</div>`;
-  return K.card({id:'m-focus',title:'重点关注'},`<div class="wb-stack">${K.tabs(['上报需求 5','超时关注 5'],o.focus==='overdue'?1:0,{kind:'round',size:'medium',label:'关注类型'})}${body}</div>`,'data-mod="focus"')}
+function focusCard(o){const list=FOCUS[o.focus||'report'];const entries=o.focusEmpty?`<p class="pk-note pk-center">暂无需要关注的事项</p>`:`<div>${list.slice(0,3).map(e=>entry(e,o.focus==='overdue')).join('')}</div>`;const more=o.focusEmpty?'':`<div class="pk-more">${K.textBtn('查看全部 '+(list.length+2)+' 条',{arrow:1,data:'data-more="重点关注"'})}</div>`;
+  return K.card({id:'m-focus',title:'重点关注',cls:'gj-m-card-compact'},`<div class="wb-stack"><div class="wb-filter-body">${K.tabs(['上报需求 5','超时关注 5'],o.focus==='overdue'?1:0,{kind:'round',size:'medium',label:'关注类型'})}${entries}</div>${more}</div>`,'data-mod="focus"')}
+
 function channelCard(o){const p=o.period||'week';
   if(o.modError)return K.card({id:'m-channel',title:'我的渠道'},`<div class="wb-err"><p class="pk-note">数据加载失败</p>${K.textBtn('重新加载',{data:'data-reload'})}</div>`,'data-mod="channel"');
   return K.card({id:'m-channel',title:'我的渠道',sub:'数据截至 '+(p==='week'?'本周':'本月')+' · 每日 9:00 更新'},`<div class="wb-stack">${K.tabs(['本周','本月'],p==='week'?0:1,{kind:'segment',size:'medium',label:'统计周期'})}${K.tiles(PERIOD[p])}${K.group('过程跟进',K.metrics(PROC[p]))}${K.group('渠道星级分布',K.progressExpand(STAR,o.star===undefined?'五星':o.star))}</div>`,'data-mod="channel"')}
@@ -31,8 +32,9 @@ function page(o={}){const top=`<div class="pk-top">${o.nav!==false?K.navbar('渠
 
 const CSS=K.CSS+`
 .wb-stack{display:flex;flex-direction:column;gap:var(--space-card-l1-section-gap)}
-/* WB-4：页签与标题、条目视觉各 8。基座的页签条上下 8 内边距只用来容纳热区，在卡片内已用负外边距抵消；这里再把标题间距 12、段落间距 16 收到 8 */.wb-stack>.gj-m-tabs[data-kind=round]{margin-top:calc(-1 * (var(--space-8) + var(--space-4)));margin-bottom:calc(-1 * var(--space-16))}
-.wb-stack>.gj-m-tabs[data-kind=segment]{width:100%}
+/* WB-4：Card已有compact变体负责标题间距8；业务组合正向gap8，去掉旧Tabs负边距补救。 */
+.wb-filter-body{display:flex;flex-direction:column;gap:var(--space-8)}
+.wb-stack>.gj-m-tabs-layout[data-kind=segment]{width:100%;margin-inline:0}
 .pk-center{text-align:center;padding:var(--space-16) 0}
 .wb-err{display:flex;flex-direction:column;align-items:center;gap:var(--space-8);padding:var(--space-16) 0}
 .gj-m-card{scroll-margin-top:var(--wb-top,96px)}`;

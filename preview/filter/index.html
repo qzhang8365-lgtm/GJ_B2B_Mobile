@@ -19,7 +19,7 @@
     .lab>div{width:100%}
     @media(max-width:960px){.grid2{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -27,7 +27,7 @@
     <div class="docs-eyebrow">信息录入组件 · Data Entry</div>
     <h1>筛选 Filter</h1>
     <p>在结果页切换筛选或排序条件，结果即时刷新。条件多时用全部筛选弹层；有层级的条件用级联选择器。</p>
-  </header>
+  <p>少量互斥选项优先平铺，较多可横滚。时间或排序下拉只显示一个方向图标，展开向上，收起向下。底部筛选主标题 16/24、600。</p></header>
 
   <article class="docs-sheet">
     <section class="docs-section">
@@ -155,11 +155,43 @@
         if(open==='sort'||open==='type'||open==='term')ct.querySelectorAll('.gj-m-selection-item').forEach(x=>x.addEventListener('click',()=>{S[open]=x.dataset.v;fin(open)}));
         if(open==='risk'){ct.querySelectorAll('.gj-m-selection-item').forEach(x=>x.addEventListener('click',()=>{const v=x.dataset.v;draftRisk=draftRisk.includes(v)?draftRisk.filter(y=>y!==v):draftRisk.concat(v);draw()}));
           ct.querySelector('[data-act="reset"]').addEventListener('click',()=>{draftRisk=[];draw()});ct.querySelector('[data-act="ok"]').addEventListener('click',()=>{S.risk=RISK.filter(r=>draftRisk.includes(r));fin('risk')})}}
-      function openSheet(){let draft=JSON.parse(JSON.stringify(S.adv));const back=()=>ct.querySelector('[data-k="adv"]').focus();
-        const r=()=>{pop.innerHTML=sheet(draft);const p=pop.firstElementChild,close=()=>{pop.innerHTML='';back()};
-          p.addEventListener('click',e=>{if(e.target===p)close()});p.querySelector('.gj-m-popup-close').addEventListener('click',close);
-          p.querySelectorAll('.gj-m-filter-option').forEach(o=>o.addEventListener('click',()=>{const g=o.closest('[data-g]'),k=g.dataset.g,v=o.dataset.v,cur=draft[k]||[];draft[k]=g.dataset.multi==='1'?(cur.includes(v)?cur.filter(x=>x!==v):cur.concat(v)):(cur.includes(v)?[]:[v]);r()}));
-          p.querySelector('[data-act="reset"]').addEventListener('click',()=>{draft={};r()});p.querySelector('[data-act="ok"]').addEventListener('click',()=>{S.adv=draft;pop.innerHTML='';draw();back()})};r()}
+      function openSheet(){
+        let draft=JSON.parse(JSON.stringify(S.adv));
+        const trigger=()=>ct.querySelector('[data-k="adv"]');
+        trigger().setAttribute('aria-expanded','true');
+        pop.innerHTML=sheet(draft);
+        const p=pop.firstElementChild,buttons=[...p.querySelectorAll('button')];
+        const close=(apply=false)=>{
+          pop.innerHTML='';
+          if(apply){S.adv=draft;draw()}
+          trigger().setAttribute('aria-expanded','false');
+          trigger().focus();
+        };
+        const options=p.querySelectorAll('.gj-m-filter-option');
+        const sync=()=>options.forEach(o=>{
+          const key=o.closest('[data-g]').dataset.g;
+          o.setAttribute('aria-pressed',String((draft[key]||[]).includes(o.dataset.v)));
+        });
+        p.addEventListener('click',e=>{if(e.target===p)close()});
+        p.addEventListener('keydown',e=>{
+          if(e.key==='Escape'){e.preventDefault();close();return}
+          if(e.key!=='Tab')return;
+          const first=buttons[0],last=buttons[buttons.length-1];
+          if(d.activeElement===(e.shiftKey?first:last)){
+            e.preventDefault();(e.shiftKey?last:first).focus();
+          }
+        });
+        const cancel=p.querySelector('.gj-m-popup-close');
+        cancel.addEventListener('click',()=>close());
+        options.forEach(o=>o.addEventListener('click',()=>{
+          const g=o.closest('[data-g]'),k=g.dataset.g,v=o.dataset.v,cur=draft[k]||[];
+          draft[k]=g.dataset.multi==='1'?(cur.includes(v)?cur.filter(x=>x!==v):cur.concat(v)):(cur.includes(v)?[]:[v]);
+          sync();
+        }));
+        p.querySelector('[data-act="reset"]').addEventListener('click',()=>{draft={};sync()});
+        p.querySelector('[data-act="ok"]').addEventListener('click',()=>close(true));
+        cancel.focus();
+      }
       draw()})}
   ['pAlign','pNum'].forEach(id=>$(id).addEventListener('change',renderLab));renderLab();
 })();

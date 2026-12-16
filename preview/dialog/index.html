@@ -19,7 +19,8 @@
     .lab>div{width:100%}
     @media(max-width:960px){.grid2{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../../assets/icons/icon-content.js"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -41,7 +42,7 @@
     </section>
 
     <section class="docs-section" id="dialog-bottom">
-      <header class="docs-section-head"><div><h2>底部弹窗</h2><p>内容较多、含表单或连续操作时使用。无标题时顶部放拖拽条；有标题时放关闭按钮。</p></div></header>
+      <header class="docs-section-head"><div><h2>底部弹窗</h2><p>内容较多、含表单或连续操作时使用。无标题时顶部放拖拽条；有标题时放关闭按钮。底部主标题 H4-CN-S 16/24、600，内部模块标题至少低一级。滚动时标题栏和操作区固定。</p></div></header>
       <div class="grid2">
         <div class="panel gray"><span class="docs-stage-label">无标题</span><div data-demo="b1"></div></div>
         <div class="panel gray"><span class="docs-stage-label">有标题</span><div data-demo="b2"></div></div><div class="panel gray"><span class="docs-stage-label">居中标题与副标题</span><div data-demo="b3"></div></div><div class="panel gray"><span class="docs-stage-label">左对齐标题与副标题</span><div data-demo="b4"></div></div>
@@ -54,6 +55,7 @@
         <div class="lab"><div id="lab"></div></div>
         <aside class="controls docs-surface-white"><h3 class="control-title">属性控制</h3><div class="control-fields">
           <div class="field"><label for="pType">底部弹窗</label><select id="pType"><option value="titled" selected>有标题</option><option value="sheet">无标题</option></select></div>
+          <div class="field"><label for="pAlign">标题对齐</label><select id="pAlign"><option value="center">居中</option><option value="left">左对齐</option></select></div><label class="ck"><input type="checkbox" id="pLong">长标题</label>
           <label class="ck"><input type="checkbox" id="pSubtitle">显示副标题</label><div class="field"><label for="pSubtitleText">副标题文案</label><input id="pSubtitleText" value="请选择本次转账使用的账户"></div><label class="ck"><input type="checkbox" id="pMask" checked>点击遮罩关闭</label>
         </div></aside>
       </div>
@@ -72,18 +74,22 @@
       </tbody></table></div>
     </section>
   </article>
-</main>
+</main><script src="../../assets/scripts/gj-m-markup.js"></script><script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script>
 <script>
 (()=>{
   const $=id=>document.getElementById(id);
+  GJMarkup.root=GJPhone.ROOT;
   const ICON=new URL('../../assets/icons/iconfont/',location.href).href;
-  const ic=n=>`<span class="gj-icon" style="--gj-icon:url('${ICON}${n}.svg')" aria-hidden="true"></span>`;
+  const iconUrl=n=>location.protocol==='file:' && window.GJ_ICON_CONTENT?.svg[n+'.svg']
+    ? 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GJ_ICON_CONTENT.svg[n+'.svg']).replace(/'/g,'%27')
+    : ICON+n+'.svg';
+  const ic=n=>`<span class="gj-icon" style="--gj-icon:url('${iconUrl(n)}')" aria-hidden="true"></span>`;
   const BTN=(t,p,cls='')=>`<button type="button" class="gj-m-button gj-m-button-large ${p?'gj-m-button-primary':'gj-m-button-tertiary'} ${cls}">${t}</button>`;
   const head=o=>`<div class="gj-m-dialog-header">${o.icon?`<span class="gj-icon gj-m-dialog-icon${o.icon==='default'?'':' is-'+o.icon}" aria-hidden="true"></span>`:''}${o.title?`<h2 class="gj-m-dialog-title" id="dlgT">${o.title}</h2>`:''}${o.msg?`<p class="gj-m-dialog-message" id="dlgM">${o.msg}</p>`:''}</div>`;
   const panel=(o,btns)=>`<div class="gj-m-dialog-panel" role="dialog" aria-modal="true"${o.title?' aria-labelledby="dlgT"':''}${o.msg?' aria-describedby="dlgM"':''} tabindex="-1">${head(o)}${btns?`<div class="gj-m-dialog-footer">${btns}</div>`:''}</div>`;
   const center=(o,btns)=>`<div class="gj-m-dialog">${panel(o,btns)}</div>`;
   const BODY=()=>payeeRows();
-  const sheet=(o)=>`<div class="gj-m-popup"><div class="gj-m-popup-panel gj-m-popup-dialog" role="dialog" aria-modal="true"${o.title?' aria-labelledby="shT"':' aria-label="选择收款账户"'} tabindex="-1">${o.title?`<div class="gj-m-popup-header${o.line?' gj-m-popup-header-line':''}" data-align="${o.align||'center'}"><div class="gj-m-popup-header-row"><span class="gj-m-popup-title" id="shT">${o.title}</span><button type="button" class="gj-m-popup-close" aria-label="关闭">${ic('icf_system_close-md')}</button></div>${o.subtitle?`<p class="gj-m-popup-subtitle">${o.subtitle}</p>`:''}</div>`:'<div class="gj-m-popup-bar" aria-hidden="true"></div>'}<div class="gj-m-popup-body">${o.body||BODY(o.rows||6)}</div><div class="gj-m-popup-footer">${BTN('取消')}${BTN('确认',1)}</div></div></div>`;
+  const sheet=(o)=>`<div class="gj-m-popup"><div class="gj-m-popup-panel gj-m-popup-dialog" role="dialog" aria-modal="true"${o.title?' aria-labelledby="shT"':' aria-label="选择收款账户"'} tabindex="-1">${o.title?GJMarkup.render('dialog','panelHeader',{id:'shT',align:o.align||'center',line:o.line,title:o.title,subtitle:o.subtitle}):'<div class="gj-m-popup-bar" aria-hidden="true"></div>'}<div class="gj-m-popup-body">${o.body||BODY(o.rows||6)}</div><div class="gj-m-popup-footer">${BTN('取消')}${BTN('确认',1)}</div></div></div>`;
   const CSS='html,body{overflow:hidden;background:transparent}.ph{position:relative;width:100%;max-width:3.75rem;margin:0 auto;height:100%;overflow:hidden;background:var(--ds-background-background);display:flex;flex-direction:column}.ph>.gj-m-navbar{flex:none}'+
     '.heads{display:flex;flex-direction:column;gap:.12rem;max-width:3.75rem;margin:0 auto;padding:.12rem 0}.heads.st{display:grid;grid-template-columns:repeat(auto-fit,1.60rem);justify-content:center;max-width:none}.heads.hz{grid-template-columns:repeat(auto-fit,1.80rem);align-items:start}.trig{display:flex;flex-direction:column;gap:.12rem}';
   const FIX='html,body,.page{height:100%}';
@@ -116,18 +122,18 @@
   show('b2',`<div class="ph">${APPH}${sheet({title:'选择收款账户',line:1,body:payeeRows()})}</div>`,640);
   show('b3',`<div class="ph">${APPH}${sheet({title:'选择收款账户',subtitle:'请选择本次转账使用的账户',body:payeeRows()})}</div>`,640);
   show('b4',`<div class="ph">${APPH}${sheet({title:'选择收款账户',subtitle:'请选择本次转账使用的账户',align:'left',line:true,body:payeeRows()})}</div>`,640);
-  function render(){const T=$('pType').value,M=$('pMask').checked,S=$('pSubtitle').checked,ST=$('pSubtitleText').value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));$('pSubtitle').disabled=T!=='titled';$('pSubtitleText').disabled=T!=='titled'||!S;let payee=null;
+  function render(){const T=$('pType').value,M=$('pMask').checked,S=$('pSubtitle').checked,ST=$('pSubtitleText').value;$('pSubtitle').disabled=T!=='titled';$('pSubtitleText').disabled=T!=='titled'||!S;let payee=null;
     const f=GJPhone.swatch($('lab'),{html:`<div class="ph">${APP()}<div id="host"></div></div>`,css:CSS+APPCSS+FIX,height:640});
     f.addEventListener('load',()=>{const d=f.contentDocument,host=d.getElementById('host'),toast=d.getElementById('toast');let trigger=null;
       const say=t=>{clearTimeout(say.t1);clearTimeout(say.t2);toast.innerHTML=`<div class="gj-m-toast-layer" role="status"><div class="gj-m-notice" data-tone="default"><span class="gj-m-notice-text">${t}</span></div></div>`;const el=toast.firstElementChild;say.t1=setTimeout(()=>{el.classList.add('is-leaving');say.t2=setTimeout(()=>{if(toast.firstElementChild===el)toast.innerHTML=''},200)},1500)};
       const key=e=>{if(e.key==='Escape'){e.preventDefault();close()}
-        if(e.key==='Tab'){const fs=[...host.querySelectorAll('button,[tabindex="0"]')];if(!fs.length)return;const a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}};
+        if(e.key==='Tab'){const fs=[...host.querySelectorAll('button,[tabindex="0"]')];if(!fs.length)return;const a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&(d.activeElement===a||d.activeElement===host.querySelector('[role=dialog]'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}};
       const close=(msg)=>{host.innerHTML='';d.removeEventListener('keydown',key,true);if(trigger)trigger.focus();if(msg)say(msg)};
-      const open=(html,from,focusSel)=>{trigger=from;host.innerHTML=html;const mask=host.firstElementChild,pn=mask.firstElementChild;
+      const open=(html,from,focusSel)=>{trigger=from;host.innerHTML=GJPhone.inlineIcons(html);const mask=host.firstElementChild,pn=mask.firstElementChild;
         mask.addEventListener('click',e=>{if(e.target===mask&&M)close()});const x=host.querySelector('.gj-m-popup-close');if(x)x.addEventListener('click',()=>close());
         d.addEventListener('keydown',key,true);(focusSel?host.querySelector(focusSel):pn).focus();return host};
       const pick=d.getElementById('pick'),del=d.querySelector('.del'),pay=d.querySelector('.pay');
-      const openSheet=from=>{let sel=payee;const h=open(sheet({title:T==='titled'?'选择收款账户':'',subtitle:T==='titled'&&S?ST:'',line:1,body:payeeRows()}),from);
+      const openSheet=from=>{let sel=payee;const h=open(sheet({align:$('pAlign').value,title:T==='titled'?($('pLong').checked?'选择用于本次跨行批量转账业务的收款银行账户':'选择收款账户'):'',subtitle:T==='titled'&&S?ST:'',line:1,body:payeeRows()}),from);
         h.querySelectorAll('.gj-m-selection-item').forEach(r=>{const choose=()=>{h.querySelectorAll('.gj-m-selection-item').forEach(x=>x.setAttribute('aria-checked','false'));r.setAttribute('aria-checked','true');sel=+r.dataset.i};
           if(sel===+r.dataset.i)r.setAttribute('aria-checked','true');
           r.addEventListener('click',choose)});
@@ -141,7 +147,7 @@
           h.querySelector('.no').addEventListener('click',()=>close());h.querySelector('.ok').addEventListener('click',()=>{close();openSheet(pick)});return}
         const [n]=PAYEES[payee];const h=open(center({icon:'success',title:'转账已提交',msg:`20,000.00 元转至 ${n}，预计 2 小时内到账。`},BTN('我知道了',1,'ok')),pay,'.ok');
         h.querySelector('.ok').addEventListener('click',()=>close())})})}
-  $('pType').addEventListener('change',render);$('pMask').addEventListener('change',render);$('pSubtitle').addEventListener('change',render);$('pSubtitleText').addEventListener('input',render);render();
+  for(const id of ['pLong','pAlign']) $(id).addEventListener('change',render);$('pType').addEventListener('change',render);$('pMask').addEventListener('change',render);$('pSubtitle').addEventListener('change',render);$('pSubtitleText').addEventListener('input',render);render();
 })();
 </script>
 </body>

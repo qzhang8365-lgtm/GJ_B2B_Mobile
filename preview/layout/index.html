@@ -67,10 +67,10 @@
     .sp-rule{border:1px solid var(--ds-border-secondary);border-radius:14px;padding:18px}.sp-rule-num{font:600 12px/20px var(--mono);color:var(--ds-text-blue);margin-bottom:6px}.sp-rule p{margin:0;font-size:14px;line-height:22px}
     @media(max-width:1100px){.demo-layout{grid-template-columns:1fr}.sp-rules{grid-template-columns:1fr}.scale,.sem-table{overflow-x:auto}.scale-row,.sem-row{min-width:860px}}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 <script src="../_data/tokens.js?v=20261020-data1"></script></head>
 <body><main class="shell">
-  <header class="intro"><div class="eyebrow">基础规范 · Foundations</div><h1>布局 Layout</h1><p>通过屏幕宽度适配、栏栅格与间距体系共同控制移动端页面的信息密度与空间秩序。以 375×812 为设计基准，375 不是固定页面宽度。根字号按 <code>min(100vw / 3.75, 120px)</code> 随屏宽缩放，450px 起封顶；宽屏宽度撑满，通过增加列数承载更多信息，而不是继续放大组件。</p></header>
+  <header class="intro"><div class="eyebrow">基础规范 · Foundations</div><h1>布局 Layout</h1><p>通过屏幕宽度适配、栏栅格与间距体系共同控制移动端页面的信息密度与空间秩序。以 375×812 为设计基准，375 不是固定页面宽度。根字号按 <code>min(100vw / 3.75, 120px)</code> 随屏宽缩放，450px 起封顶；宽屏宽度撑满，通过增加列数承载更多信息，而不是继续放大组件。</p><p>相邻一级卡片按可见边缘量一次 --space-card-l1-gap。375 下为 12px，420 下根字号 112px 时约 13.44px。X/Y 轴刻度与单位固定 12px。</p></header>
 
   <section class="section"><div class="section-heading"><div class="title-group"><h2>屏幕宽度适配</h2><span class="sub">Responsive viewport</span></div><span class="count">375 baseline</span></div>
     <p class="section-desc">点击下方档位切换预览宽度。示例页全部使用基座组件与语义间距，卡片列表与底部按钮按各档规则变化。</p>

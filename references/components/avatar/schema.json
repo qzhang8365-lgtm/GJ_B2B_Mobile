@@ -8,11 +8,237 @@
     "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
     "page": "头像Avatar（58:776）",
     "nodes": {
-      "avatar": "58:779 Avatar（Fill=image|default × circle=false|true × Size=44|36|32，12 变体；2026-10-14 设计方按审计改名）",
+      "avatar": "58:779 Avatar（Fill=image|default|logo × Circle=false|true × Size=44|36|32，18 个 Figma 变体）",
       "usage": "1108:6"
     },
     "extractedAt": "2026-10-14",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "58:776",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "Avatar": {
+        "nodeId": "58:779",
+        "name": "Avatar",
+        "componentSetKey": "7bd14c2660865cae85abdc7a31840425ba071c01",
+        "defaultVariantId": "58:780",
+        "variants": [
+          {
+            "nodeId": "58:780",
+            "name": "Fill=image, Circle=false, Size=44",
+            "componentKey": "7f436991c903870b82ae68af5e8b29c638836f7c",
+            "properties": {
+              "Fill": "image",
+              "Circle": "false",
+              "Size": "44"
+            }
+          },
+          {
+            "nodeId": "893:2621",
+            "name": "Fill=image, Circle=false, Size=36",
+            "componentKey": "fcd417af42be206bfc3f45d090bfb83d6a7aadbf",
+            "properties": {
+              "Fill": "image",
+              "Circle": "false",
+              "Size": "36"
+            }
+          },
+          {
+            "nodeId": "1106:6543",
+            "name": "Fill=image, Circle=false, Size=32",
+            "componentKey": "c58a475f55a881ffdeca21215c8c788ecf8cc030",
+            "properties": {
+              "Fill": "image",
+              "Circle": "false",
+              "Size": "32"
+            }
+          },
+          {
+            "nodeId": "58:781",
+            "name": "Fill=image, Circle=true, Size=44",
+            "componentKey": "b8ef7959fd8699406164261baf3cb92d00bff5a5",
+            "properties": {
+              "Fill": "image",
+              "Circle": "true",
+              "Size": "44"
+            }
+          },
+          {
+            "nodeId": "893:2622",
+            "name": "Fill=image, Circle=true, Size=36",
+            "componentKey": "a7c02a002582fb28d742f40ae17979a089a6b1c1",
+            "properties": {
+              "Fill": "image",
+              "Circle": "true",
+              "Size": "36"
+            }
+          },
+          {
+            "nodeId": "1106:6544",
+            "name": "Fill=image, Circle=true, Size=32",
+            "componentKey": "ba4e85607892d80b5edf6687b265a76fe779e4a4",
+            "properties": {
+              "Fill": "image",
+              "Circle": "true",
+              "Size": "32"
+            }
+          },
+          {
+            "nodeId": "58:784",
+            "name": "Fill=default, Circle=false, Size=44",
+            "componentKey": "3d442e8a2403894f6a3ea3ccc49331b043545c1e",
+            "properties": {
+              "Fill": "default",
+              "Circle": "false",
+              "Size": "44"
+            }
+          },
+          {
+            "nodeId": "893:2625",
+            "name": "Fill=default, Circle=false, Size=36",
+            "componentKey": "6ddd55e9a5e69239e2c709153d8e13c5827d593e",
+            "properties": {
+              "Fill": "default",
+              "Circle": "false",
+              "Size": "36"
+            }
+          },
+          {
+            "nodeId": "1106:6545",
+            "name": "Fill=default, Circle=false, Size=32",
+            "componentKey": "928de6b86ee3c31142a28dde723f9ca4497be5f5",
+            "properties": {
+              "Fill": "default",
+              "Circle": "false",
+              "Size": "32"
+            }
+          },
+          {
+            "nodeId": "58:786",
+            "name": "Fill=default, Circle=true, Size=44",
+            "componentKey": "aaaa7a05e6e8304b6aaebf9e3d66eaf8393b1601",
+            "properties": {
+              "Fill": "default",
+              "Circle": "true",
+              "Size": "44"
+            }
+          },
+          {
+            "nodeId": "893:2627",
+            "name": "Fill=default, Circle=true, Size=36",
+            "componentKey": "d36cfcfb37a1b25265058f3a59eeaa0011d496c9",
+            "properties": {
+              "Fill": "default",
+              "Circle": "true",
+              "Size": "36"
+            }
+          },
+          {
+            "nodeId": "1106:6547",
+            "name": "Fill=default, Circle=true, Size=32",
+            "componentKey": "2408050447c8a3368bfd5efbbdf1b104885b65b6",
+            "properties": {
+              "Fill": "default",
+              "Circle": "true",
+              "Size": "32"
+            }
+          },
+          {
+            "nodeId": "1935:10385",
+            "name": "Fill=logo, Circle=false, Size=44",
+            "componentKey": "744049a1886b29fbc61339d7e794b4eb62bd6093",
+            "properties": {
+              "Fill": "logo",
+              "Circle": "false",
+              "Size": "44"
+            }
+          },
+          {
+            "nodeId": "1935:10387",
+            "name": "Fill=logo, Circle=false, Size=36",
+            "componentKey": "5dcfe9619afa3dd10fb93385d0f94969d32f30e0",
+            "properties": {
+              "Fill": "logo",
+              "Circle": "false",
+              "Size": "36"
+            }
+          },
+          {
+            "nodeId": "1935:10389",
+            "name": "Fill=logo, Circle=false, Size=32",
+            "componentKey": "eecdc3f74ccafad471602468eb222098b98d32c4",
+            "properties": {
+              "Fill": "logo",
+              "Circle": "false",
+              "Size": "32"
+            }
+          },
+          {
+            "nodeId": "1935:10391",
+            "name": "Fill=logo, Circle=true, Size=44",
+            "componentKey": "a78f44f984017dfbd64c9c3ea64d737309ec844f",
+            "properties": {
+              "Fill": "logo",
+              "Circle": "true",
+              "Size": "44"
+            }
+          },
+          {
+            "nodeId": "1935:10393",
+            "name": "Fill=logo, Circle=true, Size=36",
+            "componentKey": "1be04caaec88f4f4312173b885a4ba4b0beb95f9",
+            "properties": {
+              "Fill": "logo",
+              "Circle": "true",
+              "Size": "36"
+            }
+          },
+          {
+            "nodeId": "1935:10395",
+            "name": "Fill=logo, Circle=true, Size=32",
+            "componentKey": "085dd7602042eedf524ba88541340651971ca3e0",
+            "properties": {
+              "Fill": "logo",
+              "Circle": "true",
+              "Size": "32"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_user_user-fill",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1592:12336",
+              "name": "icf_user_user-fill",
+              "componentKey": "61fc9121effa6499ef620f6a29d1d6244b2779d4",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "4026:10350",
+              "name": "icf_user_user-fill",
+              "componentKey": "dd32db1104358a41ad60ec9fe6ef5be036ed6d0c",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "58:784",
+              "893:2625",
+              "1106:6545",
+              "58:786",
+              "893:2627",
+              "1106:6547"
+            ]
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1108:6",
+        "name": "头像 Avatar / 组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

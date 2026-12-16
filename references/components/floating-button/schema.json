@@ -9,7 +9,9 @@
     "page": "Mobile_按钮Button（11:1610）",
     "extractedAt": "2026-10-09",
     "readOnly": true,
-    "usageFrom": "设计方 2026-10-09 口头说明（Figma 中无用法说明）"
+    "usageFrom": "设计方 2026-10-09 口头说明（Figma 中无用法说明）",
+    "componentSetKey": "7e5ed490590a3f74014a08fdfcf5d27f83337daf",
+    "defaultVariantId": "161:6273"
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -19,7 +21,41 @@
   },
   "variants": {
     "count": 4,
-    "matrix": "2 color × 2 direction"
+    "matrix": "2 color × 2 direction",
+    "entries": [
+      {
+        "nodeId": "161:6273",
+        "componentKey": "00163cc9e1813e3683837a7f4c08f9e391992619",
+        "properties": {
+          "color": "default",
+          "direction": "to_top"
+        }
+      },
+      {
+        "nodeId": "1157:5110",
+        "componentKey": "e289043492612d84f7aedc563955f070b757cb19",
+        "properties": {
+          "color": "default",
+          "direction": "to_bottom"
+        }
+      },
+      {
+        "nodeId": "1157:5101",
+        "componentKey": "d1b508f3e171033f6a1f758106d13c6325db8fe6",
+        "properties": {
+          "color": "blue",
+          "direction": "to_top"
+        }
+      },
+      {
+        "nodeId": "1157:5112",
+        "componentKey": "e3c72b5e840bf2c8db00bb16fa823ae1f531f53f",
+        "properties": {
+          "color": "blue",
+          "direction": "to_bottom"
+        }
+      }
+    ]
   },
   "properties": {
     "color": {
@@ -40,6 +76,40 @@
       "icon": {
         "to_top": "icf_Arrow_up",
         "to_bottom": "icf_Arrow_down"
+      },
+      "iconComponents": {
+        "to_top": {
+          "boundComponent": {
+            "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+            "nodeId": "21:35",
+            "name": "icf_Arrow_up",
+            "componentKey": "ffc54193b0b3f94f5ddd3975f21fc31e4137c42c",
+            "remote": false
+          },
+          "libraryComponent": {
+            "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+            "nodeId": "2463:1789",
+            "componentKey": "7327aaa4dd79537cff1f4ef5ba4f5bda0505f898",
+            "name": "icf_Arrow_up",
+            "matchedBy": "General manifest 规范图标名精确匹配"
+          }
+        },
+        "to_bottom": {
+          "boundComponent": {
+            "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+            "nodeId": "21:36",
+            "name": "icf_Arrow_down",
+            "componentKey": "ae8b8371cce9415ce72aba342842e972f16865a4",
+            "remote": false
+          },
+          "libraryComponent": {
+            "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+            "nodeId": "2463:1790",
+            "componentKey": "ed3cc7170f4a6248348801da16bc12ba0046b10b",
+            "name": "icf_Arrow_down",
+            "matchedBy": "General manifest 规范图标名精确匹配"
+          }
+        }
       }
     },
     "icon": {

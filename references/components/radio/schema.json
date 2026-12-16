@@ -14,7 +14,126 @@
       "usage": "1017:73"
     },
     "extractedAt": "2026-10-12",
-    "readOnly": true
+    "readOnly": true,
+    "keyRegistrationExcluded": {
+      "1017:73": "组件说明页（FRAME），非母版"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Radio/Icon": {
+      "nodeId": "216:5181",
+      "componentSetKey": "ddfe881e117516d59f996bbad187d8514bde9793",
+      "defaultVariantId": "216:5180",
+      "variants": [
+        {
+          "nodeId": "216:5180",
+          "componentKey": "8f0fc0a1463182f1a839c869c53c92a74eebbec7",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "216:5177",
+          "componentKey": "c9e45f5c275bc3b33572b0f57f51c262cf17e549",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "216:5179",
+          "componentKey": "e71255055ffb0a40d8b316409e2ad823f6d503b7",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "true"
+          }
+        },
+        {
+          "nodeId": "216:5184",
+          "componentKey": "9807222fb5246de593e7cb9809958a4e5f3179b1",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "true"
+          }
+        }
+      ]
+    },
+    "Radio": {
+      "nodeId": "216:5194",
+      "componentSetKey": "8421e8d0951ae440755bd599a5632bd9b492cd06",
+      "defaultVariantId": "216:5193",
+      "variants": [
+        {
+          "nodeId": "216:5193",
+          "componentKey": "460d07f8df1d17c7e5cf6bbddf4937e8cc2633d3",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "216:5234",
+          "componentKey": "20d7877f010f7f29e334f39af89024be00fb59b4",
+          "properties": {
+            "Checked": "false",
+            "Disabled": "true"
+          }
+        },
+        {
+          "nodeId": "216:5214",
+          "componentKey": "7816c7fd6e3ec128df9a4bf07b4de4c3baa54c2c",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "216:5240",
+          "componentKey": "de2c0f84f3a457b79acb4160b13bb648389617dc",
+          "properties": {
+            "Checked": "true",
+            "Disabled": "true"
+          }
+        }
+      ]
+    },
+    "Radio/Group": {
+      "nodeId": "216:5339",
+      "componentSetKey": "474ac51d4098e521a446ba521280a15414d3825f",
+      "defaultVariantId": "216:5337",
+      "variants": [
+        {
+          "nodeId": "216:5337",
+          "componentKey": "52a8dbb6a18fa93d4d8734ad88e8662aa4bf259a",
+          "properties": {
+            "Number": "2"
+          }
+        },
+        {
+          "nodeId": "216:5340",
+          "componentKey": "c78d133ddd82b5f1a63256df7c4f60a6f476a8c0",
+          "properties": {
+            "Number": "3"
+          }
+        },
+        {
+          "nodeId": "216:5354",
+          "componentKey": "c2506d0f814e5680092aa5c59b6cd5775acf96b4",
+          "properties": {
+            "Number": "4"
+          }
+        },
+        {
+          "nodeId": "216:5373",
+          "componentKey": "71cec17debe10fea98f0de03716095b3138fdaa1",
+          "properties": {
+            "Number": "5"
+          }
+        }
+      ]
+    }
   },
   "foundation": { "file": "assets/styles/gj-b2b-mobile-components.css", "class": ".gj-m-radio / .gj-m-radio-input / .gj-m-radio-icon / .gj-m-radio-label / .gj-m-radio-group(-vertical)", "note": "原型基座" },
   "icon": {

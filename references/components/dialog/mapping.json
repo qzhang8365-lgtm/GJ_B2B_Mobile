@@ -36,7 +36,8 @@
     "icon.error": "Feedback/error&rise",
     "icon.warning": "Feedback/warning",
     "headerLine": "Border/default",
-    "radius": "--Radius-XL"
+    "radius": "--Radius-XL",
+    "bottom.title": "--ds-type-h4-cn-s-* / Text/Primary（仅底部 Panel_header）"
   },
   "assetMap": {
     "status": "基座内置 icf_system_check-circle-fill / close-circle-fill / warning-fill",
@@ -57,11 +58,12 @@
   "markup": {
     "confirm": "<div style=\"position:fixed;inset:0;z-index:30\"><div class=\"gj-m-dialog\"><div class=\"gj-m-dialog-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlgT\" aria-describedby=\"dlgM\" tabindex=\"-1\"><div class=\"gj-m-dialog-header\"><h2 class=\"gj-m-dialog-title\" id=\"dlgT\">同意该报销？</h2><p class=\"gj-m-dialog-message\" id=\"dlgM\">同意后将流转至财务复核。</p></div><div class=\"gj-m-dialog-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-tertiary\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">同意</button></div></div></div></div>",
     "result": "<div style=\"position:fixed;inset:0;z-index:30\"><div class=\"gj-m-dialog\"><div class=\"gj-m-dialog-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"resT\" tabindex=\"-1\"><div class=\"gj-m-dialog-header\"><span class=\"gj-icon gj-m-dialog-icon is-success\" aria-hidden=\"true\"></span><h2 class=\"gj-m-dialog-title\" id=\"resT\">验签通过</h2><p class=\"gj-m-dialog-message\">文件自签署后未被修改，全部签名有效。</p></div><div class=\"gj-m-dialog-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">知道了</button></div></div></div></div>",
-    "bottomTitle": "<div style=\"position:fixed;inset:0;z-index:30\"><div class=\"gj-m-popup\"><div class=\"gj-m-popup-panel gj-m-popup-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"gj-m-popup-header\" data-align=\"center\"><div class=\"gj-m-popup-header-row\"><span class=\"gj-m-popup-title\" id=\"popT\">驳回报销</span><button type=\"button\" class=\"gj-m-popup-close\" aria-label=\"关闭\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></button></div></div><div class=\"gj-m-popup-body\">…</div><div class=\"gj-m-popup-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-tertiary\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">确认驳回</button></div></div></div></div>",
+    "bottomTitle": "<div style=\"position:fixed;inset:0;z-index:30\"><div class=\"gj-m-popup\"><div class=\"gj-m-popup-panel gj-m-popup-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"gj-m-popup-header gj-m-popup-header-line\" data-align=\"center\"><div class=\"gj-m-popup-header-row\"><span class=\"gj-m-popup-title\" id=\"popT\">驳回报销</span><button type=\"button\" class=\"gj-m-popup-close\" aria-label=\"关闭\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></button></div></div><div class=\"gj-m-popup-body\">…</div><div class=\"gj-m-popup-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-tertiary\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">确认驳回</button></div></div></div></div>",
     "bottomBar": "<div style=\"position:fixed;inset:0;z-index:30\"><div class=\"gj-m-popup\"><div class=\"gj-m-popup-panel gj-m-popup-dialog\" role=\"dialog\" aria-modal=\"true\" aria-label=\"选择日期\" tabindex=\"-1\"><div class=\"gj-m-popup-bar\" aria-hidden=\"true\"></div><div class=\"gj-m-popup-body\">…</div><div class=\"gj-m-popup-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-tertiary\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">确认</button></div></div></div></div>",
     "fromPreview_popup_header_popup_title": "<div class=\"gj-m-popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"客户类型\"><div class=\"gj-m-popup-panel\"><div class=\"gj-m-popup-header gj-m-popup-header-action\"><button type=\"button\" class=\"gj-m-popup-cancel\">取消</button><span class=\"gj-m-popup-title\">客户类型</span><button type=\"button\" class=\"gj-m-popup-save\">保存</button></div><div class=\"gj-m-picker\"><ul class=\"gj-m-picker-column\" role=\"listbox\"><li class=\"gj-m-picker-item\" role=\"option\" aria-selected=\"false\">个人客户</li><li class=\"gj-m-picker-item\" role=\"option\" aria-selected=\"true\">机构客户</li><li class=\"gj-m-picker-item\" role=\"option\" aria-selected=\"false\">产品客户</li><li class=\"gj-m-picker-item\" role=\"option\" aria-selected=\"false\">私募基金</li><li class=\"gj-m-picker-item\" role=\"option\" aria-selected=\"false\">公募基金</li><li class=\"gj-m-picker-item\" role=\"option\" aria-selected=\"false\">信托计划</li><li class=\"gj-m-picker-item\" role=\"option\" aria-selected=\"false\">QFII</li></ul></div></div></div>",
     "fromPreview_popup_header_popup_close": "<div class=\"gj-m-popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"关注行业（可多选）\"><div class=\"gj-m-popup-panel\"><div class=\"gj-m-popup-header\"><span class=\"gj-m-popup-title\">关注行业（可多选）</span><button type=\"button\" class=\"gj-m-popup-close\" aria-label=\"关闭\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></button></div><div class=\"gj-m-selection\" role=\"group\"><button type=\"button\" class=\"gj-m-selection-item\" role=\"checkbox\" aria-checked=\"false\"><span class=\"gj-m-selection-item-content\"><span class=\"gj-m-selection-item-text\">银行</span><span class=\"gj-m-selection-check\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></span></span></button><button type=\"button\" class=\"gj-m-selection-item\" role=\"checkbox\" aria-checked=\"true\"><span class=\"gj-m-selection-item-content\"><span class=\"gj-m-selection-item-text\">证券</span><span class=\"gj-m-selection-check\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></span></span></button><button type=\"button\" class=\"gj-m-selection-item\" role=\"checkbox\" aria-checked=\"false\"><span class=\"gj-m-selection-item-content\"><span class=\"gj-m-selection-item-text\">保险</span><span class=\"gj-m-selection-check\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></span></span></button><button type=\"button\" class=\"gj-m-selection-item\" role=\"checkbox\" aria-checked=\"false\"><span class=\"gj-m-selection-item-content\"><span class=\"gj-m-selection-item-text\">新能源</span><span class=\"gj-m-selection-check\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></span></span></button><button type=\"button\" class=\"gj-m-selection-item\" role=\"checkbox\" aria-checked=\"true\"><span class=\"gj-m-selection-item-content\"><span class=\"gj-m-selection-item-text\">半导体</span><span class=\"gj-m-selection-check\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></span></span></button><button type=\"button\" class=\"gj-m-selection-item\" role=\"checkbox\" aria-checked=\"false\"><span class=\"gj-m-selection-item-content\"><span class=\"gj-m-selection-item-text\">医药生物</span><span class=\"gj-m-selection-check\"><span class=\"gj-icon\" aria-hidden=\"true\"></span></span></span></button></div><div class=\"gj-m-popup-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-tertiary gj-m-button-large\" data-act=\"cancel\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-primary gj-m-button-large\" data-act=\"ok\">确定<span data-n=\"\">（2）</span></button></div></div></div>",
-    "dialog": "<div class=\"gj-m-dialog\"><div class=\"gj-m-dialog-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlgT\" aria-describedby=\"dlgM\" tabindex=\"-1\"><div class=\"gj-m-dialog-header\"><h2 class=\"gj-m-dialog-title\" id=\"dlgT\">同意该报销？</h2><p class=\"gj-m-dialog-message\" id=\"dlgM\">同意后将流转至财务复核。</p></div><div class=\"gj-m-dialog-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-tertiary\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">同意</button></div></div></div>"
+    "dialog": "<div class=\"gj-m-dialog\"><div class=\"gj-m-dialog-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlgT\" aria-describedby=\"dlgM\" tabindex=\"-1\"><div class=\"gj-m-dialog-header\"><h2 class=\"gj-m-dialog-title\" id=\"dlgT\">同意该报销？</h2><p class=\"gj-m-dialog-message\" id=\"dlgM\">同意后将流转至财务复核。</p></div><div class=\"gj-m-dialog-footer\"><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-tertiary\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">同意</button></div></div></div>",
+    "panelHeader": "<div class=\"gj-m-popup-header gj-m-popup-header-line\" data-align=\"left\"><div class=\"gj-m-popup-header-row\"><span class=\"gj-m-popup-title\" id=\"accountTitle\">选择账户</span><button type=\"button\" class=\"gj-m-popup-close\" aria-label=\"关闭\"><span class=\"gj-icon\" style=\"--gj-icon:url('{ROOT}assets/icons/iconfont/icf_system_close-md.svg')\" aria-hidden=\"true\"></span></button></div><div class=\"gj-m-popup-subtitle\">仅展示已开通的账户</div></div>"
   },
   "interactionMap": {
     "open": "由明确操作打开；锁定背景滚动（body overflow:hidden）；焦点移入面板",
@@ -82,7 +84,10 @@
     "toast": "无需决策的结果用 Toast，不用弹窗",
     "keyboard": "含输入的底部弹层，键盘弹起时操作区仍可见"
   },
-  "pageRules": {},
+  "pageRules": {
+    "PR-021": "页面、卡片、分组、记录逐级区分。总览核心数字最突出，主要指标次之，基准等对比数字至少低一级。附属数据与字段协调，单位可弱化。GJTypeDisplay 强调数字统一绑定对应 NUM-S 字重 700，常规 400 和中等 500 保留。中文半粗体沿用 600。",
+    "PR-032": "默认字段名 Secondary 常规，值 Primary 常规或半粗，辅助说明 Tertiary（库名 Tiatery）。仅 compact 收起摘要允许三级字段名，同行同字号、同行高。"
+  },
   "pending": {},
   "markupNote": "markup 中 fromPreview_* 片段由 scripts/check-mapping.cjs 从预览页实际渲染补录（2026-10-19），与预览页一致；其余为手写的常用写法。",
   "templates": {
@@ -95,6 +100,17 @@
         "message": "同意后将流转至财务复核。",
         "footer": "<button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-tertiary\">取消</button><button type=\"button\" class=\"gj-m-button gj-m-button-large gj-m-button-primary\">同意</button>"
       }
+    },
+    "panelHeader": {
+      "tpl": "<div class=\"gj-m-popup-header{{#line}} gj-m-popup-header-line{{/line}}\" data-align=\"{{align}}\"><div class=\"gj-m-popup-header-row\"><span class=\"gj-m-popup-title\" id=\"{{id}}\">{{title}}</span><button type=\"button\" class=\"gj-m-popup-close\" aria-label=\"关闭\"><span class=\"gj-icon\" style=\"--gj-icon:url('{ROOT}assets/icons/iconfont/icf_system_close-md.svg')\" aria-hidden=\"true\"></span></button></div>{{#subtitle}}<div class=\"gj-m-popup-subtitle\">{{subtitle}}</div>{{/subtitle}}</div>",
+      "example": {
+        "align": "left",
+        "title": "选择账户",
+        "id": "accountTitle",
+        "line": true,
+        "subtitle": "仅展示已开通的账户"
+      },
+      "params": "用于底部面板，align 为 left 或 center，滚动正文时 line=true。"
     }
   }
 }

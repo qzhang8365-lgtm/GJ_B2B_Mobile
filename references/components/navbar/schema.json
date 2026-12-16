@@ -9,7 +9,53 @@
     "set": "31:696",
     "usageFrame": "953:1155",
     "extractedAt": "2026-10-09",
-    "readOnly": true
+    "readOnly": true,
+    "componentSetKey": "66bc6d7d9c90531d4024fc42009a41ce425b4cc4",
+    "defaultVariantId": "31:697",
+    "defaultInstanceSwaps": [
+      {
+        "property": "NavBackIcon#111:0",
+        "boundComponent": {
+          "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+          "nodeId": "21:23",
+          "name": "icf_Arrow_left",
+          "componentKey": "3032c891138431309fc164f7258cba6641915bfc",
+          "remote": false
+        },
+        "libraryComponent": {
+          "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+          "nodeId": "2463:1791",
+          "componentKey": "d7b421de74d090c440b8670837b88f12be04927d",
+          "name": "icf_Arrow_left",
+          "matchedBy": "General manifest 规范图标名精确匹配"
+        }
+      },
+      {
+        "property": "NavMoreIcon#111:34",
+        "boundComponent": {
+          "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+          "nodeId": "1595:6939",
+          "name": "icf_system_more",
+          "componentKey": "19e04d57048bcc223c786cab1fcb4aeba51a1c4a",
+          "remote": false
+        },
+        "libraryComponent": {
+          "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+          "nodeId": "2399:27",
+          "componentKey": "ff1a1acee6b1cc89d71ada405d9c716eb6cb74a6",
+          "name": "icf_system_more",
+          "matchedBy": "General manifest 规范图标名精确匹配"
+        }
+      }
+    ],
+    "relatedComponents": {
+      "statusBar": {
+        "nodeId": "227:5567",
+        "name": "state bar",
+        "componentKey": "bfc2cb7914d239318931c5c30978dd3c581d6a9b",
+        "role": "独立系统状态栏，预览示例使用"
+      }
+    }
   },
   "prototypeOnly": true,
   "variants": [
@@ -23,7 +69,8 @@
         "BackArrow": "true",
         "Children": "false",
         "Right": "false"
-      }
+      },
+      "componentKey": "e39baa97ee87d3e6014e778922d6815962c46073"
     },
     {
       "id": "31:703",
@@ -35,7 +82,8 @@
         "BackArrow": "true",
         "Children": "true",
         "Right": "true"
-      }
+      },
+      "componentKey": "ff56e1a8061cd30569cf7e505fd65aefd40f7ac4"
     },
     {
       "id": "31:713",
@@ -47,7 +95,8 @@
         "BackArrow": "true",
         "Children": "true",
         "Right": "false"
-      }
+      },
+      "componentKey": "f6ada6a0ec07e545136065743a9ec83bd25a3a1c"
     },
     {
       "id": "31:721",
@@ -59,7 +108,8 @@
         "BackArrow": "true",
         "Children": "true",
         "Right": "true"
-      }
+      },
+      "componentKey": "cb19278b2eed3dcee180f241dd32d3ef0392a435"
     },
     {
       "id": "31:730",
@@ -71,7 +121,8 @@
         "BackArrow": "true",
         "Children": "true",
         "Right": "false"
-      }
+      },
+      "componentKey": "5c0d318879034a35a731dc2ee75c26606d332cb3"
     },
     {
       "id": "31:739",
@@ -83,7 +134,8 @@
         "BackArrow": "false",
         "Children": "true",
         "Right": "true"
-      }
+      },
+      "componentKey": "b97469789ffd7c0797be5e2cf105cf937f83915e"
     },
     {
       "id": "31:747",
@@ -95,7 +147,8 @@
         "BackArrow": "false",
         "Children": "true",
         "Right": "false"
-      }
+      },
+      "componentKey": "79f6cdc5cee144e41ed3667ab097eddd9c479f82"
     },
     {
       "id": "31:753",
@@ -107,7 +160,8 @@
         "BackArrow": "false",
         "Children": "true",
         "Right": "true"
-      }
+      },
+      "componentKey": "2d49c8c9bb5006bb5da47f80136f1a168e49497a"
     },
     {
       "id": "31:762",
@@ -119,7 +173,8 @@
         "BackArrow": "false",
         "Children": "true",
         "Right": "false"
-      }
+      },
+      "componentKey": "3ea0e99ccbe518116ad760fd5f923d2f51a52a20"
     },
     {
       "id": "31:769",
@@ -131,7 +186,8 @@
         "BackArrow": "true",
         "Children": "false",
         "Right": "true"
-      }
+      },
+      "componentKey": "90805afab22c37470c09c0ee25985f39e1f75ca9"
     },
     {
       "id": "31:778",
@@ -143,7 +199,8 @@
         "BackArrow": "true",
         "Children": "false",
         "Right": "false"
-      }
+      },
+      "componentKey": "ad668d38549d5c3cdc2e772bc41d2fb33b8d7b33"
     },
     {
       "id": "31:785",
@@ -155,7 +212,8 @@
         "BackArrow": "true",
         "Children": "false",
         "Right": "true"
-      }
+      },
+      "componentKey": "c4e14587542804e0f5ebcb0066a55af1d41744d7"
     },
     {
       "id": "31:793",
@@ -167,7 +225,8 @@
         "BackArrow": "false",
         "Children": "false",
         "Right": "true"
-      }
+      },
+      "componentKey": "11f814625d9d362ea07389231c91d7d7ad1821a5"
     },
     {
       "id": "31:800",
@@ -179,7 +238,8 @@
         "BackArrow": "false",
         "Children": "false",
         "Right": "false"
-      }
+      },
+      "componentKey": "40208d809d5f3d0222b801db6e8e4b05bc175307"
     },
     {
       "id": "31:805",
@@ -191,7 +251,8 @@
         "BackArrow": "false",
         "Children": "false",
         "Right": "true"
-      }
+      },
+      "componentKey": "bb145b9a3862169ec6e6deb7e10c5aa56c9a3620"
     },
     {
       "id": "31:813",
@@ -203,7 +264,8 @@
         "BackArrow": "false",
         "Children": "false",
         "Right": "false"
-      }
+      },
+      "componentKey": "c737c7c68b5249494c99822376d40d0d8a2b5f6e"
     }
   ],
   "layout": {

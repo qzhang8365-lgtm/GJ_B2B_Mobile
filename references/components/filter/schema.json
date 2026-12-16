@@ -16,7 +16,226 @@
       "移出": "Filter_tabs 已删除；item/tree_filter、tree_filter 移至级联选择器页（1792:13371 / 1792:13384）"
     },
     "extractedAt": "2026-10-13",
-    "readOnly": true
+    "readOnly": true,
+    "components": {
+      "Filter_sheet": {
+        "nodeId": "1792:14452",
+        "componentKey": "0001e3ae946f975959abba39b0d316b4caa8ca37",
+        "note": "独立主组件；全部筛选弹层"
+      }
+    },
+    "keyRegistrationExcluded": {
+      "1029:191": "组件说明页（FRAME），非母版",
+      "1792:13371": "已移至级联选择器页，在 cascader 登记",
+      "1792:13384": "已移至级联选择器页，在 cascader 登记"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Filter_item/Filter_item": {
+      "nodeId": "170:8300",
+      "componentSetKey": "156c3a8d1bbe76d087d22bebe5b078255c27ef20",
+      "defaultVariantId": "170:8301",
+      "variants": [
+        {
+          "nodeId": "170:8301",
+          "componentKey": "a1fa5b9d743457d41ace1c5a42172e1c1199a0e1",
+          "properties": {
+            "Type": "arrow",
+            "State": "default",
+            "more": "false"
+          }
+        },
+        {
+          "nodeId": "170:8306",
+          "componentKey": "c8536c2037a1c0ba331a189152d39b19ecdec2e6",
+          "properties": {
+            "Type": "arrow",
+            "State": "open",
+            "more": "false"
+          }
+        },
+        {
+          "nodeId": "1792:14145",
+          "componentKey": "409f8ae9d91197d5df83ba88138c5623ef2c2f34",
+          "properties": {
+            "Type": "arrow",
+            "State": "selected",
+            "more": "false"
+          }
+        },
+        {
+          "nodeId": "1026:9130",
+          "componentKey": "5054ca8c198670a0e83d8ebb81ab70079b93711a",
+          "properties": {
+            "Type": "icon",
+            "State": "default",
+            "more": "false"
+          }
+        },
+        {
+          "nodeId": "1026:9135",
+          "componentKey": "419d6e6b6276767693ed2c45704e7910ad73e0ef",
+          "properties": {
+            "Type": "icon",
+            "State": "open",
+            "more": "false"
+          }
+        },
+        {
+          "nodeId": "1792:14559",
+          "componentKey": "73e5a5c7ef8e7689504a874621daa4d8393a88b8",
+          "properties": {
+            "Type": "icon",
+            "State": "selected",
+            "more": "false"
+          }
+        },
+        {
+          "nodeId": "1792:14592",
+          "componentKey": "e7a419513a400ca7fa1a37ce093b06943a55e53e",
+          "properties": {
+            "Type": "icon",
+            "State": "default",
+            "more": "true"
+          }
+        },
+        {
+          "nodeId": "1792:14600",
+          "componentKey": "27071e3c2f44f7a9c14b63f239417f676741d8fb",
+          "properties": {
+            "Type": "icon",
+            "State": "open",
+            "more": "true"
+          }
+        },
+        {
+          "nodeId": "1792:14604",
+          "componentKey": "90565efc7ce05e5616ce340179f10372ff37df1a",
+          "properties": {
+            "Type": "icon",
+            "State": "selected",
+            "more": "true"
+          }
+        }
+      ]
+    },
+    "Filter_bar": {
+      "nodeId": "170:8344",
+      "componentSetKey": "bedf93a82e8d5c830d33f363d264bfff810acac6",
+      "defaultVariantId": "170:8343",
+      "variants": [
+        {
+          "nodeId": "170:8343",
+          "componentKey": "484073efcb05e35a405d595c1bb59fd4a94c0c8e",
+          "properties": {
+            "Count": "1",
+            "Align": "fill",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "170:8345",
+          "componentKey": "9d19b4c7649e00d534f3318337cbbfa3ee84a3c7",
+          "properties": {
+            "Count": "2",
+            "Align": "fill",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "170:8364",
+          "componentKey": "896ad98832c58dd5daabf477ecc4671f86c4fcb6",
+          "properties": {
+            "Count": "3",
+            "Align": "fill",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "1026:9077",
+          "componentKey": "f95d026bfa96e99ebb296180e47223fb6f2ee443",
+          "properties": {
+            "Count": "4",
+            "Align": "fill",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "170:8393",
+          "componentKey": "c458c84159a2a23ebc42dd55389da227d1bb9277",
+          "properties": {
+            "Count": "1",
+            "Align": "left",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "170:8395",
+          "componentKey": "1ace830294286b10972128f1ed4fc3e9d23cd35a",
+          "properties": {
+            "Count": "2",
+            "Align": "left",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "170:8398",
+          "componentKey": "eb3f8139e13cdf1b8adddee22ae5becd3a418643",
+          "properties": {
+            "Count": "3",
+            "Align": "left",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "1026:9103",
+          "componentKey": "877a1fe2026102ee551dcb07d6a4efccddb320c0",
+          "properties": {
+            "Count": "4",
+            "Align": "left",
+            "More": "false"
+          }
+        },
+        {
+          "nodeId": "1792:14564",
+          "componentKey": "29dfacece852ce21d25d3080e309e129d35865d2",
+          "properties": {
+            "Count": "4",
+            "Align": "left",
+            "More": "true"
+          }
+        }
+      ]
+    },
+    "Filter_panel": {
+      "nodeId": "1792:14204",
+      "componentSetKey": "85b34aad593159e50bd4de5137f8c0a1ce59a605",
+      "defaultVariantId": "170:8545",
+      "variants": [
+        {
+          "nodeId": "170:8545",
+          "componentKey": "ce812e0255764dcbdb0c1c3865cf427b10c851d7",
+          "properties": {
+            "Type": "single"
+          }
+        },
+        {
+          "nodeId": "1792:14320",
+          "componentKey": "dbc244197b61700787f37f8ce0b50805409612ec",
+          "properties": {
+            "Type": "multi-list"
+          }
+        },
+        {
+          "nodeId": "1792:14205",
+          "componentKey": "88876aa451cf794168a355c7460b3db84199b88b",
+          "properties": {
+            "Type": "multi-chip"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -59,7 +278,7 @@
     "content": "single：Selection List（行高 46）；multi-list：Selection List 多选 + 清空 / 确认；multi-chip：分组标签（同 Sheet）+ 清空 / 确认"
   },
   "sheet": {
-    "container": "Bottom Dialog（顶部圆角 16）+ panel-header（标题 P2 居中、关闭 24）",
+    "container": "Bottom Dialog（顶部圆角 16）+ panel-header（标题 H4-CN-S 16/24 600 居中、关闭 24）",
     "body": "内边距 8/16，组间距 20",
     "groupTitle": "H5-CN-S 14/22 Text/Secondary，与选项间距 10",
     "option": "1.Button Medium：高 32、左右 16、圆角 6，P3 14/22，换行间距 8；未选 Ghost（Background/Background + Text/Primary），选中 Primary（Button/Primary/Bg-default + Text/reversal）",

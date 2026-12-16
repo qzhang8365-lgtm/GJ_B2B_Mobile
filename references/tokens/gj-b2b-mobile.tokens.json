@@ -15,7 +15,7 @@
       "references/tokens/colors.json": "95f9f91862fdeb1433743ba5fa8d7bb11e3092fda1cd911e92336e0d56d6e85a",
       "references/tokens/dimensions.json": "03c203205a948270d3c507367a520a4b422655ec4e76647072e357250b5b8324",
       "references/tokens/controls.json": "f7b7b8ba58679a24b8aa67b3379bbe1ab20824d775c6aec1829832840bba5bed",
-      "references/tokens/typography.json": "29633f7da2da4c6169c7a970000ec5559fa8a5c7de7404fc7cd39ea767e7dea9",
+      "references/tokens/typography.json": "a88c9f82371ff3becfea8aac5224b940170e99c6677c195c07619a504c62b9d0",
       "references/tokens/styles.json": "2e05baf2349f083a263d3d79bea3695fe9aafe6dadd212ed5fb70347a028fc40",
       "references/tokens/spacing-semantic.json": "e7eff8f483dc9b8d9e0937d2b9f07fc16e02e40f14c652e1e7910f3b58946ea0"
     },
@@ -8835,7 +8835,7 @@
         },
         "lineHeight": {
           "unit": "PIXELS",
-          "value": 28
+          "value": 26
         },
         "letterSpacing": {
           "unit": "PERCENT",
@@ -8876,7 +8876,7 @@
           "font-family": "var(--ds-font-family-ui)",
           "font-size": "0.18rem",
           "font-weight": "400",
-          "line-height": "0.28rem",
+          "line-height": "0.26rem",
           "letter-spacing": "0em",
           "text-indent": "0rem",
           "text-transform": "none",
@@ -9145,7 +9145,7 @@
         },
         "lineHeight": {
           "unit": "PIXELS",
-          "value": 16
+          "value": 14
         },
         "letterSpacing": {
           "unit": "PIXELS",
@@ -9186,7 +9186,7 @@
           "font-family": "var(--ds-font-family-ui)",
           "font-size": "0.1rem",
           "font-weight": "400",
-          "line-height": "0.16rem",
+          "line-height": "0.14rem",
           "letter-spacing": "0rem",
           "text-indent": "0rem",
           "text-transform": "none",

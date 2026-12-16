@@ -49,3 +49,7 @@ https://github.com/ant-design/ant-design-mobile/blob/master/src/components/swipe
 
 ## 图标资源格式
 按用户最新确认，宫格统一引用 `assets/icons/glassicon/png/` 下新版高清 PNG（保留透明留白），逻辑显示尺寸为 40 / 36。不得裁切图片或根据资源像素尺寸扩大显示。该目录为重新导出的新版，不是此前已删除的112×112缩边资源。
+
+## 2026-12-10 Grid Item 状态
+
+Medium 和 Small 均有 Default、Pressed、Disabled、Loading。按压使用 Background/Background。禁用内容透明度为 40%。加载以 Background/Secondary 覆盖原图文位置，保留尺寸。禁用和加载使用原生 disabled 按钮，加载同时声明 aria-busy=true。

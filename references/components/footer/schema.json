@@ -9,7 +9,9 @@
     "page": "页脚Footer（58:4516）",
     "usageFrame": "948:6031",
     "extractedAt": "2026-10-09（复核：label 改名、改用本地 Divider / Text_Button、左右边距 16）",
-    "readOnly": true
+    "readOnly": true,
+    "componentSetKey": "9226b3519bd60ac0c69b8a10567d162914abb278",
+    "defaultVariantId": "138:1364"
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -23,6 +25,36 @@
       "content",
       "links",
       "chips-link"
+    ],
+    "entries": [
+      {
+        "nodeId": "138:1364",
+        "componentKey": "2ec9a0971bdcc75d183dae0b9e3afcccfa01b09a",
+        "properties": {
+          "Class": "label"
+        }
+      },
+      {
+        "nodeId": "138:1366",
+        "componentKey": "663d1263206ebabf69b9d82b2258f4f90b216b1e",
+        "properties": {
+          "Class": "content"
+        }
+      },
+      {
+        "nodeId": "138:1368",
+        "componentKey": "61165d099f5d762456dd88b44b819993b283df2f",
+        "properties": {
+          "Class": "links"
+        }
+      },
+      {
+        "nodeId": "138:1370",
+        "componentKey": "0f4cbd3d70bbec51e70d8085bf8e0fb5306ab90b",
+        "properties": {
+          "Class": "chips-link"
+        }
+      }
     ]
   },
   "layout": {

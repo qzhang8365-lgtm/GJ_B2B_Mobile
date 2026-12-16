@@ -7,3 +7,21 @@
 System旧SVG目录仅为派生审计镜像，不能作为选图的另一个入口。保留delete-fill F080兼容资源，其 Figma 来源已确认为节点 `5396:3700`。ICO-006、ICO-007、ICO-008 均已关闭，证据见system-audit.md。
 
 维护移动端时运行 `python3 scripts/sync-icon-resources.py`、`python3 scripts/build-preview-data.py`，再用 `--check` 检查产物；需要同步PC副本时给前一个脚本传 `--root <PC目录>`。已有原型的内嵌块由各端embed-icons脚本重新生成。资源更新须同步字体二进制URL、CSS、catalog、源码缓存与Icon页引用版本，避免只更新文件而网页命中旧缓存。不得改写既有码位、class或别名。
+
+普通图标的 Figma 回写来源登记在 General manifest 的 `icons[].figma`。文件 Key 取 `source.figmaFileKey`，`source.nodeId` 指向图标目录，单个母版取 `figma.nodeId` 和 `figma.componentKey`。HTML 用规范图标名关联 SVG 与清单。回写独立图标时按组件 Key 找母版。组件内图标的回写按下方插槽规则区分默认继承、保留覆盖与显式替换。
+
+`figma.name` 在 Figma 原名与资源名不同时保留原名。`matchedBy` 记录特殊匹配的依据。`trimmed-name` 表示忽略原名末尾空格，`svg` 表示核对母版 SVG，`paired-line` 表示同名填充母版的 SVG 完全相同，按 Figma 目录中紧邻的线性母版配对登记。邮件和压缩文件各有两条填充记录采用此方法。读取到 Key 后，仍需在目标文件验证组件访问与导入。
+
+## PC 与移动端共用图标 Key
+
+PC 与移动端的基础 SVG 共用 General Icons 的 Figma 母版。以移动端源仓库 General manifest 中的 `source.figmaFileKey`、`source.nodeId` 和 `icons[].figma` 为 Key 登记源。PC 源仓库按规范图标名同步这些字段，先核对线型或填充类型及 SVG，再核对两端 Key 一致。发布或安装时各端随包提供本端清单。
+
+HTML 继续使用规范名和 SVG。回写独立图标、或将新原型明确指定的图标写入组件插槽时，通过共享 Key 获取图标实例。回写父组件的默认图标时沿用该母版的原有嵌套引用。保留已有 Figma 实例的覆盖时，以实例实际引用为准。
+
+## 组件内图标的 Figma 登记
+
+组件 schema 的图标记录分别使用 `boundComponent` 与 `libraryComponent`。插槽保留原有属性标识，固定图标按对应变体或属性值登记；两种引用各自记录 `fileKey`、`nodeId`、`componentKey` 与 Figma 名称。共享引用在 `matchedBy` 记录核验依据。
+
+- `boundComponent` 记录设计文件的实际绑定。回写默认图标时继承父组件母版的嵌套引用；保留现有实例的图标覆盖时读取实例的实际引用。
+- `libraryComponent` 记录已核验的共享母版。只有明确替换为该图标时才使用其 Key；替换成其他图标时查所选资源的清单。只按文件名推断的候选需复核图形，核验前不得用于自动替换。共享母版缺失或未核实时，只保留实际绑定并记录待核实项。
+- 旧登记的插槽外层 `componentKey` 可能指实际绑定，也可能指共享母版。迁移前以来源文件及已标注的绑定为准，无法区分时标记待核实；组件集和变体自身的 Key 照常读取。

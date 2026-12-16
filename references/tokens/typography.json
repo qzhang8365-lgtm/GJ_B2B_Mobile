@@ -352,7 +352,7 @@
       },
       "lineHeight": {
         "unit": "PIXELS",
-        "value": 28
+        "value": 26
       },
       "letterSpacing": {
         "unit": "PERCENT",
@@ -547,7 +547,7 @@
       },
       "lineHeight": {
         "unit": "PIXELS",
-        "value": 16
+        "value": 14
       },
       "letterSpacing": {
         "unit": "PIXELS",

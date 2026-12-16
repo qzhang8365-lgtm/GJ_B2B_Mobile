@@ -15,7 +15,152 @@
       "usage": "1109:53"
     },
     "extractedAt": "2026-10-14",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "161:4399",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "table_item/header": {
+        "nodeId": "161:4405",
+        "name": "table_item/header",
+        "componentSetKey": "300cdca8b8019455f401b7c2325547544e3665e7",
+        "defaultVariantId": "161:4404",
+        "variants": [
+          {
+            "nodeId": "161:4404",
+            "name": "Select=false, Sort=false, Icon=false",
+            "componentKey": "dbfcc967bcc632da0efc49ef8de52b1ed5c476fd",
+            "properties": {
+              "Select": "false",
+              "Sort": "false",
+              "Icon": "false"
+            }
+          },
+          {
+            "nodeId": "161:4423",
+            "name": "Select=false, Sort=false, Icon=true",
+            "componentKey": "37386146df677943484055948afb8eb3f3afd12a",
+            "properties": {
+              "Select": "false",
+              "Sort": "false",
+              "Icon": "true"
+            }
+          },
+          {
+            "nodeId": "161:4419",
+            "name": "Select=true, Sort=false, Icon=false",
+            "componentKey": "e5665deb0aec660a82972730129a9d183c15e1c6",
+            "properties": {
+              "Select": "true",
+              "Sort": "false",
+              "Icon": "false"
+            }
+          },
+          {
+            "nodeId": "161:4406",
+            "name": "Select=false, Sort=true, Icon=false",
+            "componentKey": "b0860b0e3afee5546d0f7d448e144e51d3a6f161",
+            "properties": {
+              "Select": "false",
+              "Sort": "true",
+              "Icon": "false"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_question",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6883",
+              "name": "icf_system_question",
+              "componentKey": "daf5cf7b9318ab0d72154e7ffab4ac43853533d7",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:29",
+              "name": "icf_system_question",
+              "componentKey": "a395b6db509786e79e1ebecb719f8c7da0dd99fd",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "161:4423"
+            ]
+          },
+          {
+            "layer": "icf_Arrow_caret_sortup",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "173:10032",
+              "name": "icf_Arrow_caret_sortup",
+              "componentKey": "2a5648d73707f8fb47dd00d642c841e522b7c525",
+              "remote": false
+            },
+            "libraryComponentPending": "共享图标库未核实同名母版",
+            "variantNodeIds": [
+              "161:4406"
+            ]
+          }
+        ]
+      },
+      "table_item/cell": {
+        "nodeId": "161:4459",
+        "name": "table_item/cell",
+        "componentSetKey": "669781dd0657661e7b6bce04b97e76218f71878f",
+        "defaultVariantId": "161:4458",
+        "variants": [
+          {
+            "nodeId": "161:4458",
+            "name": "Type=single",
+            "componentKey": "55151af7935ec8a664b406ec23d399ca0322d3b4",
+            "properties": {
+              "Type": "single"
+            }
+          },
+          {
+            "nodeId": "1596:10920",
+            "name": "Type=action",
+            "componentKey": "a88f424ccf11637e0b9453693d242778d8d69dba",
+            "properties": {
+              "Type": "action"
+            }
+          },
+          {
+            "nodeId": "1110:6910",
+            "name": "Type=checkbox",
+            "componentKey": "825e6b987dcb00e132b7d0b384f308e72525349e",
+            "properties": {
+              "Type": "checkbox"
+            }
+          },
+          {
+            "nodeId": "161:4482",
+            "name": "Type=double",
+            "componentKey": "2b8bc53edcc6def0871c95d4a70572e918e8e446",
+            "properties": {
+              "Type": "double"
+            }
+          }
+        ]
+      },
+      "Table_Popover": {
+        "nodeId": "161:4532",
+        "name": "Table_Popover",
+        "componentKey": "c27be0c5d61ccf293b339071393cc72866393bc0"
+      },
+      "Table_Regular": {
+        "nodeId": "161:4723",
+        "name": "Table_Regular",
+        "componentKey": "0bad462b6f0d5cb7b594222fbe83ca2340388126"
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1109:53",
+        "name": "表格 Table / 组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

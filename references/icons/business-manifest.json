@@ -12,205 +12,443 @@
       "name": "action-required",
       "scope": "220",
       "file": "business/220/action-required.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "159:173",
+        "name": "行动要求",
+        "componentKey": "869020f026e032898ac4dc427d0ef8ac73c21845",
+        "matchedBy": "Figma SVG 路径与资源一致，允许坐标精度差"
+      }
     },
     {
       "name": "ai-news",
       "scope": "220",
       "file": "business/220/ai-news.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "173:9556",
+        "name": "AI动态",
+        "componentKey": "b52c8d9197273e1867bf85a81ecbe6d5462a0e34",
+        "matchedBy": "Figma SVG 路径与资源一致，允许坐标精度差"
+      }
     },
     {
       "name": "comment-ai",
       "scope": "220",
       "file": "business/220/comment-ai.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "214:210",
+        "name": "comment-ai",
+        "componentKey": "97da2cdcf7c9a1d1619da0fa6526a40725186382",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "fengxianpinggu",
       "scope": "220",
       "file": "business/220/fengxianpinggu.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "214:227",
+        "name": "fengxianpinggu-xianxing",
+        "componentKey": "c8a4e2b523711931e20d89b400bb813376c643e5",
+        "matchedBy": "Figma SVG 路径与资源一致，允许坐标精度差"
+      }
     },
     {
       "name": "icon_30sclients",
       "scope": "220",
       "file": "business/220/icon_30sclients.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "18:11",
+        "name": "icon_30sclients",
+        "componentKey": "8e6439407aa624667a3e31ea68e971ed5b301641",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_AIeveryday",
       "scope": "220",
       "file": "business/220/icon_AIeveryday.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "16:5",
+        "name": "icon_AIeveryday",
+        "componentKey": "ac589127c820311d3370e22b6768406037acb762",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_AIfinished",
       "scope": "220",
       "file": "business/220/icon_AIfinished.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "16:7",
+        "name": "icon_AIfinished",
+        "componentKey": "b1e64adeea8754c9ccb99087d8da4ca1bab899d4",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_ai",
       "scope": "220",
       "file": "business/220/icon_ai.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "85:1447",
+        "name": "icon_ai",
+        "componentKey": "5d8cfbc85570619e46ebc35ecc6daba56a9f2b8b",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_aibook",
       "scope": "220",
       "file": "business/220/icon_aibook.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "16:3",
+        "name": "icon_aibook",
+        "componentKey": "3367feb3df4d4a2ea66f94aba2aaf910cb8e0338",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_aichat",
       "scope": "220",
       "file": "business/220/icon_aichat.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2080:4225",
+        "name": "icon_aichat",
+        "componentKey": "66ec9dbf0fdf51b43bf0e342a8e71ad3a972a36e",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_bikengzhinan",
       "scope": "220",
       "file": "business/220/icon_bikengzhinan.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "15:1126",
+        "name": "icon_bikengzhinan",
+        "componentKey": "f6debb2b19df22270fec2c40eff711ff556cfa96",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_hexinzhuangtai",
       "scope": "220",
       "file": "business/220/icon_hexinzhuangtai.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "15:1129",
+        "name": "icon_hexinzhuangtai",
+        "componentKey": "d9933f9d837774d3bef080a60ec37df83ceb4d4b",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_jinrongjineng",
       "scope": "220",
       "file": "business/220/icon_jinrongjineng.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "16:4",
+        "name": "icon_jinrongjineng",
+        "componentKey": "69a34cfa5a4440c5674e48772d0df25e83845ca2",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_kehuhuaxiang",
       "scope": "220",
       "file": "business/220/icon_kehuhuaxiang.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "15:1130",
+        "name": "icon_kehuhuaxiang",
+        "componentKey": "3067b802efb4aaf4449eb5617121749af9905be2",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_more",
       "scope": "220",
       "file": "business/220/icon_more.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "18:14",
+        "name": "icon_more",
+        "componentKey": "4bbf2d80da995bae73a94538f359b3cc9a6535ac",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_phone",
       "scope": "220",
       "file": "business/220/icon_phone.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "18:13",
+        "name": "icon_phone",
+        "componentKey": "1ccc4e5204b81de5a330667d3214b70e82c273a9",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_recommand",
       "scope": "220",
       "file": "business/220/icon_recommand.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "16:6",
+        "name": "icon_recommand",
+        "componentKey": "462e99543ba7435db972d8c864cfbcb3846878ec",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_recommand_red",
       "scope": "220",
       "file": "business/220/icon_recommand_red.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "211:369",
+        "name": "icon_recommand_red",
+        "componentKey": "17b61c075852dd54f54d1c6a91a0e534e319fb1f",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_shendusikao",
       "scope": "220",
       "file": "business/220/icon_shendusikao.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "16:13",
+        "name": "icon_shendusikao ",
+        "componentKey": "ece612d8f0e4abfa865d1ae20e4077fc44412643",
+        "matchedBy": "Figma 母版名去除尾部空格后与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_wodedaiban",
       "scope": "220",
       "file": "business/220/icon_wodedaiban.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "18:12",
+        "name": "icon_wodedaiban",
+        "componentKey": "3d04a1faad2777ee85d499e2bf582e176a6c8985",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_xingdong",
       "scope": "220",
       "file": "business/220/icon_xingdong.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "15:1128",
+        "name": "icon_xingdong",
+        "componentKey": "23cac5b85a9ed0790e44d28c0a52598ab238b298",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "icon_zuijinjiaoliu",
       "scope": "220",
       "file": "business/220/icon_zuijinjiaoliu.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "15:1127",
+        "name": "icon_zuijinjiaoliu",
+        "componentKey": "023c8947ca9625e09712e31b2e4853851905af53",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "qingxu",
       "scope": "220",
       "file": "business/220/qingxu.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "214:228",
+        "name": "qingxu 1",
+        "componentKey": "a816e3fcb27d32003d88003caff310984c09b87d",
+        "matchedBy": "Figma SVG 路径与资源一致，允许坐标精度差"
+      }
     },
     {
       "name": "user-business",
       "scope": "220",
       "file": "business/220/user-business.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "214:229",
+        "name": "user-business",
+        "componentKey": "c857dec3f7bd8381e3be617d29726d6fdbbaf21e",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "xiaobao",
       "scope": "220",
       "file": "business/220/xiaobao.png",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "173:9593",
+        "name": "小宝",
+        "componentKey": "47d4a6e12b8fa7717aaeda45f0a7fc5d0ac38012",
+        "matchedBy": "Figma PNG 与资源缩放至 64×64 对照，各颜色通道的像素平均绝对差小于 1"
+      }
     },
     {
       "name": "icon_send",
       "scope": "ai-chat",
       "file": "business/ai-chat/icon_send.svg",
-      "colored": false
+      "colored": false,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2080:4334",
+        "name": "icon_send",
+        "componentKey": "c38774bdbaa8f82361dac2c734fbe3905275ee85",
+        "matchedBy": "Figma 母版名与业务图标资源名一致"
+      }
     },
     {
       "name": "share_mass-send",
       "scope": "share",
       "file": "business/share/share_mass-send.svg",
-      "colored": false
+      "colored": false,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:8013",
+        "name": "Shareicon_navigation-line",
+        "componentKey": "c87245f1fd3ecb31372a80fa216f21169a2e7ad7",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     },
     {
       "name": "share_moments",
       "scope": "share",
       "file": "business/share/share_moments.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:7709",
+        "name": "Share_Friendzone",
+        "componentKey": "f4d238c2fa33ec16a3b66fd72b5162ca0c1e5d22",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     },
     {
       "name": "share_pdf",
       "scope": "share",
       "file": "business/share/share_pdf.svg",
-      "colored": false
+      "colored": false,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:8012",
+        "name": "Shareicon_pdf_line",
+        "componentKey": "1a9ff5c4d17c353a869d892c7d7f4b6642371d1f",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     },
     {
       "name": "share_qq",
       "scope": "share",
       "file": "business/share/share_qq.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:7698",
+        "name": "Share_QQ",
+        "componentKey": "15890a5fc0b43011c380c5e5bd951592f51dd352",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     },
     {
       "name": "share_save-image",
       "scope": "share",
       "file": "business/share/share_save-image.svg",
-      "colored": false
+      "colored": false,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:8014",
+        "name": "Shareicon_download_image_line",
+        "componentKey": "7f3ab22f91728f1addf8f18bff1bb045db729635",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     },
     {
       "name": "share_save-longimage",
       "scope": "share",
       "file": "business/share/share_save-longimage.svg",
-      "colored": false
+      "colored": false,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:8015",
+        "name": "Shareicon_download_longimage_line",
+        "componentKey": "a586a029d79100fefe5656a28f64edb43da10abf",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     },
     {
       "name": "share_wechat",
       "scope": "share",
       "file": "business/share/share_wechat.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:7713",
+        "name": "Share_Wechat",
+        "componentKey": "05bd4bbce4f88c0ae437b90fe098b00a40dc920d",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     },
     {
       "name": "share_wecom",
       "scope": "share",
       "file": "business/share/share_wecom.svg",
-      "colored": true
+      "colored": true,
+      "figma": {
+        "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+        "nodeId": "2024:7699",
+        "name": "Share_Wecom",
+        "componentKey": "cc789fe909a5e4e2acf1e30dc95e7b28565b2fcd",
+        "matchedBy": "Figma 母版导出与业务图标资源一致"
+      }
     }
   ],
   "assetRoot": "assets/icons/"

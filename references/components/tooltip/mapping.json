@@ -1,0 +1,33 @@
+{
+  "$schema": "gj-design-skill/mobile-component-mapping/v2",
+  "component": "tooltip",
+  "figmaComponent": "Tooltip 1936:24766",
+  "prototypeClass": "gj-m-tooltip",
+  "tokenMap": {
+    "background": "Background/MK_60",
+    "text": "Text/Reversal",
+    "type": "P3_CN-R",
+    "padding": "Space/12",
+    "radius": "Radius/MD"
+  },
+  "composition": {
+    "interactive": "加载 assets/scripts/gj-m-tooltip.js；点击或键盘激活显示，Esc 或点击外部关闭。默认在触发器上方，空间不足向下翻转。",
+    "content": "只放简短的补充文字，最长行宽 160。需要操作或必读内容时选用其他承载方式。"
+  },
+  "accessibility": {
+    "trigger": "按钮使用 popovertarget 和 aria-describedby 指向同一个唯一 ID。提示面板使用 role=tooltip，内容不承载可聚焦操作。"
+  },
+  "templates": {
+    "tooltip": {
+      "tpl": "<button type=\"button\" class=\"gj-m-text-button gj-m-text-button-blue\" popovertarget=\"{{id}}\" aria-describedby=\"{{id}}\">{{label}}</button><span id=\"{{id}}\" class=\"gj-m-tooltip\" role=\"tooltip\" popover=\"auto\"><span class=\"gj-m-tooltip-body\">{{text}}</span><img class=\"gj-m-tooltip-arrow\" src=\"{ROOT}assets/images/tooltip/arrow.svg\" alt=\"\"></span>",
+      "example": {
+        "id": "scope-tooltip",
+        "label": "统计口径",
+        "text": "活跃客户按去重后的客户数统计。"
+      }
+    }
+  },
+  "markup": {
+    "tooltip": "<button type=\"button\" class=\"gj-m-text-button gj-m-text-button-blue\" popovertarget=\"scope-tooltip\" aria-describedby=\"scope-tooltip\">统计口径</button><span id=\"scope-tooltip\" class=\"gj-m-tooltip\" role=\"tooltip\" popover=\"auto\"><span class=\"gj-m-tooltip-body\">活跃客户按去重后的客户数统计。</span><img class=\"gj-m-tooltip-arrow\" src=\"{ROOT}assets/images/tooltip/arrow.svg\" alt=\"\"></span>"
+  }
+}

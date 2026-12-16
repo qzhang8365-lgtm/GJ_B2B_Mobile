@@ -6,7 +6,112 @@
     "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
     "page": "161:7821",
     "set": "229:3484",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "161:7821",
+    "keyRegisteredAt": "2026-12-10",
+    "components": {
+      "loading": {
+        "nodeId": "229:3484",
+        "name": "loading",
+        "componentSetKey": "2d25d3849987e698123cba173adc5f3a279d9f15",
+        "defaultVariantId": "229:3479",
+        "variants": [
+          {
+            "nodeId": "229:3479",
+            "name": "Property 1=Default",
+            "componentKey": "52c4fd5a16aadac60a27ea8b11746564db98e83d",
+            "properties": {
+              "Property 1": "Default"
+            }
+          },
+          {
+            "nodeId": "229:3494",
+            "name": "Property 1=Variant4",
+            "componentKey": "bc91ea4eb763e5255bc2c6eebcd9fe8952e65ad3",
+            "properties": {
+              "Property 1": "Variant4"
+            }
+          },
+          {
+            "nodeId": "229:3485",
+            "name": "Property 1=Variant2",
+            "componentKey": "ed2a19aa047e0163e10ea63e47b3fc5a63830fa3",
+            "properties": {
+              "Property 1": "Variant2"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_Arrow_down",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:36",
+              "name": "icf_Arrow_down",
+              "componentKey": "ae8b8371cce9415ce72aba342842e972f16865a4",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2463:1790",
+              "name": "icf_Arrow_down",
+              "componentKey": "ed3cc7170f4a6248348801da16bc12ba0046b10b",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "229:3479"
+            ]
+          },
+          {
+            "layer": "icf_Arrow_up",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:35",
+              "name": "icf_Arrow_up",
+              "componentKey": "ffc54193b0b3f94f5ddd3975f21fc31e4137c42c",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2463:1789",
+              "name": "icf_Arrow_up",
+              "componentKey": "7327aaa4dd79537cff1f4ef5ba4f5bda0505f898",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "229:3494"
+            ]
+          },
+          {
+            "layer": "icf_system_loading",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:387",
+              "name": "icf_system_loading",
+              "componentKey": "9c91b413365c17762c7f4206a8a1dbb0ae18e0ae",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:24",
+              "name": "icf_system_loading",
+              "componentKey": "267bacbe6b927db00506b7da5a47d4461e8707fe",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "229:3485"
+            ]
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1085:5",
+        "name": "Loading 加载态组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "prototypeOnly": true,
   "states": [

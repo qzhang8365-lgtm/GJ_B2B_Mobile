@@ -12,7 +12,42 @@
       "usage": "1083:2"
     },
     "extractedAt": "2026-10-14",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "161:5658",
+    "keyRegisteredAt": "2026-12-10",
+    "components": {
+      "Mask": {
+        "nodeId": "161:5659",
+        "name": "Mask",
+        "componentSetKey": "6d0f6aad952e0ccbbf85f0bad219e39478e967cf",
+        "defaultVariantId": "161:5660",
+        "variants": [
+          {
+            "nodeId": "161:5660",
+            "name": "Opacity=45",
+            "componentKey": "0b56c104b7f5d6a10e4866640294c5d79c7e69ea",
+            "properties": {
+              "Opacity": "45"
+            }
+          },
+          {
+            "nodeId": "161:5661",
+            "name": "Opacity=60",
+            "componentKey": "411615b987f5fbcb585ae33ad00718ba16ac8e13",
+            "properties": {
+              "Opacity": "60"
+            }
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1083:2",
+        "name": "Mask 蒙层组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

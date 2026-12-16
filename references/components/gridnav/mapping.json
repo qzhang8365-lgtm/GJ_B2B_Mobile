@@ -5,6 +5,7 @@
   "prototypeClass": "gj-m-gridnav",
   "note": "原型基座类名，不代表真实前端组件库 API。",
   "propertyMap": {
+    "State": "Default | Pressed（data-state=pressed 或实际按压） | Disabled（disabled） | Loading（disabled + aria-busy=true）",
     "grid": "nav.gj-m-gridnav[data-columns=\"3|4|5\"]",
     "item": ".gj-m-gridnav-item > img + span",
     "Medium": "3/4 columns, icon .40rem",
@@ -47,12 +48,11 @@
   "pageRules": {},
   "pending": {
     "GN-M-001": "标题最长字数（6 字 vs 4 字）待确认",
-    "GN-M-003": "无按压 / 禁用 / 加载状态变体",
     "GN-M-004": "5 列四字标题宽度不足"
   },
   "templates": {
     "gridnav": {
-      "tpl": "<nav class=\"gj-m-gridnav\" data-columns=\"{{cols}}\" aria-label=\"功能导航\">{{#items}}<button type=\"button\" class=\"gj-m-gridnav-item\" data-go=\"{{label}}\"><img src=\"{ROOT}assets/icons/glassicon/png/{{icon}}.png\" alt=\"\" draggable=\"false\"><span class=\"gj-mobile-type-p5-cn-r\">{{label}}</span></button>{{/items}}</nav>",
+      "tpl": "<nav class=\"gj-m-gridnav\" data-columns=\"{{cols}}\" aria-label=\"功能导航\">{{#items}}<button type=\"button\" class=\"gj-m-gridnav-item\"{{#loading}} disabled aria-busy=\"true\"{{/loading}}{{#disabled}} disabled{{/disabled}}{{#pressed}} data-state=\"pressed\"{{/pressed}}{{^disabled}}{{^loading}} data-go=\"{{label}}\"{{/loading}}{{/disabled}}>{{#loading}}<div class=\"gj-m-gridnav-media\">{{/loading}}<img src=\"{ROOT}assets/icons/glassicon/png/{{icon}}.png\" alt=\"\" draggable=\"false\">{{#loading}}</div>{{/loading}}<span class=\"gj-mobile-type-p5-cn-r\">{{label}}</span></button>{{/items}}</nav>",
       "example": {
         "cols": 4,
         "items": [
@@ -66,7 +66,7 @@
           }
         ]
       },
-      "params": "cols：4 / 5；items：[{label, icon(毛玻璃 PNG 名)}]"
+      "params": "cols：4 / 5；items：[{label, icon(毛玻璃 PNG 名), pressed?, disabled?, loading?}]，三个状态互斥"
     }
   }
 }

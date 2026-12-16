@@ -35,7 +35,7 @@
     .panel>.docs-stage-label{flex:none}
     .panel>div:last-child{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -44,6 +44,10 @@
     <h1>标签 Tag</h1>
     <p>展示内容的属性、状态、类别或营销信息，也可作为大量内容按类型筛选时的类别标识。包含常规标签、边角标签与圆形标签。</p>
   </header>
+  <article class="docs-sheet" style="margin-bottom:24px"><section class="docs-section">
+    <header class="docs-section-head"><div><h2>名称、代码与标签组</h2><p>仅多行信息头允许整组标签换行。展示标签不响应点击。需要筛选时使用具有默认、选中与禁用反馈的选项。</p></div></header>
+    <label>示例场景　<select id="case-mode"><option>名称与代码</option><option>长名称</option><option>无代码</option><option>无标签</option></select></label><div data-component="tag" id="case-stage" style="margin-top:16px"></div>
+  </section></article>
 
   <article class="docs-sheet" id="tag-basic">
     <header class="sheet-head"><div><h2>常规标签<span class="sub">Tag</span></h2><p>Medium 24 与 Small 20 两档，Default / filled / line 三种风格，矩形与圆形两种形状，11 种颜色按语义选用。文字建议不超过 6 个汉字。</p></div></header>
@@ -191,5 +195,5 @@
   show('ccList',`<div class="cust">${CUST.map(([n,a,o,on])=>`<section class="gj-m-card"><div class="cc"><div class="hd"><span class="nm">${n}</span><span class="lv">${o}</span></div><div class="d">${a}</div><div class="mk">${MK.map(t=>circle(t,on.includes(t))).join('')}</div></div></section>`).join('')}</div>`);
 })();
 </script>
-</body>
+<script src="../../assets/scripts/gj-m-markup.js?v=20261216-mobile"></script><script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script><script src="../component-cases.js?v=20261216-mobile"></script></body>
 </html>

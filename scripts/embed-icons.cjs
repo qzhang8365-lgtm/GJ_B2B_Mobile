@@ -11,6 +11,7 @@
  */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
+const { embed: embedLayers } = require('./lib/layer-catalog.cjs');
 const ICON_DIR = path.join(ROOT, 'assets/icons/iconfont');
 /* 图标名：图标库 icf_*；或图标库没有、取自 Figma 的业务图标 business/<目录>/<名称>（assets/icons/business/ 下，如 AI 输入框发送 icon_send） */
 const NAME = /(?:icf_[A-Za-z0-9_.-]+?|business\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+?)(?=\.svg|['"`\s),;}\]])/g;
@@ -67,7 +68,8 @@ for (const page of pages) {
   let html = fs.readFileSync(file, 'utf8');
   const dir = path.dirname(file);
   /* 页面引用的本地脚本（不含 assets 下的公共脚本）里写到的图标名 */
-  const body = html.replace(new RegExp(START + '[\\s\\S]*?' + END), '');
+  const body = html.replace(new RegExp(START + '[\\s\\S]*?' + END), '')
+    .replace(/<!-- gj-m-layers:start -->[\s\S]*?<!-- gj-m-layers:end -->/, '');
   const own = new Set(namesIn(body));
   let pageText = body;
   const imgs = new Set(assetsIn(body));
@@ -81,7 +83,10 @@ for (const page of pages) {
   const pics = {}; [...imgs].sort().forEach(r => { pics[r] = dataUrl(r); });
   const block = `${START}\n<script>/* 由 scripts/embed-icons.cjs 生成：页面用到的图标 SVG（${names.length} 个）与图片（${imgs.size} 个），供 gj-m-inline-icons.js 把遮罩图标换成内嵌 SVG。请勿手改，改页面后重新运行。 */\nwindow.GJ_M_ICONS=${JSON.stringify(data)};\nwindow.GJ_M_ASSETS=${JSON.stringify(pics)};${noBar ? '' : `\nwindow.GJ_M_STATUSBAR=${JSON.stringify(STATUSBAR)};`}</script>\n<script>${RUNTIME}</script>\n${END}`;
   const has = html.includes(START) && html.includes(END);
-  const next = has ? html.replace(new RegExp(START + '[\\s\\S]*?' + END), () => block) : html.replace(/<\/body>/i, () => block + '\n</body>');
+  const withIcons = has ? html.replace(new RegExp(START + '[\\s\\S]*?' + END), () => block) : html.replace(/<\/body>/i, () => block + '\n</body>');
+  let next;
+  try { next = embedLayers(withIcons); }
+  catch (error) { console.error(`${page}：${error.message}`); bad++; continue; }
   if (check) {
     if (next !== html) { bad++; console.log(`未内嵌或已过期：${page}（运行 node scripts/embed-icons.cjs ${page}）`); }
     else console.log(`已内嵌：${page}（${names.length} 个图标）`);

@@ -1,0 +1,209 @@
+{
+  "$schema": "gj-design-skill/mobile-component-schema/v1",
+  "id": "stock-concept",
+  "name": "股票概念色块 Stock Concept",
+  "category": "数据展示组件",
+  "source": {
+    "type": "figma",
+    "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+    "pageNodeId": "176:2316",
+    "components": {
+      "Stock_concept": {
+        "name": "Stock_concept",
+        "nodeId": "2380:11219",
+        "componentSetKey": "fd4c6dfb44b0e8c0f68c887c8a5947ab516a1b69",
+        "variants": [
+          {
+            "nodeId": "2380:11191",
+            "componentKey": "d2e95dd519f82dbe40e4d877c76aaea337031dbd",
+            "properties": {
+              "Direction": "rise",
+              "Selected": "false"
+            }
+          },
+          {
+            "nodeId": "2380:11194",
+            "componentKey": "c1280e9a03519eb531618b67e388d5d86fbe34e7",
+            "properties": {
+              "Direction": "rise",
+              "Selected": "true"
+            }
+          },
+          {
+            "nodeId": "2380:11197",
+            "componentKey": "fa832501775155833768fa14bdd70a919e455557",
+            "properties": {
+              "Direction": "decline",
+              "Selected": "false"
+            }
+          },
+          {
+            "nodeId": "2380:11200",
+            "componentKey": "7f2e0da1c3e111e22dab7a4b68a1c00bf4ef7ef1",
+            "properties": {
+              "Direction": "decline",
+              "Selected": "true"
+            }
+          },
+          {
+            "nodeId": "2380:11203",
+            "componentKey": "877b7e40c4bdb09b7c17a38219fafb33d36c997c",
+            "properties": {
+              "Direction": "flat",
+              "Selected": "false"
+            }
+          },
+          {
+            "nodeId": "2380:11206",
+            "componentKey": "045476bad250b0f8cbe8b319f24e6eb605ae47b4",
+            "properties": {
+              "Direction": "flat",
+              "Selected": "true"
+            }
+          },
+          {
+            "nodeId": "2380:11209",
+            "componentKey": "054882ff0be25f7f6480f87f68adf23bc59938a0",
+            "properties": {
+              "Direction": "missing",
+              "Selected": "false"
+            }
+          },
+          {
+            "nodeId": "2380:11212",
+            "componentKey": "3661c67275552f150dac0b50f9ba7c01b782e538",
+            "properties": {
+              "Direction": "missing",
+              "Selected": "true"
+            }
+          },
+          {
+            "nodeId": "2380:11215",
+            "componentKey": "3ab0de0c8bc23f7e1a7b48c68de5f5dae5c3cc7b",
+            "properties": {
+              "Direction": "summary",
+              "Selected": "false"
+            }
+          },
+          {
+            "nodeId": "2380:11217",
+            "componentKey": "506eec59d76dcbafd36e0021e02a37facb111483",
+            "properties": {
+              "Direction": "summary",
+              "Selected": "true"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "prototypeOnly": true,
+  "item": {
+    "id": "唯一非空字符串",
+    "name": "概念名称",
+    "count": "非负整数或 null",
+    "change": "百分数，有限 number 或 null",
+    "summary": "可选，最多一个汇总项"
+  },
+  "options": {
+    "selectable": "默认 true，纯展示传 false",
+    "selected": "初选 id 或 null",
+    "onChange": "返回 id 或 null"
+  },
+  "states": [
+    "rise",
+    "decline",
+    "flat",
+    "missing",
+    "summary"
+  ],
+  "dimensions": {
+    "gap": 4,
+    "paddingInline": 8,
+    "radius": 6,
+    "minHeight": 44,
+    "summaryWidth": 58,
+    "stroke": "1px inside",
+    "inactiveOpacity": 0.55,
+    "type": [
+      "12/16 600",
+      "14/16 700"
+    ]
+  },
+  "inputExample": [
+    {
+      "id": "A",
+      "name": "A",
+      "count": 3,
+      "change": 3
+    },
+    {
+      "id": "B",
+      "name": "B",
+      "count": 3,
+      "change": -9
+    },
+    {
+      "id": "C",
+      "name": "C",
+      "count": 3,
+      "change": 6
+    },
+    {
+      "id": "D",
+      "name": "D",
+      "count": 3,
+      "change": 0
+    },
+    {
+      "id": "E",
+      "name": "E",
+      "count": 3,
+      "change": null
+    },
+    {
+      "id": "rest",
+      "name": "其他",
+      "count": 5,
+      "summary": true
+    }
+  ],
+  "selected": "B",
+  "visualExample": [
+    {
+      "id": "0",
+      "name": "AI",
+      "count": 2,
+      "change": 12,
+      "summary": false
+    },
+    {
+      "id": "1",
+      "name": "光伏",
+      "count": 2,
+      "change": 5.8,
+      "summary": false
+    },
+    {
+      "id": "2",
+      "name": "电力",
+      "count": 3,
+      "change": 3.2,
+      "summary": false
+    },
+    {
+      "id": "3",
+      "name": "煤炭",
+      "count": 2,
+      "change": -1.1,
+      "summary": false
+    },
+    {
+      "id": "4",
+      "name": "其他",
+      "count": 3,
+      "change": null,
+      "summary": true
+    }
+  ]
+}

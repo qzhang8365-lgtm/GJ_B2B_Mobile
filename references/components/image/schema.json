@@ -16,7 +16,184 @@
       "Image_item/Upload_item": "1792:14847（State=removable|readonly|add|error|uploading）"
     },
     "extractedAt": "2026-10-13",
-    "readOnly": true
+    "readOnly": true,
+    "keyRegistrationExcluded": {
+      "1037:11763": "上传宫格示意：说明页内的展示组合（FRAME，含 ImageUpload 子框），非母版",
+      "1039:7": "组件说明页（FRAME），非母版"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Image": {
+      "nodeId": "58:1904",
+      "componentSetKey": "f223851e45b375c66d1dc77501ee1fab80e7b98a",
+      "defaultVariantId": "58:1905",
+      "variants": [
+        {
+          "nodeId": "58:1905",
+          "componentKey": "df064c7fc19a0e93bc2173740a172dcd97f156f2",
+          "properties": {
+            "Ratio": "4:3",
+            "State": "Default"
+          }
+        },
+        {
+          "nodeId": "58:1907",
+          "componentKey": "b8403282d17d823112db30e6db83fd5e63458696",
+          "properties": {
+            "Ratio": "4:3",
+            "State": "Error"
+          }
+        },
+        {
+          "nodeId": "1792:14726",
+          "componentKey": "4095ec531efc34963a16bb1f620ec20695fae4de",
+          "properties": {
+            "Ratio": "4:3",
+            "State": "Loading"
+          }
+        },
+        {
+          "nodeId": "58:1910",
+          "componentKey": "fea2d2d5a246e48f4855bb924c5a5f0543af2b2f",
+          "properties": {
+            "Ratio": "16:9",
+            "State": "Default"
+          }
+        },
+        {
+          "nodeId": "58:1912",
+          "componentKey": "258a88581a6608aebc57e1813608ef7d8b8262f5",
+          "properties": {
+            "Ratio": "16:9",
+            "State": "Error"
+          }
+        },
+        {
+          "nodeId": "1792:14729",
+          "componentKey": "d2bdafaf85d9983ef94237694cce0b559706ac6c",
+          "properties": {
+            "Ratio": "16:9",
+            "State": "Loading"
+          }
+        },
+        {
+          "nodeId": "58:1915",
+          "componentKey": "87d7924864ca65e1f0ded742de82881e7e9f354a",
+          "properties": {
+            "Ratio": "1:1",
+            "State": "Default"
+          }
+        },
+        {
+          "nodeId": "58:1917",
+          "componentKey": "4f34193e84b7a4693eaa878f3b48daad07ebb0f4",
+          "properties": {
+            "Ratio": "1:1",
+            "State": "Error"
+          }
+        },
+        {
+          "nodeId": "1792:14732",
+          "componentKey": "7ab88f2f71e41bcb191115321104eef88d593ab8",
+          "properties": {
+            "Ratio": "1:1",
+            "State": "Loading"
+          }
+        }
+      ]
+    },
+    "Image_viewer": {
+      "nodeId": "58:1942",
+      "componentSetKey": "eadd8dc18202fb7b139aadd2b71528028830e3fc",
+      "defaultVariantId": "58:1943",
+      "variants": [
+        {
+          "nodeId": "58:1943",
+          "componentKey": "83286a23a635e81a2de6da125e3585c1c596f89f",
+          "properties": {
+            "Multiple": "false"
+          }
+        },
+        {
+          "nodeId": "58:1946",
+          "componentKey": "51475b30f0f4b3fe5ee29de6d1ded356debc6d43",
+          "properties": {
+            "Multiple": "true"
+          }
+        }
+      ]
+    },
+    "Image_upload": {
+      "nodeId": "201:2578",
+      "componentSetKey": "93ed55c52c83618871c9658c1505785c0a8656d6",
+      "defaultVariantId": "201:2576",
+      "variants": [
+        {
+          "nodeId": "201:2576",
+          "componentKey": "8a8601595902f96c08454cc6f9872dac754bc4f0",
+          "properties": {
+            "size": "Small"
+          }
+        },
+        {
+          "nodeId": "201:2579",
+          "componentKey": "5d1be87f27bb10a9fe9529ff41c3869f0daa0c9b",
+          "properties": {
+            "size": "Medium"
+          }
+        },
+        {
+          "nodeId": "201:2583",
+          "componentKey": "96b2fc3b1c332b9d31d24e393c4b4415e146987b",
+          "properties": {
+            "size": "Large"
+          }
+        }
+      ]
+    },
+    "Image_item/Upload_item": {
+      "nodeId": "1792:14847",
+      "componentSetKey": "553d63c84e61bc8591ddaccdbf84a9c27729e77c",
+      "defaultVariantId": "1792:14846",
+      "variants": [
+        {
+          "nodeId": "1792:14846",
+          "componentKey": "dd6fb40e8ff96aae1f31667c96136ec24e3a77a3",
+          "properties": {
+            "State": "removable"
+          }
+        },
+        {
+          "nodeId": "1792:14848",
+          "componentKey": "2aa65d6e4fd9c0df481505743bcb3959dbcd04dc",
+          "properties": {
+            "State": "readonly"
+          }
+        },
+        {
+          "nodeId": "1792:14870",
+          "componentKey": "874979b9f8a70b83dbdc4f6552deb2302d3a36a6",
+          "properties": {
+            "State": "add"
+          }
+        },
+        {
+          "nodeId": "1792:14871",
+          "componentKey": "0cbc6c328dfbf45d5378ca58011f110e856ffa42",
+          "properties": {
+            "State": "error"
+          }
+        },
+        {
+          "nodeId": "1792:14878",
+          "componentKey": "06d543ae898e9acf4060504052ae8fa91f3199e7",
+          "properties": {
+            "State": "uploading"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

@@ -14,7 +14,184 @@
       "usage": "1019:77"
     },
     "extractedAt": "2026-10-12",
-    "readOnly": true
+    "readOnly": true,
+    "keyRegistrationExcluded": {
+      "1019:77": "组件说明页（FRAME），非母版"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Checkbox/Icon": {
+      "nodeId": "58:11096",
+      "componentSetKey": "0b64342023d033363ff88b39e50fb9e3530aaf35",
+      "defaultVariantId": "58:11097",
+      "variants": [
+        {
+          "nodeId": "58:11097",
+          "componentKey": "20f144470839f324894cf487a4216b1bc708d991",
+          "properties": {
+            "Checked": "false",
+            "Indeterminate": "false",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "58:11102",
+          "componentKey": "da7e65961fd1061e5c8187988f10acda06e02d65",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "false",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "58:11111",
+          "componentKey": "e71f8e533c58090c6c9287470ecac6395b3eb24f",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "true",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "58:11105",
+          "componentKey": "0600c556e646a7735eff1201e68f89889eeef7d7",
+          "properties": {
+            "Checked": "false",
+            "Indeterminate": "false",
+            "Disabled": "true"
+          }
+        },
+        {
+          "nodeId": "58:11107",
+          "componentKey": "ac3f80cb56602efc809b697919633b1732fe3286",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "false",
+            "Disabled": "true"
+          }
+        },
+        {
+          "nodeId": "58:11114",
+          "componentKey": "9bf81cd6558f711d5c91a73c72d16c1c9954a475",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "true",
+            "Disabled": "true"
+          }
+        }
+      ]
+    },
+    "Checkbox": {
+      "nodeId": "58:11128",
+      "componentSetKey": "40fb5d291da02f2c76cc336de012b7655d5312bf",
+      "defaultVariantId": "58:11122",
+      "variants": [
+        {
+          "nodeId": "58:11122",
+          "componentKey": "0a8657c40c256fe34ef97bc0228126a03acfe7bb",
+          "properties": {
+            "Checked": "false",
+            "Indeterminate": "false",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "58:11169",
+          "componentKey": "d4adf294489bedfdd31464e9b5cb6f54cf5ba12a",
+          "properties": {
+            "Checked": "false",
+            "Indeterminate": "false",
+            "Disabled": "true"
+          }
+        },
+        {
+          "nodeId": "58:11174",
+          "componentKey": "3dce26c27518b80e7dfbe4ef63d76c2496ae9d70",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "false",
+            "Disabled": "true"
+          }
+        },
+        {
+          "nodeId": "58:11193",
+          "componentKey": "71573331ddede5da0ca2ce233d2d493ae76826c5",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "true",
+            "Disabled": "true"
+          }
+        },
+        {
+          "nodeId": "58:11144",
+          "componentKey": "0f3e5fce7d14ac3b592ab05e7b13933dbf869151",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "true",
+            "Disabled": "false"
+          }
+        },
+        {
+          "nodeId": "58:11133",
+          "componentKey": "e6ea2e9943eb8b3fcb9905d1adc9a8340d3a71ca",
+          "properties": {
+            "Checked": "true",
+            "Indeterminate": "false",
+            "Disabled": "false"
+          }
+        }
+      ]
+    },
+    "Checkbox/Group": {
+      "nodeId": "58:11264",
+      "componentSetKey": "452ab2d4cbe1eea615e2158dcd2b29dafec78f40",
+      "defaultVariantId": "58:11263",
+      "variants": [
+        {
+          "nodeId": "58:11263",
+          "componentKey": "7b55565e738b04bdac1d56509283750c138198e2",
+          "properties": {
+            "Number": "1"
+          }
+        },
+        {
+          "nodeId": "58:11265",
+          "componentKey": "9834bcaaed6bdffdbd40ae7a8b5ff30fd9c7e9ca",
+          "properties": {
+            "Number": "2"
+          }
+        },
+        {
+          "nodeId": "58:11275",
+          "componentKey": "a4fb410c91a4ac4673731fc421f7ae6ece6e2990",
+          "properties": {
+            "Number": "3"
+          }
+        },
+        {
+          "nodeId": "58:11303",
+          "componentKey": "664d22ccf0c40a8a86974f72afb4456520ca877d",
+          "properties": {
+            "Number": "4"
+          }
+        },
+        {
+          "nodeId": "58:11321",
+          "componentKey": "014b47373ad64e9f2a0520a470471571a70dcc11",
+          "properties": {
+            "Number": "5"
+          }
+        },
+        {
+          "nodeId": "58:11343",
+          "componentKey": "53b567e95968e387f3a711525a79d17579f8a8c5",
+          "properties": {
+            "Number": "6"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

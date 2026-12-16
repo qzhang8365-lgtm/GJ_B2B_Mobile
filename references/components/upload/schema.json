@@ -13,7 +13,120 @@
       "usage": "1117:72"
     },
     "extractedAt": "2026-10-13",
-    "readOnly": true
+    "readOnly": true,
+    "keyRegistrationExcluded": {
+      "1117:72": "组件说明页（FRAME），非母版"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Upload_button": {
+      "nodeId": "1114:883",
+      "componentSetKey": "00890af645a9b4825992ebba8dcce75083726313",
+      "defaultVariantId": "1114:888",
+      "note": "组件集无图标实例交换属性；两档均内嵌本地 icf_file_upload（1592:11953，key 1e8319188e859b0f29e7b9d45c0a0fd25930afce）。2026-11-09 设计方修复：原 Large 档外部库 Button / 图标已替换",
+      "variants": [
+        {
+          "nodeId": "1114:888",
+          "componentKey": "549e84d74735aa1ce94abb34445b56f873a97ebb",
+          "properties": {
+            "size": "Large"
+          }
+        },
+        {
+          "nodeId": "1114:886",
+          "componentKey": "500a698e85a15b43fcc2673c3faebafdadcdd6d5",
+          "properties": {
+            "size": "Medium"
+          }
+        }
+      ]
+    },
+    "Upload_item/File_item": {
+      "nodeId": "1114:890",
+      "componentSetKey": "9071e4fe01c3c75d94c7899a09297e9f2393807c",
+      "defaultVariantId": "1114:891",
+      "defaultInstanceSwaps": [
+        {
+          "property": "File icon#3509:4",
+          "name": "fileicon/24px-pdf",
+          "componentKey": "b34da8ca096f250deb24f57b60cfe515c7207be5",
+          "nodeId": "3495:1703",
+          "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+          "boundComponent": {
+            "nodeId": "688:610",
+            "componentKey": "45a2f1e4160af3c1945692b53688718edbf699ef",
+            "name": "file/24px/pdf",
+            "remote": false
+          },
+          "matchedBy": "按文件名 24px-pdf 对应（本地组件名 file/24px/pdf，库内名 fileicon/24px-pdf；资源 assets/icons/fileicon/24px-pdf.svg）"
+        },
+        {
+          "property": "Delete icon#3509:12",
+          "name": "icf_system_close-md",
+          "componentKey": "e7b57cf80218997f0a2f88f4048938a4eaa3da04",
+          "nodeId": "2399:16",
+          "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+          "boundComponent": {
+            "nodeId": "1595:6884",
+            "componentKey": "defa0aadf58ef0cf13876f05379b7a3c7353a78d",
+            "name": "icf_system_close-md",
+            "remote": false
+          }
+        }
+      ],
+      "note": "插槽绑定本文件「1.图标icon」页的本地图标（boundComponent）；componentKey 登记图标库母版。2026-11-09 重新绑定：6 个变体的删除图标实例绑定至 Delete icon#3509:12，默认值改为本地 icf_system_close-md（原为外部库 system/icon_delete 1114:853），显隐仍由 Show delete#3509:8 控制。Figma 现无 Pressed 变体",
+      "variants": [
+        {
+          "nodeId": "1114:891",
+          "componentKey": "c933b0ebcf139382ceadf15f2900f39d6c3197de",
+          "properties": {
+            "State": "Default",
+            "filesize": "false"
+          }
+        },
+        {
+          "nodeId": "1114:895",
+          "componentKey": "4cbc9066710c0b097e8d3bf1807d2a896bada612",
+          "properties": {
+            "State": "Default",
+            "filesize": "true"
+          }
+        },
+        {
+          "nodeId": "1114:909",
+          "componentKey": "0187f51018851ada9d48ed76d549fa75d7d2d7d8",
+          "properties": {
+            "State": "Error",
+            "filesize": "false"
+          }
+        },
+        {
+          "nodeId": "1114:913",
+          "componentKey": "e4361b38fa16667a20b4ec990864cae0f96689a9",
+          "properties": {
+            "State": "Error",
+            "filesize": "true"
+          }
+        },
+        {
+          "nodeId": "1114:918",
+          "componentKey": "1591e4b702636a6695497ddcfe868413f03076e1",
+          "properties": {
+            "State": "Uploading",
+            "filesize": "false"
+          }
+        },
+        {
+          "nodeId": "1114:926",
+          "componentKey": "acfebf31c335af0b0c916bf13d3bad47b2e07919",
+          "properties": {
+            "State": "Uploading",
+            "filesize": "true"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

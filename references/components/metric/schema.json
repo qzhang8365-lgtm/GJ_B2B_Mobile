@@ -12,19 +12,372 @@
       "grid": "345:3271 Metric_Grid（align=left|center × number=4|3）",
       "card": "179:526 Metric_Card（align=center|left）",
       "trend": "210:2923 metric_item/trend（trend=rise|decline|flat）",
-      "tile": "210:2957 Performance_Card",
+      "tile": "1930:24637 Performance_Card（Background=white|gray，原白底母版 210:2957 为默认变体）",
       "usage": "1104:266",
       "tileGray": "1871:20192（组件说明「灰色背景指标」示例）"
     },
     "extractedAt": "2026-10-14",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "209:1346",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "Metric_Card": {
+        "nodeId": "179:526",
+        "name": "Metric_Card",
+        "componentSetKey": "cc91327df168f83e02b1cccf291ad6070d2ec1d9",
+        "defaultVariantId": "179:525",
+        "variants": [
+          {
+            "nodeId": "179:525",
+            "name": "align=center",
+            "componentKey": "cc5cbcfc0b30baf724d1480a4a7b8ec8a721c6e3",
+            "properties": {
+              "align": "center"
+            }
+          },
+          {
+            "nodeId": "179:527",
+            "name": "align=left",
+            "componentKey": "20501b37c0788b3c0f1cd0b89b7ae3749257662e",
+            "properties": {
+              "align": "left"
+            }
+          }
+        ]
+      },
+      "Metric_Stat": {
+        "nodeId": "210:2732",
+        "name": "Metric_Stat",
+        "componentSetKey": "61619435275bb5bd3a3a63702f8672c1d362342c",
+        "defaultVariantId": "210:2731",
+        "variants": [
+          {
+            "nodeId": "210:2731",
+            "name": "color=Default, align=center, label=bottom",
+            "componentKey": "6edee78eff3d8ff6a095400b48ed75dd1d93c514",
+            "properties": {
+              "color": "Default",
+              "align": "center",
+              "label": "bottom"
+            }
+          },
+          {
+            "nodeId": "1871:19808",
+            "name": "color=Default, align=center, label=top",
+            "componentKey": "5c92e2ccf7b353038ebe2e782f841d2e3268c2ed",
+            "properties": {
+              "color": "Default",
+              "align": "center",
+              "label": "top"
+            }
+          },
+          {
+            "nodeId": "210:2733",
+            "name": "color=red, align=center, label=bottom",
+            "componentKey": "6f5fc751d07e895246424e0e4613a56e86d5bd4a",
+            "properties": {
+              "color": "red",
+              "align": "center",
+              "label": "bottom"
+            }
+          },
+          {
+            "nodeId": "1871:19813",
+            "name": "color=red, align=center, label=top",
+            "componentKey": "ab4259b2404cb57763b0ad7a0c788b19ad0c794b",
+            "properties": {
+              "color": "red",
+              "align": "center",
+              "label": "top"
+            }
+          },
+          {
+            "nodeId": "210:2736",
+            "name": "color=green, align=center, label=bottom",
+            "componentKey": "5628a3c4e54724c87b9fd8aef313a8a2e91f0ac3",
+            "properties": {
+              "color": "green",
+              "align": "center",
+              "label": "bottom"
+            }
+          },
+          {
+            "nodeId": "1871:19818",
+            "name": "color=green, align=center, label=top",
+            "componentKey": "7b1e2d96a89c92e9f62573c367ad498efc8e3fc1",
+            "properties": {
+              "color": "green",
+              "align": "center",
+              "label": "top"
+            }
+          },
+          {
+            "nodeId": "214:333",
+            "name": "color=Default, align=left, label=bottom",
+            "componentKey": "748939b14052557eb993520239bc2439db8dbfa6",
+            "properties": {
+              "color": "Default",
+              "align": "left",
+              "label": "bottom"
+            }
+          },
+          {
+            "nodeId": "1871:19823",
+            "name": "color=Default, align=left, label=top",
+            "componentKey": "23673626ed07e024974b4a3c21effbc97c61c2de",
+            "properties": {
+              "color": "Default",
+              "align": "left",
+              "label": "top"
+            }
+          },
+          {
+            "nodeId": "214:336",
+            "name": "color=red, align=left, label=bottom",
+            "componentKey": "bfa608a9a602b654138237a1db988261253df039",
+            "properties": {
+              "color": "red",
+              "align": "left",
+              "label": "bottom"
+            }
+          },
+          {
+            "nodeId": "1871:19828",
+            "name": "color=red, align=left, label=top",
+            "componentKey": "1ac96ff7b53007bea70424b5ac60a489e4ade1f1",
+            "properties": {
+              "color": "red",
+              "align": "left",
+              "label": "top"
+            }
+          },
+          {
+            "nodeId": "214:339",
+            "name": "color=green, align=left, label=bottom",
+            "componentKey": "8d36f5697e2a60e1fb323e3d7be0fab737348a63",
+            "properties": {
+              "color": "green",
+              "align": "left",
+              "label": "bottom"
+            }
+          },
+          {
+            "nodeId": "1871:19833",
+            "name": "color=green, align=left, label=top",
+            "componentKey": "b58a08c30015154ddb5bfcf99da93c203171bf81",
+            "properties": {
+              "color": "green",
+              "align": "left",
+              "label": "top"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_info",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6934",
+              "name": "icf_system_info",
+              "componentKey": "15094f08486351114988a2bd77d62c761aa0e8cf",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:22",
+              "name": "icf_system_info",
+              "componentKey": "b6cec2bc0d73681ff77e6b52c6401381b7da3a3e",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "210:2731",
+              "1871:19808",
+              "210:2733",
+              "1871:19813",
+              "210:2736",
+              "1871:19818",
+              "214:333",
+              "1871:19823",
+              "214:336",
+              "1871:19828",
+              "214:339",
+              "1871:19833"
+            ]
+          }
+        ]
+      },
+      "metric_item/trend": {
+        "nodeId": "210:2923",
+        "name": "metric_item/trend",
+        "componentSetKey": "281563128d524c91ebe99e69007fe7ad41f1f089",
+        "defaultVariantId": "210:2922",
+        "variants": [
+          {
+            "nodeId": "210:2922",
+            "name": "trend=rise",
+            "componentKey": "543e28b5bb4aa28ef1b40bfb196706331d88bd3d",
+            "properties": {
+              "trend": "rise"
+            }
+          },
+          {
+            "nodeId": "210:2921",
+            "name": "trend=decline",
+            "componentKey": "80dcebb47bf100f5cff2f810f7e77fc9e4c42778",
+            "properties": {
+              "trend": "decline"
+            }
+          },
+          {
+            "nodeId": "210:2920",
+            "name": "trend=flat",
+            "componentKey": "20a501e7ed20bbb8bf0e782fe78257b69ed641e0",
+            "properties": {
+              "trend": "flat"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_Arrow_rotate_up",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:22",
+              "name": "icf_Arrow_rotate_up",
+              "componentKey": "fa1dc39e617e382f751d8d06d60122afc05bd9a5",
+              "remote": false
+            },
+            "libraryComponentPending": "共享图标库未核实同名母版",
+            "variantNodeIds": [
+              "210:2922"
+            ]
+          },
+          {
+            "layer": "icf_Arrow_rotate_down",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:14",
+              "name": "icf_Arrow_rotate_down",
+              "componentKey": "1f00e0b5a49e76ea0766c59af02a11e2378d0c8e",
+              "remote": false
+            },
+            "libraryComponentPending": "共享图标库未核实同名母版",
+            "variantNodeIds": [
+              "210:2921"
+            ]
+          },
+          {
+            "layer": "icf_Arrow_flat",
+            "boundComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "3241:2360",
+              "name": "icf_Arrow_flat",
+              "componentKey": "96af72e3ad51749eb6df50e2c4889f0c4d44aa10",
+              "remote": true,
+              "referenceNodeId": "1871:20183"
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "3241:2360",
+              "name": "icf_Arrow_flat",
+              "componentKey": "96af72e3ad51749eb6df50e2c4889f0c4d44aa10",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "210:2920"
+            ]
+          }
+        ],
+        "note": "实际绑定上涨/下跌为 icf_Arrow_rotate_up/down；网页使用设计方指定的 Line F087/F0B9。共享替换目标未核实与实际绑定同名。"
+      },
+      "Metric_Grid": {
+        "nodeId": "345:3271",
+        "name": "Metric_Grid",
+        "componentSetKey": "724bc9cbd1a59f84ddf7a57de9b146e49d764936",
+        "defaultVariantId": "345:3270",
+        "variants": [
+          {
+            "nodeId": "345:3270",
+            "name": "align=center, number=4",
+            "componentKey": "c1d372fba64acf2a3f00b2c71aa2a30b48b6e746",
+            "properties": {
+              "align": "center",
+              "number": "4"
+            }
+          },
+          {
+            "nodeId": "345:3347",
+            "name": "align=center, number=3",
+            "componentKey": "421639ac8a3006e8737eedbb5aa83af5327e920f",
+            "properties": {
+              "align": "center",
+              "number": "3"
+            }
+          },
+          {
+            "nodeId": "345:3269",
+            "name": "align=left, number=4",
+            "componentKey": "d218322f061f78bb41152f066daae2fe9e4f964e",
+            "properties": {
+              "align": "left",
+              "number": "4"
+            }
+          },
+          {
+            "nodeId": "345:3372",
+            "name": "align=left, number=3",
+            "componentKey": "4c1a37db35fbadda8504834e9d81ee88d65cf0e5",
+            "properties": {
+              "align": "left",
+              "number": "3"
+            }
+          }
+        ]
+      },
+      "Performance_Card": {
+        "nodeId": "1930:24637",
+        "name": "Performance_Card",
+        "componentSetKey": "5ed1b50f95245f1e14f32b6f859ea7af70a30779",
+        "defaultVariantId": "210:2957",
+        "variants": [
+          {
+            "nodeId": "210:2957",
+            "name": "Background=white",
+            "componentKey": "dbcacd61573ad00a3c468836dd99000c93ad46e9",
+            "properties": {
+              "Background": "white"
+            }
+          },
+          {
+            "nodeId": "1930:24638",
+            "name": "Background=gray",
+            "componentKey": "dd254e8bed3a90d095479fc88449a1fd2a10fe49",
+            "properties": {
+              "Background": "gray"
+            }
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1104:266",
+        "name": "数据指标 Metric / 组件说明",
+        "type": "FRAME"
+      },
+      {
+        "nodeId": "1871:20192",
+        "name": "Card / 指标卡片 Metric Card",
+        "type": "FRAME"
+      }
+    ]
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
     "class": ".gj-m-metric / .gj-m-metric-grid / .gj-m-metric-card / .gj-m-trend / .gj-m-metric-tile"
   },
   "stat": {
-    "value": "默认 N4_NUM-S 20/30（设计方 2026-10-14 定，Figma 为 N3 24/36）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同组一致；单位 P5_CN-R Text/Primary，间距 4",
+    "value": "默认 N4_NUM-S 20/30（2026-12-16 核对 Metric_Stat 为 N4）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同组一致；单位 P5_CN-R Text/Primary，间距 4",
     "label": "P5_CN-R Text/Secondary；信息图标 icf_system_info 16（Text/Tiatery，热区 44）",
     "tone": {
       "rise": "Feedback/error&rise",
@@ -61,5 +414,6 @@
     "updatedAt": "2026-10-14（Figma 210:2957 更新）",
     "layout": ".gj-m-metric-tiles 两列等分，间距 12",
     "gray": ".gj-m-metric-tile-gray：Background/Background 底、圆角 8；白色卡片内指标较多时用浅灰底分割"
-  }
+  },
+  "h5Record": "紧凑业务组合，数值、标签各占一条共享行轨道。普通 Metric_Grid 仍为 3/4 列。"
 }

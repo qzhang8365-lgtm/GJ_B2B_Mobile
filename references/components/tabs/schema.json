@@ -8,7 +8,7 @@
   "sets": [
     {
       "id": "58:682",
-      "name": "tabs_item/primary_tab",
+      "name": "Tabs_Item/Indicator_L2",
       "properties": {
         "Text#911:285": {
           "type": "TEXT",
@@ -27,7 +27,6 @@
           "defaultValue": "none",
           "variantOptions": [
             "none",
-            "fill",
             "fixed"
           ]
         },
@@ -45,80 +44,117 @@
         {
           "id": "58:683",
           "name": "Badge=false, ActiveLineMode=none, Status=default",
-          "width": 29,
-          "height": 34
+          "width": 32,
+          "height": 31,
+          "componentKey": "85e89ad0d886e3691d5ac5acdc85e0a8c1ad563c",
+          "properties": {
+            "Badge": "false",
+            "ActiveLineMode": "none",
+            "Status": "default"
+          }
         },
         {
           "id": "58:685",
           "name": "Badge=false, ActiveLineMode=none, Status=disabled",
-          "width": 29,
-          "height": 34
-        },
-        {
-          "id": "58:687",
-          "name": "Badge=false, ActiveLineMode=fill, Status=active",
-          "width": 29,
-          "height": 35
-        },
-        {
-          "id": "58:690",
-          "name": "Badge=false, ActiveLineMode=fill, Status=disabled",
-          "width": 29,
-          "height": 35
+          "width": 32,
+          "height": 31,
+          "componentKey": "a44e984425bd9d187f059f7a39eeeb2773969efd",
+          "properties": {
+            "Badge": "false",
+            "ActiveLineMode": "none",
+            "Status": "disabled"
+          }
         },
         {
           "id": "58:693",
           "name": "Badge=false, ActiveLineMode=fixed, Status=active",
-          "width": 30,
-          "height": 35
+          "width": 33,
+          "height": 31,
+          "componentKey": "d27d9f17e3b26e576a8966582a5e9d6f83f1746f",
+          "properties": {
+            "Badge": "false",
+            "ActiveLineMode": "fixed",
+            "Status": "active"
+          }
         },
         {
           "id": "58:696",
           "name": "Badge=false, ActiveLineMode=fixed, Status=disabled",
-          "width": 30,
-          "height": 35
+          "width": 32,
+          "height": 31,
+          "componentKey": "930bb3f4092f323f4c3a047a29536d2cafeb520f",
+          "properties": {
+            "Badge": "false",
+            "ActiveLineMode": "fixed",
+            "Status": "disabled"
+          }
         },
         {
           "id": "58:699",
           "name": "Badge=true, ActiveLineMode=none, Status=default",
           "width": 46,
-          "height": 34
+          "height": 31,
+          "componentKey": "d8b720773e5c0354992082a2c396ca4d68025338",
+          "properties": {
+            "Badge": "true",
+            "ActiveLineMode": "none",
+            "Status": "default"
+          }
         },
         {
           "id": "58:702",
           "name": "Badge=true, ActiveLineMode=none, Status=disabled",
           "width": 46,
-          "height": 34
-        },
-        {
-          "id": "58:705",
-          "name": "Badge=true, ActiveLineMode=fill, Status=active",
-          "width": 29,
-          "height": 35
-        },
-        {
-          "id": "58:709",
-          "name": "Badge=true, ActiveLineMode=fill, Status=disabled",
-          "width": 29,
-          "height": 35
+          "height": 31,
+          "componentKey": "3ebfe8e55c638417ddd8e46431eb5ec36069bf35",
+          "properties": {
+            "Badge": "true",
+            "ActiveLineMode": "none",
+            "Status": "disabled"
+          }
         },
         {
           "id": "58:713",
           "name": "Badge=true, ActiveLineMode=fixed, Status=active",
-          "width": 30,
-          "height": 35
+          "width": 33,
+          "height": 31,
+          "componentKey": "06d1f4cd8fe56ca0bbefe5492e8335bc32199b93",
+          "properties": {
+            "Badge": "true",
+            "ActiveLineMode": "fixed",
+            "Status": "active"
+          }
         },
         {
           "id": "58:717",
           "name": "Badge=true, ActiveLineMode=fixed, Status=disabled",
-          "width": 30,
-          "height": 35
+          "width": 32,
+          "height": 31,
+          "componentKey": "075a3c3d7ee15ce5a76156f5268e4ea52a2318a9",
+          "properties": {
+            "Badge": "true",
+            "ActiveLineMode": "fixed",
+            "Status": "disabled"
+          }
         }
-      ]
+      ],
+      "componentSetKey": "879fa1571e6150e4643136461f2e50e32f1f79cd",
+      "defaultVariantId": "58:683",
+      "width": 292,
+      "height": 253,
+      "badgeDisplay": {
+        "type": "dot",
+        "componentId": "158:1334",
+        "size": 10,
+        "diameter": 8,
+        "offsetFromLabelRight": -1,
+        "top": -3,
+        "showNumber": false
+      }
     },
     {
       "id": "58:722",
-      "name": "Primary_tabs",
+      "name": "Tabs_Group_Indicator_L2",
       "properties": {
         "Count": {
           "type": "VARIANT",
@@ -136,31 +172,51 @@
           "id": "58:723",
           "name": "Count=3",
           "width": 375,
-          "height": 35
+          "height": 31,
+          "componentKey": "db571d4372566644f30d98ec481a031c94413860",
+          "properties": {
+            "Count": "3"
+          }
         },
         {
           "id": "58:727",
           "name": "Count=4",
           "width": 375,
-          "height": 35
+          "height": 31,
+          "componentKey": "4d608aa39eecb39c83d0112265fe245e64b23055",
+          "properties": {
+            "Count": "4"
+          }
         },
         {
           "id": "58:732",
           "name": "Count=more",
           "width": 375,
-          "height": 44
+          "height": 44,
+          "componentKey": "61db7108b3944a9d278e8a72b0c23671fc555bc1",
+          "properties": {
+            "Count": "more"
+          }
         },
         {
           "id": "58:741",
           "name": "Count=2",
           "width": 375,
-          "height": 35
+          "height": 31,
+          "componentKey": "e733748c1c553f68ef240cc8c03b26cada6ed1ca",
+          "properties": {
+            "Count": "2"
+          }
         }
-      ]
+      ],
+      "componentSetKey": "f8cabbb33883dc85a39204b4bbbf917e435b58ea",
+      "defaultVariantId": "58:723",
+      "width": 507,
+      "height": 282
     },
     {
       "id": "161:7863",
-      "name": "tabs_item/secondary_tab",
+      "name": "Tabs_Item/Indicator_L3",
       "properties": {
         "Tab#911:282": {
           "type": "TEXT",
@@ -179,20 +235,32 @@
         {
           "id": "161:7862",
           "name": "state=selected",
-          "width": 26,
-          "height": 30
+          "width": 29,
+          "height": 28,
+          "componentKey": "a383ecf83b70de55e1b9df8285c0233779c5f533",
+          "properties": {
+            "state": "selected"
+          }
         },
         {
           "id": "161:7867",
           "name": "state=default",
-          "width": 26,
-          "height": 30
+          "width": 29,
+          "height": 28,
+          "componentKey": "3985f38efe47ce0cb7da7fcf88a442fe2d8754bf",
+          "properties": {
+            "state": "default"
+          }
         }
-      ]
+      ],
+      "componentSetKey": "39c3d9b13fd1a6b2e51b49230f614773d0075c85",
+      "defaultVariantId": "161:7862",
+      "width": 122,
+      "height": 68
     },
     {
       "id": "161:7882",
-      "name": "Scondary_tabs",
+      "name": "Tabs_Group_Indicator_L3",
       "properties": {
         "count": {
           "type": "VARIANT",
@@ -210,40 +278,64 @@
         {
           "id": "161:7877",
           "name": "count=2",
-          "width": 108,
-          "height": 30
+          "width": 114,
+          "height": 28,
+          "componentKey": "f5415eb56e990a1a5b87a3423834f99b3943799f",
+          "properties": {
+            "count": "2"
+          }
         },
         {
           "id": "1544:8676",
           "name": "count=3",
-          "width": 158,
-          "height": 30
+          "width": 167,
+          "height": 28,
+          "componentKey": "71d83fa80a836cea1edcbcca834781cbc0ca4511",
+          "properties": {
+            "count": "3"
+          }
         },
         {
           "id": "161:7883",
           "name": "count=4",
           "width": 365,
-          "height": 30
+          "height": 28,
+          "componentKey": "0f7c0d52ad950fb5a1c09330167e29db6f6b8a00",
+          "properties": {
+            "count": "4"
+          }
         },
         {
           "id": "161:7897",
           "name": "count=5",
           "width": 365,
-          "height": 30
+          "height": 28,
+          "componentKey": "4da224028897152af3a4d43cef5a99be7a53e514",
+          "properties": {
+            "count": "5"
+          }
         },
         {
           "id": "161:7915",
           "name": "count=more",
           "width": 365,
-          "height": 30
+          "height": 28,
+          "componentKey": "7bcbebba7f934710ed498541f68688859c5d490c",
+          "properties": {
+            "count": "more"
+          }
         }
-      ]
+      ],
+      "componentSetKey": "84b17586adc951088d4c36cf0dd40bc48482ac85",
+      "defaultVariantId": "161:7877",
+      "width": 405,
+      "height": 260
     },
     {
       "id": "161:7956",
-      "name": "ButtonTab_round",
+      "name": "Tabs_Group_Button_Round",
       "properties": {
-        "Property 1": {
+        "count": {
           "type": "VARIANT",
           "defaultValue": "2",
           "variantOptions": [
@@ -253,53 +345,115 @@
             "5",
             "6",
             "more"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "defaultValue": "Small",
+          "variantOptions": [
+            "Small",
+            "Medium"
           ]
         }
       },
       "variants": [
         {
           "id": "161:7939",
-          "name": "Property 1=2",
-          "width": 104,
-          "height": 28
+          "name": "count=2, Size=Small",
+          "width": 100,
+          "height": 28,
+          "componentKey": "48ed273c608496118708d8e65b4f0bf45078c756",
+          "properties": {
+            "count": "2",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:7957",
-          "name": "Property 1=3",
+          "name": "count=3, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "c39e5c9d5645e746b45e37167a625b8cbb480d74",
+          "properties": {
+            "count": "3",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:7965",
-          "name": "Property 1=4",
+          "name": "count=4, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "dd14bdae73837797810cf8620c46ba8066e292c2",
+          "properties": {
+            "count": "4",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:7973",
-          "name": "Property 1=5",
+          "name": "count=5, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "2f98075e1c39dfa437999f4d85df916c35cfb886",
+          "properties": {
+            "count": "5",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:7990",
-          "name": "Property 1=6",
+          "name": "count=6, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "fedd34ea8dd72874f5f87a200108854d055f610f",
+          "properties": {
+            "count": "6",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:8005",
-          "name": "Property 1=more",
+          "name": "count=more, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "a47a3cfdfc135f13324800aa6069ae0cbc11ca79",
+          "properties": {
+            "count": "more",
+            "Size": "Small"
+          }
+        },
+        {
+          "id": "1937:24843",
+          "name": "count=2, Size=Medium",
+          "componentKey": "f4d2ad3255f6e777c1eeff72a47976043337fe63",
+          "properties": {
+            "count": "2",
+            "Size": "Medium"
+          },
+          "width": 128,
+          "height": 32
+        },
+        {
+          "id": "1937:24846",
+          "name": "count=3, Size=Medium",
+          "componentKey": "3ad301ff41809af312f40c064e228e553cce3397",
+          "properties": {
+            "count": "3",
+            "Size": "Medium"
+          },
+          "width": 328,
+          "height": 32
         }
-      ]
+      ],
+      "componentSetKey": "d4f269f9b13802b0d25acdccc8c4925fa2b074ff",
+      "defaultVariantId": "161:7939"
     },
     {
       "id": "161:8141",
-      "name": "ButtonTab_rectangle",
+      "name": "Tabs_Group_Button_Rectangle",
       "properties": {
-        "Property 1": {
+        "count": {
           "type": "VARIANT",
           "defaultValue": "2",
           "variantOptions": [
@@ -310,50 +464,112 @@
             "6",
             "more"
           ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "defaultValue": "Small",
+          "variantOptions": [
+            "Medium",
+            "Small"
+          ]
         }
       },
       "variants": [
         {
           "id": "161:8142",
-          "name": "Property 1=2",
-          "width": 104,
-          "height": 28
+          "name": "count=2, Size=Small",
+          "width": 100,
+          "height": 28,
+          "componentKey": "7df28563b2101bc9341a425684fec0801e175f08",
+          "properties": {
+            "count": "2",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:8145",
-          "name": "Property 1=3",
+          "name": "count=3, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "84ca032f17fd62a230d4374b63ef9ffaa7b88a66",
+          "properties": {
+            "count": "3",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:8149",
-          "name": "Property 1=4",
+          "name": "count=4, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "f3840e1edfc604ba86a2101ec5deecf128900e41",
+          "properties": {
+            "count": "4",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:8154",
-          "name": "Property 1=5",
+          "name": "count=5, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "383d2563516e4dd50a888be6f5cf1c181415c18f",
+          "properties": {
+            "count": "5",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:8160",
-          "name": "Property 1=6",
+          "name": "count=6, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "0d8a04f5ddbaa9ff058e8bae7eab94b0c8a8a02b",
+          "properties": {
+            "count": "6",
+            "Size": "Small"
+          }
         },
         {
           "id": "161:8167",
-          "name": "Property 1=more",
+          "name": "count=more, Size=Small",
           "width": 328,
-          "height": 28
+          "height": 28,
+          "componentKey": "3970574d8df50553fd71329e2950f964dda9e4b3",
+          "properties": {
+            "count": "more",
+            "Size": "Small"
+          }
+        },
+        {
+          "id": "1937:24951",
+          "name": "count=2, Size=Medium",
+          "componentKey": "cf101a976ff5064a93fd1fd37f2a0f063ff76cd2",
+          "properties": {
+            "count": "2",
+            "Size": "Medium"
+          },
+          "width": 128,
+          "height": 32
+        },
+        {
+          "id": "1937:24954",
+          "name": "count=3, Size=Medium",
+          "componentKey": "a1075263b01bcf488c49b08a4b015976e776b8fb",
+          "properties": {
+            "count": "3",
+            "Size": "Medium"
+          },
+          "width": 328,
+          "height": 32
         }
-      ]
+      ],
+      "componentSetKey": "dbe41d49a872b45e969cad6a510db2e959e3a3e4",
+      "defaultVariantId": "161:8142"
     },
     {
       "id": "179:1417",
-      "name": "Segmented_Control",
+      "name": "Tabs_Group_Segmented",
       "properties": {
         "Tab1#911:298": {
           "type": "TEXT",
@@ -407,194 +623,943 @@
           "id": "179:1416",
           "name": "Size=small, count=3, Selected=first, style=card",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "eb84e4eb6ea6d5254ccf7a0ad191b1de035a8857",
+          "properties": {
+            "Size": "small",
+            "count": "3",
+            "Selected": "first",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5662",
           "name": "Size=small, count=3, Selected=first, style=pill",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "0ddcb71ac22b5256163e58435392e26d8b0e35c2",
+          "properties": {
+            "Size": "small",
+            "count": "3",
+            "Selected": "first",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4392",
           "name": "Size=small, count=3, Selected=second, style=card",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "95a13d2d521bb6ff2fc28c1d44279701f410f6b8",
+          "properties": {
+            "Size": "small",
+            "count": "3",
+            "Selected": "second",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5669",
           "name": "Size=small, count=3, Selected=second, style=pill",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "1a7e3de81e0f0a51f64f579546214635ae1c7c8e",
+          "properties": {
+            "Size": "small",
+            "count": "3",
+            "Selected": "second",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4464",
           "name": "Size=small, count=3, Selected=third, style=card",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "272dd9c5a38879973275894200a72c3729705e26",
+          "properties": {
+            "Size": "small",
+            "count": "3",
+            "Selected": "third",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5676",
           "name": "Size=small, count=3, Selected=third, style=pill",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "2383c1a81f40b553331ed3ac2ce4c792a8892da1",
+          "properties": {
+            "Size": "small",
+            "count": "3",
+            "Selected": "third",
+            "style": "pill"
+          }
         },
         {
           "id": "866:2431",
           "name": "Size=small, count=2, Selected=first, style=card",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "f86120e295fdddab3ffd7faa5c8aba2e09a4bf33",
+          "properties": {
+            "Size": "small",
+            "count": "2",
+            "Selected": "first",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5683",
           "name": "Size=small, count=2, Selected=first, style=pill",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "f173a2587ed030601de7573c073908ff04b3fb94",
+          "properties": {
+            "Size": "small",
+            "count": "2",
+            "Selected": "first",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4399",
           "name": "Size=small, count=2, Selected=second, style=card",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "0534d5eac0e026cb57da0999217a53e3d654e909",
+          "properties": {
+            "Size": "small",
+            "count": "2",
+            "Selected": "second",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5688",
           "name": "Size=small, count=2, Selected=second, style=pill",
           "width": 145,
-          "height": 28
+          "height": 28,
+          "componentKey": "e366be19ef6415598c5dfea47f0f4ba3877ca402",
+          "properties": {
+            "Size": "small",
+            "count": "2",
+            "Selected": "second",
+            "style": "pill"
+          }
         },
         {
           "id": "179:1415",
           "name": "Size=medium, count=3, Selected=first, style=card",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "e05eae560161529c5ed2512704ee30815f8bf8d7",
+          "properties": {
+            "Size": "medium",
+            "count": "3",
+            "Selected": "first",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5693",
           "name": "Size=medium, count=3, Selected=first, style=pill",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "517eb417efa8b187da9b827fe3cbda9ea94c7b41",
+          "properties": {
+            "Size": "medium",
+            "count": "3",
+            "Selected": "first",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4404",
           "name": "Size=medium, count=3, Selected=second, style=card",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "cab22992d384edfa790066d941e9e9078533d98a",
+          "properties": {
+            "Size": "medium",
+            "count": "3",
+            "Selected": "second",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5700",
           "name": "Size=medium, count=3, Selected=second, style=pill",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "83b6fd5434ed1ed77c9020c5b7d24a82cc4b7e7d",
+          "properties": {
+            "Size": "medium",
+            "count": "3",
+            "Selected": "second",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4476",
           "name": "Size=medium, count=3, Selected=third, style=card",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "1664d02b9d11ff94c6c71ccb73137d18f6b718f6",
+          "properties": {
+            "Size": "medium",
+            "count": "3",
+            "Selected": "third",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5707",
           "name": "Size=medium, count=3, Selected=third, style=pill",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "0f3a3163a062d0cbaf53ba4c4aeafdadd418bec7",
+          "properties": {
+            "Size": "medium",
+            "count": "3",
+            "Selected": "third",
+            "style": "pill"
+          }
         },
         {
           "id": "866:2438",
           "name": "Size=Large, count=3, Selected=first, style=card",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "3df7ca821a5f0102edcb35d6a71c14878cdb7d99",
+          "properties": {
+            "Size": "Large",
+            "count": "3",
+            "Selected": "first",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5714",
           "name": "Size=Large, count=3, Selected=first, style=pill",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "9eb9dcc8891871d84e2bc480d67fd81c05979bec",
+          "properties": {
+            "Size": "Large",
+            "count": "3",
+            "Selected": "first",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4411",
           "name": "Size=Large, count=3, Selected=second, style=card",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "569a8336112ec07809aa0be1df91873b78c3c8ad",
+          "properties": {
+            "Size": "Large",
+            "count": "3",
+            "Selected": "second",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5721",
           "name": "Size=Large, count=3, Selected=second, style=pill",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "7662073a287ee200d5bcc5d839737cda6c6c9a78",
+          "properties": {
+            "Size": "Large",
+            "count": "3",
+            "Selected": "second",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4483",
           "name": "Size=Large, count=3, Selected=third, style=card",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "bd902a46bbd65d453a01fc9f8950a79abaad11db",
+          "properties": {
+            "Size": "Large",
+            "count": "3",
+            "Selected": "third",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5728",
           "name": "Size=Large, count=3, Selected=third, style=pill",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "aa87efa588492b1304c7ea45937efff690cd8079",
+          "properties": {
+            "Size": "Large",
+            "count": "3",
+            "Selected": "third",
+            "style": "pill"
+          }
         },
         {
           "id": "866:2445",
           "name": "Size=Large, count=2, Selected=first, style=card",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "98dc06804a612cf58dcd1d1e49541e1a828a15e2",
+          "properties": {
+            "Size": "Large",
+            "count": "2",
+            "Selected": "first",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5735",
           "name": "Size=Large, count=2, Selected=first, style=pill",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "b88d4411be639978528467bfaec5d1070083ddfe",
+          "properties": {
+            "Size": "Large",
+            "count": "2",
+            "Selected": "first",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4418",
           "name": "Size=Large, count=2, Selected=second, style=card",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "f66d12e662a641a63f6367b0fab723eda92dc670",
+          "properties": {
+            "Size": "Large",
+            "count": "2",
+            "Selected": "second",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5740",
           "name": "Size=Large, count=2, Selected=second, style=pill",
           "width": 301,
-          "height": 40
+          "height": 40,
+          "componentKey": "f17a517f4964f8aaab40ecae81354e0b54115270",
+          "properties": {
+            "Size": "Large",
+            "count": "2",
+            "Selected": "second",
+            "style": "pill"
+          }
         },
         {
           "id": "866:2424",
           "name": "Size=medium, count=2, Selected=first, style=card",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "df72d4905d2db377b005fa12cec3b5d610959bd9",
+          "properties": {
+            "Size": "medium",
+            "count": "2",
+            "Selected": "first",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5745",
           "name": "Size=medium, count=2, Selected=first, style=pill",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "35a3a5e1f8bcfb2f379e0b30dd48f40d41defa3a",
+          "properties": {
+            "Size": "medium",
+            "count": "2",
+            "Selected": "first",
+            "style": "pill"
+          }
         },
         {
           "id": "911:4423",
           "name": "Size=medium, count=2, Selected=second, style=card",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "9075e1e8d6369ba7d92711116ad87c36f1e72851",
+          "properties": {
+            "Size": "medium",
+            "count": "2",
+            "Selected": "second",
+            "style": "card"
+          }
         },
         {
           "id": "1014:5750",
           "name": "Size=medium, count=2, Selected=second, style=pill",
           "width": 301,
-          "height": 32
+          "height": 32,
+          "componentKey": "58ba2a89912f031f3734433b0a007dd7dad616bc",
+          "properties": {
+            "Size": "medium",
+            "count": "2",
+            "Selected": "second",
+            "style": "pill"
+          }
         }
-      ]
+      ],
+      "componentSetKey": "b7a6b7711e5d1667a13d4605ae34093586a91fed",
+      "defaultVariantId": "179:1415"
+    },
+    {
+      "id": "2385:11824",
+      "name": "Tabs_Item/Text",
+      "width": 374,
+      "height": 410,
+      "properties": {
+        "Level": {
+          "type": "VARIANT",
+          "defaultValue": "L1",
+          "variantOptions": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "defaultValue": "Selected",
+          "variantOptions": [
+            "Selected",
+            "Default",
+            "Disabled"
+          ]
+        },
+        "Label": {
+          "type": "TEXT",
+          "defaultValue": "页签"
+        },
+        "ShowBadge": {
+          "type": "BOOLEAN",
+          "defaultValue": false
+        },
+        "ShowCount": {
+          "type": "BOOLEAN",
+          "defaultValue": false
+        },
+        "CountText": {
+          "type": "TEXT",
+          "defaultValue": "12"
+        }
+      },
+      "variants": [
+        {
+          "id": "2385:11725",
+          "name": "Level=L1, State=Selected",
+          "width": 40,
+          "height": 30,
+          "componentKey": "7d175c929c6c4654bd56c9266c22e17466c4b760",
+          "properties": {
+            "Level": "L1",
+            "State": "Selected"
+          }
+        },
+        {
+          "id": "2385:11731",
+          "name": "Level=L1, State=Default",
+          "width": 36,
+          "height": 26,
+          "componentKey": "6036378a949b501b52062e147a6f3926e27a64f2",
+          "properties": {
+            "Level": "L1",
+            "State": "Default"
+          }
+        },
+        {
+          "id": "2385:11737",
+          "name": "Level=L1, State=Disabled",
+          "width": 36,
+          "height": 26,
+          "componentKey": "1e487088de397deeb6ea46d9cb7e89cd294db870",
+          "properties": {
+            "Level": "L1",
+            "State": "Disabled"
+          }
+        },
+        {
+          "id": "2385:11743",
+          "name": "Level=L2, State=Selected",
+          "width": 36,
+          "height": 26,
+          "componentKey": "73f7de519ebf609f1a84456ef5284070cb72f793",
+          "properties": {
+            "Level": "L2",
+            "State": "Selected"
+          }
+        },
+        {
+          "id": "2385:11749",
+          "name": "Level=L2, State=Default",
+          "width": 36,
+          "height": 26,
+          "componentKey": "6f68d8df33e3f8a2f3ebf5da7ce192f05c8aac5e",
+          "properties": {
+            "Level": "L2",
+            "State": "Default"
+          }
+        },
+        {
+          "id": "2385:11755",
+          "name": "Level=L2, State=Disabled",
+          "width": 36,
+          "height": 26,
+          "componentKey": "6057db0feee84a032a94f75ab025fd4c430bab1f",
+          "properties": {
+            "Level": "L2",
+            "State": "Disabled"
+          }
+        },
+        {
+          "id": "2385:11761",
+          "name": "Level=L3, State=Selected",
+          "width": 32,
+          "height": 24,
+          "componentKey": "354e44ad593227870eacd4c20f52268afc692e13",
+          "properties": {
+            "Level": "L3",
+            "State": "Selected"
+          }
+        },
+        {
+          "id": "2385:11768",
+          "name": "Level=L3, State=Default",
+          "width": 32,
+          "height": 24,
+          "componentKey": "d98670987b72115b2b297698f2285363525a5178",
+          "properties": {
+            "Level": "L3",
+            "State": "Default"
+          }
+        },
+        {
+          "id": "2385:11775",
+          "name": "Level=L3, State=Disabled",
+          "width": 32,
+          "height": 24,
+          "componentKey": "12908c790e0ab85c3ce7867a3783c866fcd40601",
+          "properties": {
+            "Level": "L3",
+            "State": "Disabled"
+          }
+        },
+        {
+          "id": "2385:11782",
+          "name": "Level=L4, State=Selected",
+          "width": 28,
+          "height": 22,
+          "componentKey": "8d887323d3f11d0dc9151d5f3494099e9621e38c",
+          "properties": {
+            "Level": "L4",
+            "State": "Selected"
+          }
+        },
+        {
+          "id": "2385:11789",
+          "name": "Level=L4, State=Default",
+          "width": 28,
+          "height": 22,
+          "componentKey": "66eb1e2d00bca5f173334eeb2ad6fb9fe9195c2b",
+          "properties": {
+            "Level": "L4",
+            "State": "Default"
+          }
+        },
+        {
+          "id": "2385:11796",
+          "name": "Level=L4, State=Disabled",
+          "width": 28,
+          "height": 22,
+          "componentKey": "6819bbfe5cabf7041b76bfb27c1613100c6b14b1",
+          "properties": {
+            "Level": "L4",
+            "State": "Disabled"
+          }
+        },
+        {
+          "id": "2385:11803",
+          "name": "Level=L5, State=Selected",
+          "width": 24,
+          "height": 18,
+          "componentKey": "8f666e743465f61908a8648d6ea5e9639bf65d33",
+          "properties": {
+            "Level": "L5",
+            "State": "Selected"
+          }
+        },
+        {
+          "id": "2385:11810",
+          "name": "Level=L5, State=Default",
+          "width": 24,
+          "height": 18,
+          "componentKey": "7afd5ceb3eb405eb17f3261d02e6e6e7b3570bc7",
+          "properties": {
+            "Level": "L5",
+            "State": "Default"
+          }
+        },
+        {
+          "id": "2385:11817",
+          "name": "Level=L5, State=Disabled",
+          "width": 24,
+          "height": 18,
+          "componentKey": "23608f7756bfc1af6ad87b941fac8bd877a71484",
+          "properties": {
+            "Level": "L5",
+            "State": "Disabled"
+          }
+        }
+      ],
+      "componentSetKey": "57e7af3d9202394826da1f2683c2843754e0cc9c",
+      "defaultVariantId": "2385:11725"
+    },
+    {
+      "id": "2385:12137",
+      "name": "Tabs_Group_Text",
+      "width": 884,
+      "height": 410,
+      "properties": {
+        "Level": {
+          "type": "VARIANT",
+          "defaultValue": "L1",
+          "variantOptions": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5"
+          ]
+        },
+        "ItemCount": {
+          "type": "VARIANT",
+          "defaultValue": "2",
+          "variantOptions": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "variants": [
+        {
+          "id": "2385:11825",
+          "name": "Level=L1, ItemCount=2",
+          "width": 96,
+          "height": 30,
+          "componentKey": "0ca5ec3f9685267c67737bad9f9005be3e8d56b5",
+          "properties": {
+            "Level": "L1",
+            "ItemCount": "2"
+          }
+        },
+        {
+          "id": "2385:11838",
+          "name": "Level=L1, ItemCount=3",
+          "width": 152,
+          "height": 30,
+          "componentKey": "23b78e3298c330a6b1fc7fc18343b037ec6959bc",
+          "properties": {
+            "Level": "L1",
+            "ItemCount": "3"
+          }
+        },
+        {
+          "id": "2385:11857",
+          "name": "Level=L1, ItemCount=4",
+          "width": 208,
+          "height": 30,
+          "componentKey": "6b1ef8de71f625c7ae3628b85b423277ff2d7afb",
+          "properties": {
+            "Level": "L1",
+            "ItemCount": "4"
+          }
+        },
+        {
+          "id": "2385:11882",
+          "name": "Level=L2, ItemCount=2",
+          "width": 96,
+          "height": 26,
+          "componentKey": "eae41b6cf554b94aed49678c907107e028e39df9",
+          "properties": {
+            "Level": "L2",
+            "ItemCount": "2"
+          }
+        },
+        {
+          "id": "2385:11895",
+          "name": "Level=L2, ItemCount=3",
+          "width": 156,
+          "height": 26,
+          "componentKey": "66c65c06ada116a211ce5e1879484b8f561ff467",
+          "properties": {
+            "Level": "L2",
+            "ItemCount": "3"
+          }
+        },
+        {
+          "id": "2385:11914",
+          "name": "Level=L2, ItemCount=4",
+          "width": 216,
+          "height": 26,
+          "componentKey": "957468fe538b56a5f067267a4b02e1318936b7c6",
+          "properties": {
+            "Level": "L2",
+            "ItemCount": "4"
+          }
+        },
+        {
+          "id": "2385:11939",
+          "name": "Level=L3, ItemCount=2",
+          "width": 88,
+          "height": 24,
+          "componentKey": "27837b350613f4cbacdae97e9c7ce6af92db8069",
+          "properties": {
+            "Level": "L3",
+            "ItemCount": "2"
+          }
+        },
+        {
+          "id": "2385:11954",
+          "name": "Level=L3, ItemCount=3",
+          "width": 144,
+          "height": 24,
+          "componentKey": "def9aa13d7c95603f92dc6371c7f455f711e98fa",
+          "properties": {
+            "Level": "L3",
+            "ItemCount": "3"
+          }
+        },
+        {
+          "id": "2385:11976",
+          "name": "Level=L3, ItemCount=4",
+          "width": 200,
+          "height": 24,
+          "componentKey": "00f5adafb0ba8556a9b8780d3ced76c1fde6104c",
+          "properties": {
+            "Level": "L3",
+            "ItemCount": "4"
+          }
+        },
+        {
+          "id": "2385:12005",
+          "name": "Level=L4, ItemCount=2",
+          "width": 80,
+          "height": 22,
+          "componentKey": "86b22cffc2bfbc6c84158449f603ad4def90b0ec",
+          "properties": {
+            "Level": "L4",
+            "ItemCount": "2"
+          }
+        },
+        {
+          "id": "2385:12020",
+          "name": "Level=L4, ItemCount=3",
+          "width": 132,
+          "height": 22,
+          "componentKey": "95a75d32ebe3b8f7fa06c7916501d5e39ba70922",
+          "properties": {
+            "Level": "L4",
+            "ItemCount": "3"
+          }
+        },
+        {
+          "id": "2385:12042",
+          "name": "Level=L4, ItemCount=4",
+          "width": 184,
+          "height": 22,
+          "componentKey": "89fb500da8fc996d649766928715cec733ce0828",
+          "properties": {
+            "Level": "L4",
+            "ItemCount": "4"
+          }
+        },
+        {
+          "id": "2385:12071",
+          "name": "Level=L5, ItemCount=2",
+          "width": 72,
+          "height": 18,
+          "componentKey": "642c8d01d9181b05bbedda8722682bc8cdf07ce1",
+          "properties": {
+            "Level": "L5",
+            "ItemCount": "2"
+          }
+        },
+        {
+          "id": "2385:12086",
+          "name": "Level=L5, ItemCount=3",
+          "width": 120,
+          "height": 18,
+          "componentKey": "d825483b595421856ed9b380626c6242220b8be5",
+          "properties": {
+            "Level": "L5",
+            "ItemCount": "3"
+          }
+        },
+        {
+          "id": "2385:12108",
+          "name": "Level=L5, ItemCount=4",
+          "width": 168,
+          "height": 18,
+          "componentKey": "9dc6d6cd71cc26dcfe97098b06287c8ff5890b35",
+          "properties": {
+            "Level": "L5",
+            "ItemCount": "4"
+          }
+        }
+      ],
+      "componentSetKey": "82edc14f02aa9ed74e9f6d4a22de13813fe19b4c",
+      "defaultVariantId": "2385:11825"
     }
   ],
   "units": "Figma px at 375 baseline; CSS dimensions divided by100",
   "adaptation": {
     "minHitArea": "44×44 CSS px",
     "text": "system font; preserve style size/weight/lineHeight",
-    "overflow": "content-width horizontal scroll; selected item visible"
+    "overflow": "content-width horizontal scroll; selected item visible",
+    "visualVsHit": "source sets的height为Figma视觉尺寸，不是44点击行；正式layout/stack分别计视觉、命中viewport、安全护栏。"
   },
   "pending": [
     "TABS-M-001",
     "TABS-M-002",
     "TABS-M-003"
-  ]
+  ],
+  "composition": {
+    "layout": "gj-m-tabs-layout：视觉条带/实际滚动热区分离",
+    "continuousStack": "gj-m-tabs-stack：共享视觉边界space-8，父gap不重复",
+    "reference375": {
+      "kinds": [
+        "secondary",
+        "round Small"
+      ],
+      "visualLayers": [
+        36,
+        44
+      ],
+      "visualTotal": 80,
+      "visualGap": 8,
+      "hitRows": [
+        44,
+        44
+      ],
+      "outerGuardsTotal": 11,
+      "flowTotal": 91,
+      "notUniversalHeight": true,
+      "hitSeparationPx": 1,
+      "edgeAccounting": {
+        "upperTop": 8,
+        "upperFace": 28,
+        "sharedGap": 8,
+        "lowerFace": 28,
+        "lowerBottom": 8,
+        "note": "36+44，共享间隔 8 仅计一次"
+      },
+      "outerHitClearancePx": 1
+    },
+    "cardTopText": 12,
+    "hitValidation": "实际点击扫描、横滚裁切、邻层/邻控件不误触，不只检查伪元素"
+  },
+  "h5Composition": {
+    "unselected": "Medium 浅灰，Small 白底灰边，胶囊和矩形一致",
+    "divider": "可选，仅在最末可见层下方",
+    "layers": "layout 或 stack，外观不绑定层级",
+    "rectangleSmall": "高 28，左右 12，项距 4，圆角 6，1px 描边",
+    "levels": {
+      "text": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "indicator": [
+        2,
+        3
+      ],
+      "round": [
+        4,
+        5
+      ],
+      "rectangle": [
+        4,
+        5
+      ],
+      "segment": [
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "selection": {
+    "figma": [
+      "1049:208",
+      "2389:1378",
+      "2389:2779",
+      "2389:3807"
+    ],
+    "depth": "Depth 按业务从属确定，Level 可跳级或重复。同级上强下弱，连续区域避免相邻光标和多组实心，独立模块分别判断。",
+    "emphasisByLevel": {
+      "text": [
+        "强",
+        "中强",
+        "中",
+        "弱",
+        "较弱"
+      ],
+      "indicator": [
+        null,
+        "强",
+        "中强",
+        null,
+        null
+      ],
+      "round": [
+        null,
+        null,
+        null,
+        "强",
+        "中"
+      ],
+      "rectangle": [
+        null,
+        null,
+        null,
+        "强",
+        "中"
+      ],
+      "segment": [
+        null,
+        null,
+        "中",
+        "中弱",
+        "弱"
+      ]
+    },
+    "interpretation": "按 L1 到 L5，null 表示无此规格。仅用于选型，不增加组件属性。分段控制独立判断。",
+    "alignment": {
+      "default": "start",
+      "itemWidth": "content",
+      "optional": "equal",
+      "appliesTo": [
+        "text",
+        "indicator",
+        "round",
+        "rectangle"
+      ],
+      "independentOfLevel": true
+    }
+  }
 }

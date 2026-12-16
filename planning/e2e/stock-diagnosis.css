@@ -5,7 +5,7 @@ html{font-size:min(calc(100vw / 3.75),120px)}*{box-sizing:border-box}body{margin
 @media(min-width:600px){.quote,.sticky-tabs,#diagnosis,.reports,.page-foot{max-width:6.4rem;margin-inline:auto}.page{max-width:960px;margin-inline:auto}.sticky-tabs{top:0}#diagnosis{display:grid;grid-template-columns:1fr}.price-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .demo-note{font-size:max(.10rem,10px)}
-#fundChart{margin-bottom:.34rem}#fundChart .gj-m-chart-xaxis{position:absolute;top:100%;left:0;width:100%;margin-left:0}
+
 
 #diagnosis{padding-top:0}.reports{margin-top:0}
 

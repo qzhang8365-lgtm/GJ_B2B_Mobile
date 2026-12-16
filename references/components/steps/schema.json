@@ -6,7 +6,790 @@
     "page": "58:3228",
     "horizontal": "218:6510",
     "vertical": "218:6702",
-    "readOnly": true
+    "readOnly": true,
+    "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+    "pageNodeId": "58:3228",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "7.step-icon-container": {
+        "nodeId": "58:3231",
+        "name": "7.step-icon-container",
+        "componentKey": "1de02b1b89f3fcb851d4554b50c41883903ff5a2"
+      },
+      "4.step_item_horizontal": {
+        "nodeId": "58:3236",
+        "name": "4.step_item_horizontal",
+        "componentSetKey": "29b8888964e72555163561db70f917cd66c8fc49",
+        "defaultVariantId": "58:3237",
+        "variants": [
+          {
+            "nodeId": "58:3237",
+            "name": "Status=finish, Description=true, Section=start",
+            "componentKey": "1e8b7fdc39d60a90542d7799fff6c6fe06804b28",
+            "properties": {
+              "Status": "finish",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3242",
+            "name": "Status=wait, Description=true, Section=start",
+            "componentKey": "1b541b3622875615ee07e67e831721e128d26219",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3247",
+            "name": "Status=finish, Description=false, Section=start",
+            "componentKey": "de5004618a9160e8e44432257bdbea79f27291b2",
+            "properties": {
+              "Status": "finish",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3251",
+            "name": "Status=wait, Description=false, Section=start",
+            "componentKey": "5608b4225bdd2eed71e53d80e4420ba750806d67",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3255",
+            "name": "Status=process, Description=true, Section=start",
+            "componentKey": "e8e8c0033404c57c945dfddcdd4d0ba557f7ed5f",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3260",
+            "name": "Status=error, Description=true, Section=start",
+            "componentKey": "f2aece0e35541b7f8155b7107836f801795d4c8c",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3265",
+            "name": "Status=process, Description=false, Section=start",
+            "componentKey": "cf6782b296f5101e367e17b05045640a066689dd",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3269",
+            "name": "Status=error, Description=false, Section=start",
+            "componentKey": "6435bffc1d3a99d8e68a8f3aa9c1a1ec6fb17fed",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3273",
+            "name": "Status=process, Description=true, Section=middle",
+            "componentKey": "6c5208ac50778914e7954de4d901699078c973cc",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3278",
+            "name": "Status=process, Description=false, Section=middle",
+            "componentKey": "d7f88f20fe93eb3bd762d7377df52bc5e7883a56",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3282",
+            "name": "Status=finish, Description=true, Section=middle",
+            "componentKey": "e99de10580a0bc11c4c3bdaf4422db3a4a65502d",
+            "properties": {
+              "Status": "finish",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3287",
+            "name": "Status=wait, Description=true, Section=middle",
+            "componentKey": "14b7c3cfe42ad8a85642865d35adcb75670ec295",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3292",
+            "name": "Status=finish, Description=false, Section=middle",
+            "componentKey": "3970faeb246ad4d81b792bea1e955eeb5292460f",
+            "properties": {
+              "Status": "finish",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3296",
+            "name": "Status=wait, Description=false, Section=middle",
+            "componentKey": "24c9df46245cec099ff79f421e9ea2575a7985ca",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3300",
+            "name": "Status=error, Description=true, Section=middle",
+            "componentKey": "4bdedf1d19da0450357a69997be9670eab8cb920",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3305",
+            "name": "Status=error, Description=false, Section=middle",
+            "componentKey": "d9ab8079fcea5fe8ceb44f2ae750a8078ce7714d",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3309",
+            "name": "Status=error, Description=true, Section=end",
+            "componentKey": "1dcfc60be91ca86285fb559855216331f44d433d",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3314",
+            "name": "Status=error, Description=false, Section=end",
+            "componentKey": "ba629c162e97b31dcd2cac591fd0b1f8e2ac8291",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3318",
+            "name": "Status=wait, Description=true, Section=end",
+            "componentKey": "1683f9b8afdf76621d702a8214e47a70cf44ede7",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3323",
+            "name": "Status=wait, Description=false, Section=end",
+            "componentKey": "9288e0572e6c54500fac6177bb83627ac7a1116e",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3327",
+            "name": "Status=finish, Description=true, Section=end",
+            "componentKey": "e700c5cb45f1fe725487f18ae1dfee4c3874615d",
+            "properties": {
+              "Status": "finish",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3332",
+            "name": "Status=finish, Description=false, Section=end",
+            "componentKey": "411dc79470007fafbb938a13e9d83cea92f43096",
+            "properties": {
+              "Status": "finish",
+              "Description": "false",
+              "Section": "end"
+            }
+          }
+        ]
+      },
+      "6.step-icon-container": {
+        "nodeId": "58:3336",
+        "name": "6.step-icon-container",
+        "componentKey": "b9eaafaede623e73bd76266537e433c73d075b12"
+      },
+      "5.step-icon": {
+        "nodeId": "138:767",
+        "name": "5.step-icon",
+        "componentSetKey": "62fe9fa93b7c81c4ab80c3d28349bae93cfdad91",
+        "defaultVariantId": "58:3229",
+        "variants": [
+          {
+            "nodeId": "58:3229",
+            "name": "Property 1=dot",
+            "componentKey": "dddd013fd1e7731cc1cf95223881b6054eb3aa4f",
+            "properties": {
+              "Property 1": "dot"
+            }
+          },
+          {
+            "nodeId": "138:768",
+            "name": "Property 1=check",
+            "componentKey": "0bcda47fae423cfa831380c17e1a8143a9558b68",
+            "properties": {
+              "Property 1": "check"
+            }
+          }
+        ]
+      },
+      "3.Step_item_vertical": {
+        "nodeId": "170:7971",
+        "name": "3.Step_item_vertical",
+        "componentSetKey": "c6ef7e8ae04e4e0880e5485c6ed5a228e2b8d980",
+        "defaultVariantId": "170:7972",
+        "variants": [
+          {
+            "nodeId": "170:7972",
+            "name": "Status=finish, Description=true, Section=start",
+            "componentKey": "5efda3d5bb1233f288fa0a2b3bde0049bb8afd27",
+            "properties": {
+              "Status": "finish",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:7980",
+            "name": "Status=wait, Description=true, Section=start",
+            "componentKey": "aadeadc918bcc1e546b4dfa67fb3fd0020f631d7",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:7988",
+            "name": "Status=finish, Description=false, Section=start",
+            "componentKey": "b71ed949efecc35be9bcfb3c9b0c2ade94e8c308",
+            "properties": {
+              "Status": "finish",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:7996",
+            "name": "Status=wait, Description=false, Section=start",
+            "componentKey": "2b65d1957351d823117af2cce8b2dcad0ef5e0c9",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:8004",
+            "name": "Status=error, Description=true, Section=start",
+            "componentKey": "fc423f280a7e01c3f851eaef764f0158970b53a3",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:8012",
+            "name": "Status=error, Description=false, Section=start",
+            "componentKey": "d59832e11cacd438e58c8e9818ca5f2adbe55bad",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:8020",
+            "name": "Status=process, Description=true, Section=start",
+            "componentKey": "f80406cc619b695a12beebadcd76cc6404c066db",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:8028",
+            "name": "Status=process, Description=false, Section=start",
+            "componentKey": "ac0887f38ed127e7f30aeb26860024c13b024235",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "170:8036",
+            "name": "Status=wait, Description=true, Section=end",
+            "componentKey": "2912d0cc486d2c401dc666f696e44e2f7f92f4e0",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "170:8044",
+            "name": "Status=wait, Description=false, Section=end",
+            "componentKey": "ef8a5d7213bb75abe297c3ac05f614bbfcf3414f",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "170:8052",
+            "name": "Status=error, Description=true, Section=end",
+            "componentKey": "3273b1a3ff01249dd2bad28efc7be5e07e10b09e",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "170:8060",
+            "name": "Status=error, Description=false, Section=end",
+            "componentKey": "a8f38172b7ac3d1106b685ebd1331cca78ad6940",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "170:8068",
+            "name": "Status=process, Description=true, Section=end",
+            "componentKey": "ea95634d570a4455b57bc7b68c827eb855962491",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "170:8076",
+            "name": "Status=process, Description=false, Section=end",
+            "componentKey": "c2c7328fa8fd236a5e4079e7f3f79d0b66cf0cc1",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "170:8084",
+            "name": "Status=finish, Description=true, Section=middle",
+            "componentKey": "9ac40d7f75848ee547ad5c1bf6ff2c600a69a42e",
+            "properties": {
+              "Status": "finish",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "170:8092",
+            "name": "Status=finish, Description=false, Section=middle",
+            "componentKey": "651d142e5e595343e077c8fb53b6cbb61589bbdd",
+            "properties": {
+              "Status": "finish",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "170:8100",
+            "name": "Status=process, Description=true, Section=middle",
+            "componentKey": "a114b2d25ca2e7b6dd36ad96a1b25e2b783ca4e2",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "170:8108",
+            "name": "Status=wait, Description=true, Section=middle",
+            "componentKey": "dbc0177232ca2693ee14e4172792b454f7a57a39",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "170:8116",
+            "name": "Status=process, Description=false, Section=middle",
+            "componentKey": "2ef80bb78016faebdfe00ce20ac2e76b30505545",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "170:8124",
+            "name": "Status=wait, Description=false, Section=middle",
+            "componentKey": "decab20c9720bfec993dd577ba9a3e5867d1f06a",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "170:8132",
+            "name": "Status=error, Description=true, Section=middle",
+            "componentKey": "7f16bfb320d4519e40a52478353aa5a542a1d63d",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "170:8140",
+            "name": "Status=error, Description=false, Section=middle",
+            "componentKey": "caa2358443429d7286d3e09b3df5b12561b76c6d",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "middle"
+            }
+          }
+        ]
+      },
+      "2.Steps_horizontal": {
+        "nodeId": "218:6510",
+        "name": "2.Steps_horizontal",
+        "componentSetKey": "a799d2eb90ad7a7a1041c89e7971d28ecd6318bc",
+        "defaultVariantId": "218:6509",
+        "variants": [
+          {
+            "nodeId": "218:6509",
+            "name": "Property 1=3",
+            "componentKey": "b2193a4763c6a0707ba7b7c4a82e63e01f748ea5",
+            "properties": {
+              "Property 1": "3"
+            }
+          },
+          {
+            "nodeId": "218:6508",
+            "name": "Property 1=4",
+            "componentKey": "ff43f7fdb87425e56e2c717c3e0c1a9905ce9fb0",
+            "properties": {
+              "Property 1": "4"
+            }
+          }
+        ]
+      },
+      "1.Steps_vertical": {
+        "nodeId": "218:6702",
+        "name": "1.Steps_vertical",
+        "componentSetKey": "a855341992a2bc56796276ad85653ce8499db0e9",
+        "defaultVariantId": "218:6700",
+        "variants": [
+          {
+            "nodeId": "218:6701",
+            "name": "Property 1=Frame 1321316712",
+            "componentKey": "a255a35e811134bb47609c1f7d4738ab100583a2",
+            "properties": {
+              "Property 1": "Frame 1321316712"
+            }
+          },
+          {
+            "nodeId": "218:6700",
+            "name": "Property 1=Frame 1321316711",
+            "componentKey": "a80552900d40b9f51c9105912f05f3623a7fbd9d",
+            "properties": {
+              "Property 1": "Frame 1321316711"
+            }
+          }
+        ]
+      },
+      "Timeline_1": {
+        "nodeId": "58:3459",
+        "name": "Timeline_1",
+        "componentSetKey": "82a91f8272d70749ab273ec42469ebc92348d681",
+        "defaultVariantId": "58:3460",
+        "variants": [
+          {
+            "nodeId": "58:3460",
+            "name": "Status=finish, Description=true, Section=start",
+            "componentKey": "b4b5c224e7584d769e6b41baa8d69828ec98ab6a",
+            "properties": {
+              "Status": "finish",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3465",
+            "name": "Status=wait, Description=true, Section=start",
+            "componentKey": "358fbe2dacf5800cf982db5cd996520dc601abc6",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3470",
+            "name": "Status=finish, Description=false, Section=start",
+            "componentKey": "703ff674910cd9ef252f734e34feec2b8ff315f4",
+            "properties": {
+              "Status": "finish",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3475",
+            "name": "Status=wait, Description=false, Section=start",
+            "componentKey": "e5749868da8d58217389583fb062533e4020e6f1",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3480",
+            "name": "Status=error, Description=true, Section=start",
+            "componentKey": "9abf8e111421d7fd8892bf861b22a18b9109f0ad",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3485",
+            "name": "Status=error, Description=false, Section=start",
+            "componentKey": "e5392085fd8b2fb65793898d94091d66c194a778",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3490",
+            "name": "Status=process, Description=true, Section=start",
+            "componentKey": "fe3abf3d5f8cbcfe17657dc65fb1806ba16b77fb",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3495",
+            "name": "Status=process, Description=false, Section=start",
+            "componentKey": "57377d60e8bf9e3e84f15d44e28d65cc2c89973f",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "start"
+            }
+          },
+          {
+            "nodeId": "58:3500",
+            "name": "Status=wait, Description=true, Section=end",
+            "componentKey": "de489823c1cb7b6b52eb0ec97f0517e187386de4",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3505",
+            "name": "Status=wait, Description=false, Section=end",
+            "componentKey": "7793631a60bce741e1f6ba53627a2e0703948c01",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3510",
+            "name": "Status=error, Description=true, Section=end",
+            "componentKey": "979afb997f49368140a7a3baacb099e81ac83c42",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3515",
+            "name": "Status=error, Description=false, Section=end",
+            "componentKey": "f7a81aa3809202c77a483d8c5a26ec7986925897",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3520",
+            "name": "Status=process, Description=true, Section=end",
+            "componentKey": "17f3508f181af6c06139729eac02a4d25eda4146",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3525",
+            "name": "Status=process, Description=false, Section=end",
+            "componentKey": "0ede638edf454518355fb64eccdebd187858af51",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "end"
+            }
+          },
+          {
+            "nodeId": "58:3530",
+            "name": "Status=finish, Description=true, Section=middle",
+            "componentKey": "83d9c02c1bd2158c419db27883d6a9a172f9e9c2",
+            "properties": {
+              "Status": "finish",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3535",
+            "name": "Status=finish, Description=false, Section=middle",
+            "componentKey": "5f2956b8f5f0ceeef70ccc56c21c804231ebaf3c",
+            "properties": {
+              "Status": "finish",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3540",
+            "name": "Status=process, Description=true, Section=middle",
+            "componentKey": "51b3852bb83d338e4f3f963d7baf4235869ebe2a",
+            "properties": {
+              "Status": "process",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3545",
+            "name": "Status=wait, Description=true, Section=middle",
+            "componentKey": "b7666aba149f645bbd8beb000617e88b523cb3fa",
+            "properties": {
+              "Status": "wait",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3550",
+            "name": "Status=process, Description=false, Section=middle",
+            "componentKey": "f69d67c5b22ed933a86b325e918ceb6104b827d9",
+            "properties": {
+              "Status": "process",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3555",
+            "name": "Status=wait, Description=false, Section=middle",
+            "componentKey": "4f7a6c1b432469608d99deecf023a0c8dd6c0fa8",
+            "properties": {
+              "Status": "wait",
+              "Description": "false",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3560",
+            "name": "Status=error, Description=true, Section=middle",
+            "componentKey": "bf0f66af3d6fc3f6ff2a42c8b108f4e1394237de",
+            "properties": {
+              "Status": "error",
+              "Description": "true",
+              "Section": "middle"
+            }
+          },
+          {
+            "nodeId": "58:3565",
+            "name": "Status=error, Description=false, Section=middle",
+            "componentKey": "706bb8ee65b780fc78c3b7e6e3536c67e0bea122",
+            "properties": {
+              "Status": "error",
+              "Description": "false",
+              "Section": "middle"
+            }
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "170:5497",
+        "name": "Frame 1321316708",
+        "type": "FRAME"
+      },
+      {
+        "nodeId": "948:6739",
+        "name": "步骤条 Steps / 组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "prototypeOnly": true,
   "states": [

@@ -4,7 +4,7 @@ const ROOT=new URL('../../',document.currentScript.src).href;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 组件写法统一由 references/components/<id>/mapping.json 的 templates 渲染（唯一来源，见 assets/scripts/gj-m-markup.js）。
  * 本文件只做参数整理，不再手写组件 HTML；页面级容器（pk-*）除外。 */
-const M=window.GJMarkup;if(!M||!window.GJ_M_TEMPLATES)throw new Error('kit.js 需要先加载 assets/scripts/gj-m-markup.js 与 gj-m-templates.js');
+const M=window.GJMarkup;if(!M||!window.GJ_M_TEMPLATES)throw new Error('kit.js 需要先加载 assets/scripts/gj-m-markup.js 与 gj-m-templates.js?v=20261216-mobile');
 M.root=ROOT;const R=(c,n,d)=>M.render(c,n,d);
 const icon=(n,s,cls)=>R('_shared','icon',{name:n,size:s||'',cls:cls||''});
 

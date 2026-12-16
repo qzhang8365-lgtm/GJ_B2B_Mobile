@@ -13,7 +13,194 @@
       "Badge": "158:1331（Type=Dot|Number × Size=Default|Large × Stroke=False|True × width=Fixed|Hug × Max，14 变体）"
     },
     "extractedAt": "2026-10-14",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "155:2400",
+    "keyRegisteredAt": "2026-12-10",
+    "components": {
+      "Badge": {
+        "nodeId": "158:1331",
+        "name": "Badge",
+        "componentSetKey": "813e4d0cc934262c2c97f8675d2737d15e79a0f1",
+        "defaultVariantId": "158:1334",
+        "variants": [
+          {
+            "nodeId": "158:1332",
+            "name": "Type=Number, Size=Default, Stroke=False, width=Fixed, Max=False",
+            "componentKey": "fe6fa314ed12b80d278c3fe45d8d12ce217aa46b",
+            "properties": {
+              "Type": "Number",
+              "Size": "Default",
+              "Stroke": "False",
+              "width": "Fixed",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2632",
+            "name": "Type=Number, Size=Default, Stroke=True, width=Fixed, Max=False",
+            "componentKey": "3b3d60a545b69e79809b88eb283b84c2f6ca8233",
+            "properties": {
+              "Type": "Number",
+              "Size": "Default",
+              "Stroke": "True",
+              "width": "Fixed",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2536",
+            "name": "Type=Number, Size=Large, Stroke=False, width=Fixed, Max=False",
+            "componentKey": "05bd559b7d278b1fb11d67229408d139fcd4525b",
+            "properties": {
+              "Type": "Number",
+              "Size": "Large",
+              "Stroke": "False",
+              "width": "Fixed",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2634",
+            "name": "Type=Number, Size=Large, Stroke=True, width=Fixed, Max=False",
+            "componentKey": "cd13a095dd9411e46544388f0f4364a7c97e6605",
+            "properties": {
+              "Type": "Number",
+              "Size": "Large",
+              "Stroke": "True",
+              "width": "Fixed",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "158:1334",
+            "name": "Type=Dot, Size=Default, Stroke=False, width=Fixed, Max=False",
+            "componentKey": "9408fbbb893a38d4323ed575f6770a1c8ccfed64",
+            "properties": {
+              "Type": "Dot",
+              "Size": "Default",
+              "Stroke": "False",
+              "width": "Fixed",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2636",
+            "name": "Type=Dot, Size=Default, Stroke=True, width=Fixed, Max=False",
+            "componentKey": "fd620fff9d89a5177aeee03faf557393cc19dccb",
+            "properties": {
+              "Type": "Dot",
+              "Size": "Default",
+              "Stroke": "True",
+              "width": "Fixed",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2388",
+            "name": "Type=Number, Size=Default, Stroke=False, width=Hug, Max=False",
+            "componentKey": "8a93dfe072a537c8f79e5650681f73f76d00d4f6",
+            "properties": {
+              "Type": "Number",
+              "Size": "Default",
+              "Stroke": "False",
+              "width": "Hug",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2638",
+            "name": "Type=Number, Size=Default, Stroke=True, width=Hug, Max=False",
+            "componentKey": "74e145333dd571c798827e94a79d42386d8a6da1",
+            "properties": {
+              "Type": "Number",
+              "Size": "Default",
+              "Stroke": "True",
+              "width": "Hug",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2538",
+            "name": "Type=Number, Size=Large, Stroke=False, width=Hug, Max=False",
+            "componentKey": "cee568dc98bd90770f9416f26f761b3b292d1d34",
+            "properties": {
+              "Type": "Number",
+              "Size": "Large",
+              "Stroke": "False",
+              "width": "Hug",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2640",
+            "name": "Type=Number, Size=Large, Stroke=True, width=Hug, Max=False",
+            "componentKey": "0091775ea2abdbc94120716a23b62e8a127f9563",
+            "properties": {
+              "Type": "Number",
+              "Size": "Large",
+              "Stroke": "True",
+              "width": "Hug",
+              "Max": "False"
+            }
+          },
+          {
+            "nodeId": "1715:2529",
+            "name": "Type=Number, Size=Default, Stroke=False, width=Hug, Max=True",
+            "componentKey": "3912b0526b0891c35e97430d21a11d1635f71c0b",
+            "properties": {
+              "Type": "Number",
+              "Size": "Default",
+              "Stroke": "False",
+              "width": "Hug",
+              "Max": "True"
+            }
+          },
+          {
+            "nodeId": "1715:2642",
+            "name": "Type=Number, Size=Default, Stroke=True, width=Hug, Max=True",
+            "componentKey": "1d1b77b2b1d167f2cb623b528f93ce88d1451b5b",
+            "properties": {
+              "Type": "Number",
+              "Size": "Default",
+              "Stroke": "True",
+              "width": "Hug",
+              "Max": "True"
+            }
+          },
+          {
+            "nodeId": "1715:2540",
+            "name": "Type=Number, Size=Large, Stroke=False, width=Hug, Max=True",
+            "componentKey": "05b2cc0ce26d22689da754ab8e36528da820796b",
+            "properties": {
+              "Type": "Number",
+              "Size": "Large",
+              "Stroke": "False",
+              "width": "Hug",
+              "Max": "True"
+            }
+          },
+          {
+            "nodeId": "1715:2644",
+            "name": "Type=Number, Size=Large, Stroke=True, width=Hug, Max=True",
+            "componentKey": "222ffe17bb305ae595b3ee001d30a45ea013af74",
+            "properties": {
+              "Type": "Number",
+              "Size": "Large",
+              "Stroke": "True",
+              "width": "Hug",
+              "Max": "True"
+            }
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1079:4",
+        "name": "Badge 徽标组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

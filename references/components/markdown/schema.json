@@ -1,0 +1,182 @@
+{
+  "$schema": "gj-design-skill/mobile-component-schema/v1",
+  "id": "markdown",
+  "name": "Markdown 文章 Markdown Article",
+  "category": "数据展示组件",
+  "source": {
+    "type": "figma",
+    "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+    "page": "201:2587",
+    "section": "1097:8",
+    "readOnly": true,
+    "pageNodeId": "201:2587",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "Markdown / Heading": {
+        "nodeId": "1097:17",
+        "name": "Markdown / Heading",
+        "componentSetKey": "9094e5374530b416dd7007fe184d394a348a471c",
+        "defaultVariantId": "1097:11",
+        "variants": [
+          {
+            "nodeId": "1097:11",
+            "name": "Level=H1",
+            "componentKey": "3baea8f0c329e9ff8fa0ccc4230a8e252d312275",
+            "properties": {
+              "Level": "H1"
+            }
+          },
+          {
+            "nodeId": "1097:13",
+            "name": "Level=H2",
+            "componentKey": "b4a11802727ca4896431dd8a0b2623d2d14263d1",
+            "properties": {
+              "Level": "H2"
+            }
+          },
+          {
+            "nodeId": "1097:15",
+            "name": "Level=H3",
+            "componentKey": "82f8ca8dc780efa86ebaaff97be210ff70d92aed",
+            "properties": {
+              "Level": "H3"
+            }
+          }
+        ]
+      },
+      "Markdown / Paragraph": {
+        "nodeId": "1097:7978",
+        "name": "Markdown / Paragraph",
+        "componentKey": "94b5f73d190b952bd6aa8a41e72e4877d34fb07a"
+      },
+      "Markdown / Bulleted List": {
+        "nodeId": "1097:7980",
+        "name": "Markdown / Bulleted List",
+        "componentKey": "9162d738e0545409ad91317ad6cda533ca1e1946"
+      },
+      "Markdown / Ordered List": {
+        "nodeId": "1097:7990",
+        "name": "Markdown / Ordered List",
+        "componentKey": "d539d3b9c1ed3f6b89355afa753ebc244cd78c70"
+      },
+      "Markdown / Nested List": {
+        "nodeId": "1097:8000",
+        "name": "Markdown / Nested List",
+        "componentKey": "04be1d8c06eeed3e173398b8c6ea401c077cadb4"
+      },
+      "Markdown / Blockquote": {
+        "nodeId": "1098:8",
+        "name": "Markdown / Blockquote",
+        "componentKey": "51ecb775eded9b79392f0a28bd5aa4b9edbf6f3e"
+      },
+      "Markdown / Code Block": {
+        "nodeId": "1098:11",
+        "name": "Markdown / Code Block",
+        "componentKey": "6c9c9f755222cb936f63f556de1d7d02c93b6c47"
+      },
+      "Markdown / Task List": {
+        "nodeId": "1098:7974",
+        "name": "Markdown / Task List",
+        "componentKey": "7685fd418312ac86c7a0e8a99aaf5e2bc84f6993"
+      },
+      "Markdown / Table": {
+        "nodeId": "1098:7985",
+        "name": "Markdown / Table",
+        "componentKey": "902873ce1a930c5bf3f653cf11ad19d1bc024f4d"
+      },
+      "Markdown / Link": {
+        "nodeId": "1098:8014",
+        "name": "Markdown / Link",
+        "componentKey": "265b600f3da3a2338057eb63e3c99d996886422e"
+      },
+      "Markdown / Inline Code": {
+        "nodeId": "1098:8016",
+        "name": "Markdown / Inline Code",
+        "componentKey": "279a1651ac28fa1a876334f35c4934f68ec443fb"
+      },
+      "Markdown / Divider": {
+        "nodeId": "1098:8018",
+        "name": "Markdown / Divider",
+        "componentKey": "757989a1cc9b71b69bd6b8321571507cb5a670c8"
+      },
+      "Markdown / Figure": {
+        "nodeId": "1098:8020",
+        "name": "Markdown / Figure",
+        "componentKey": "65aaacaa69c4458eb28b3aa920292b975273d6ec"
+      },
+      "Markdown / Article": {
+        "nodeId": "1098:8027",
+        "name": "Markdown / Article",
+        "componentKey": "1769b7e87e73f3505ec3bd9cc900a17327a0c9ea",
+        "note": "文章组合示例，同时是 Figma 独立母版"
+      }
+    }
+  },
+  "libraryAdditional": [
+    {
+      "nodeId": "1135:10146",
+      "name": "Markdown/List Item",
+      "componentSetKey": "b021a54851003ee3e868ebaaf090e42bf2cbeba5"
+    },
+    {
+      "nodeId": "1135:10147",
+      "name": "Type=Bullet, Level=1",
+      "componentKey": "b0794e30ca3d2881d96fbac75d97a3242b1b3f7c",
+      "setNodeId": "1135:10146",
+      "properties": {
+        "Type": "Bullet",
+        "Level": "1"
+      }
+    },
+    {
+      "nodeId": "1135:10151",
+      "name": "Type=Bullet, Level=2",
+      "componentKey": "902fdcfc829169363dc717b05386c5551b687f87",
+      "setNodeId": "1135:10146",
+      "properties": {
+        "Type": "Bullet",
+        "Level": "2"
+      }
+    },
+    {
+      "nodeId": "1135:10156",
+      "name": "Type=Ordered, Level=1",
+      "componentKey": "3471952faa108170228e33a8b07717d79cb43b98",
+      "setNodeId": "1135:10146",
+      "properties": {
+        "Type": "Ordered",
+        "Level": "1"
+      }
+    },
+    {
+      "nodeId": "1135:10160",
+      "name": "Type=Ordered, Level=2",
+      "componentKey": "94273dd05f7f36e608922369f42e483bd577de36",
+      "setNodeId": "1135:10146",
+      "properties": {
+        "Type": "Ordered",
+        "Level": "2"
+      }
+    },
+    {
+      "nodeId": "1135:10165",
+      "name": "Type=Task, Level=1",
+      "componentKey": "9d7bc47e417151e5b6ae3e2773bfe81baede85da",
+      "setNodeId": "1135:10146",
+      "properties": {
+        "Type": "Task",
+        "Level": "1"
+      }
+    },
+    {
+      "nodeId": "1135:10169",
+      "name": "Type=Task, Level=2",
+      "componentKey": "2f41f0a4e2dc974e1bd4559ed83cc70a4f8f9142",
+      "setNodeId": "1135:10146",
+      "properties": {
+        "Type": "Task",
+        "Level": "2"
+      }
+    }
+  ]
+}

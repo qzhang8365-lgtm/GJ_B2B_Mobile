@@ -1,12 +1,64 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>页签 Tabs</title><link rel="stylesheet" href="../../assets/styles/gj-b2b-mobile-tokens.css?v=20261020-display"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../docs.css"><style>
 body{background:var(--ds-background-background)}.panel{background:var(--ds-background-background)}
-.docs-sheet+.docs-sheet{margin-top:24px}.docs-sheet{scroll-margin-top:24px}.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.panel{min-width:0;padding:20px;border:0;border-radius:12px;display:flex;flex-direction:column}.stage{min-height:150px;display:flex;align-items:center;justify-content:center;flex:1;background:transparent;border-radius:12px}.stage>.phone-stage{width:100%;padding:16px 0;background:transparent}.phone-frame{box-shadow:none;border-radius:0}.phone-viewport{overflow:hidden}.stack-label{display:block;margin-bottom:8px}.tabs-interaction-stage{display:flex;align-items:center;justify-content:center;min-width:0;min-height:var(--docs-interaction-stage-min-height);padding:32px;background:var(--ds-background-background);border-radius:var(--docs-panel-radius)}.tabs-interaction-stage>.phone-stage{width:100%;padding:0;background:transparent}.feedback{color:var(--ds-text-secondary);line-height:22px}@media(max-width:1050px){.examples{grid-template-columns:1fr}}
-</style></head><body><main class="docs-shell"><header class="docs-page-head"><div class="docs-eyebrow">导航组件 · Navigation</div><h1>页签 Tabs</h1><p>在同一页面内切换并列内容，持续显示当前位置。分段控制用于切换视图或模式。</p></header><article class="docs-sheet" id="tabs-primary">
-<section class="docs-section"><header class="docs-section-head"><div><h2>主级页签</h2><p>承载页面主要内容分类。支持等分、横向滚动、通栏或固定长度指示线。</p></div></header><div class="examples" id="primary"></div></section>
-<section class="docs-section"><header class="docs-section-head"><div><h2>状态与提醒</h2><p>普通、选中和禁用状态；Badge 表示与该分类直接相关的数量。</p></div></header><div class="examples" id="states"></div></section>
-</article><article class="docs-sheet" id="tabs-secondary"><section class="docs-section"><header class="docs-section-head"><div><h2>次级页签</h2><p>用于主内容内部的二级分类，保持视觉轻量。数量较多时横向滚动。</p></div></header><div class="examples" id="secondary"></div></section>
-</article><article class="docs-sheet" id="tabs-buttons"><section class="docs-section"><header class="docs-section-head"><div><h2>按钮式页签</h2><p>圆角与矩形两种形式。跟在二级页签下作筛选用 Small；单独使用且项数少时用 Medium（同 Button Medium）。项数多时横向滚动。</p></div></header><div class="examples" id="buttons"></div></section>
-</article><article class="docs-sheet" id="tabs-segments"><section class="docs-section"><header class="docs-section-head"><div><h2>分段控制</h2><p>切换同一数据的视图、范围或模式。展示 Card/Pill 两种外形；尺寸与数量可在下方交互演示中切换。</p></div></header><div class="examples" id="segments"></div></section>
-</article><article class="docs-sheet" id="tabs-interactive"><section class="docs-section"><header class="docs-section-head"><div><h2>交互演示</h2><p>固定 375 宽、1 倍展示。点击或使用左右方向键切换，仅展示页签组件。</p></div></header><div class="playground"><div class="tabs-interaction-stage"><div id="interactive"></div></div><aside class="controls docs-surface-white"><h3 class="control-title">属性控制</h3><div class="control-fields"><div class="field"><label for="kind">页签类型</label><select id="kind"><option value="primary">主级</option><option value="secondary">次级</option><option value="round">圆角按钮式</option><option value="rectangle">矩形按钮式</option><option value="segment">分段控制</option></select></div><div class="field"><label for="count">数量</label><select id="count"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div class="field"><label for="line">主级指示线</label><select id="line"><option value="fill">填满单项</option><option value="fixed">固定 30</option></select></div><div class="field"><label for="badge">主级数量提醒</label><select id="badge"><option value="0">隐藏</option><option value="1">显示</option></select></div><div class="field"><label for="size">尺寸（分段 / 按钮式）</label><select id="size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="Large">Large</option></select></div><div class="field"><label for="shape">分段控制外形</label><select id="shape"><option value="card">Card</option><option value="pill">Pill</option></select></div></div><p id="feedback" class="feedback" aria-live="polite">当前：全部。演示内容不提交到服务器。</p></aside></div></section>
-<section class="docs-section"><header class="docs-section-head"><div><h2>使用规则</h2><p>通常建议 2–5 项，标签属于同一分类维度。一个页面通常只使用一组主级页签。</p></div></header><div class="docs-spec-table-wrap"><table class="docs-spec-table"><thead><tr><th>主题</th><th>规则</th></tr></thead><tbody><tr><td>层级</td><td>Tabs 切换并列内容，不创建新的导航层级；分段控制切换视图或模式；有顺序的流程使用步骤条。</td></tr><tr><td>长标签与滚动</td><td>确保文字完整；标签较长或数量较多时按内容宽度横向滚动，当前项自动进入可视区。</td></tr><tr><td>状态</td><td>同组只选中一项，选中通过指示线或背景表达。禁用项不可触发，业务应说明原因。</td></tr><tr><td>内容保留</td><td>切换不自动提交数据。真实应用按业务需要保留筛选、输入、滚动位置和已加载内容。</td></tr><tr><td>加载与提醒</td><td>异步内容显示局部加载反馈，避免整页闪烁；Badge 只表达真实相关数量，预留位置避免跳动。</td></tr><tr><td>触控与键盘</td><td>点击热区至少44×44；支持方向键、Home/End，并关联选中页签与内容面板。</td></tr></tbody></table></div></section>
-</article></main><script src="../phone-stage.js?v=20261020-src1"></script><script src="tabs.js?v=20261020-src1"></script></body></html>
+.docs-sheet+.docs-sheet{margin-top:24px}.docs-sheet{scroll-margin-top:24px}.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.panel{min-width:0;padding:20px;border:0;border-radius:12px;display:flex;flex-direction:column}.stage{min-height:150px;display:flex;align-items:center;justify-content:center;flex:1;background:transparent;border-radius:12px}.stage>.phone-stage{width:100%;padding:16px 0;background:transparent}.phone-frame{box-shadow:none;border-radius:0}.phone-viewport{overflow:hidden}.stack-label{display:block;margin-bottom:8px}.tabs-interaction-stage{align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:0;min-height:var(--docs-interaction-stage-min-height);padding:32px;background:var(--ds-background-background);border-radius:var(--docs-panel-radius)}.tabs-interaction-stage>.phone-stage{width:100%;padding:0;background:transparent}.feedback{color:var(--ds-text-secondary);line-height:22px}@media(max-width:1050px){.examples{grid-template-columns:1fr}}
+#tabs-cases .panel,#tabs-composition .panel{gap:12px}
+.panel strong{font-size:15px;line-height:22px}
+.panel p{font-size:14px;line-height:22px;color:var(--ds-text-secondary);margin:auto 0 0}
+#tabs-cases .docs-stage-label{margin:0}
+.yes{color:var(--ds-feedback-success-decline)}.no{color:var(--ds-feedback-error-rise)}
+@media(max-width:850px){#tabs-cases .examples,#tabs-composition .examples{grid-template-columns:minmax(0,1fr)}}
+
+.spec-grid{min-width:1006px}
+.spec-grid tr>:first-child{position:sticky;left:0;z-index:1;width:106px}
+.spec-grid tbody th{background:var(--ds-background-container);color:inherit;font-weight:400}
+.spec-grid tbody tr:last-child th{border-bottom:0}
+.spec-grid small{display:block;font-size:12px;color:var(--ds-text-secondary)}
+.spec-grid .none{color:var(--ds-text-tiatery)}
+.spec-cell{overflow:clip;width:148px}
+.spec-cell .phone-stage{padding:0;width:375px;background:transparent}
+.spec-cell .phone-viewport{padding:0}
+.spec-cell:focus-within{outline:2px solid var(--ds-text-blue);outline-offset:1px}
+#tabs-rules table{min-width:0}
+#tabs-rules th:first-child{width:clamp(128px,16vw,200px)}
+#tabs-rules td{overflow-wrap:anywhere}
+@media(max-width:650px){
+ #tabs-rules th:first-child{width:108px}
+ #tabs-rules :is(th,td){padding-inline:10px}
+}
+</style></head><body><main class="docs-shell"><header class="docs-page-head"><div class="docs-eyebrow">导航组件 · Navigation</div><h1>页签 Tabs</h1><p>在同一页面内切换并列内容，持续显示当前位置。分段控制用于切换视图或模式。</p></header>
+<article class="docs-sheet" id="tabs-matrix">
+<section class="docs-section">
+<header class="docs-section-head"><div><h2>页签规格矩阵</h2><p>横向比较同级形态，纵向查看各类型的规格变化。点击页签可切换选中项，横线表示该规格不适用。</p></div></header>
+<div class="docs-spec-table-wrap matrix-scroll" role="region" aria-label="页签规格对照，可横向滚动" tabindex="0">
+<table class="docs-spec-table spec-grid" aria-label="L1 至 L5 页签规格矩阵">
+<thead><tr><th scope="col">规格</th><th scope="col" id="tabs-text">纯文字</th><th scope="col" id="tabs-primary">带光标</th><th scope="col" id="tabs-buttons">胶囊按钮</th><th scope="col" id="tabs-rectangle">矩形按钮</th><th scope="col" id="tabs-segments">分段控制</th></tr></thead>
+<tbody id="matrix-body"></tbody></table></div>
+</section></article>
+<article class="docs-sheet" id="tabs-states"><section class="docs-section"><header class="docs-section-head"><div><h2>数据与提醒</h2><p>通知用红点，业务数量跟随文字。纯文字 L3–L5、按钮 L4–L5 可显示数量。</p></div></header><div class="examples" id="states"></div></section>
+</article><article class="docs-sheet" id="tabs-interactive"><section class="docs-section"><header class="docs-section-head"><div><h2>交互演示</h2><p>固定 375 宽、1 倍展示。点击或使用左右方向键切换，将数量调至 5 项以上可体验横向滚动。</p></div></header><div class="playground"><div class="tabs-interaction-stage"><div id="interactive"></div></div><aside class="controls docs-surface-white"><h3 class="control-title">属性控制</h3><div class="control-fields"><div class="field"><label for="kind">页签类型</label><select id="kind"><option value="text">纯文字</option><option value="indicator" selected>带光标</option><option value="round">胶囊按钮式</option><option value="rectangle">矩形按钮式</option><option value="segment">分段控制</option></select></div><div class="field"><label for="level">规格等级</label><select id="level" disabled><option>L1</option><option selected>L2</option><option>L3</option><option>L4</option><option>L5</option></select></div><div class="field"><label for="count">数量</label><select id="count"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div class="field"><label for="line">L2 指示线</label><select id="line"><option value="fixed">固定 24</option><option value="none">隐藏</option></select></div><div class="field"><label for="badge">L2 通知红点</label><select id="badge"><option value="0">隐藏</option><option value="1">显示</option></select></div><div class="field"><label for="size">尺寸（分段 / 按钮式）</label><select id="size"><option value="Large">L3 Large</option><option value="medium" selected>L4 Medium</option><option value="small">L5 Small</option></select></div><div class="field"><label for="shape">分段控制外形</label><select id="shape"><option value="card">Card</option><option value="pill">Pill</option></select></div></div><p id="feedback" class="feedback" aria-live="polite">当前：全部。演示内容不提交到服务器。</p></aside></div></section>
+<section class="docs-section" id="tabs-rules"><header class="docs-section-head"><div><h2>使用规则</h2><p>通常建议 2–5 项，标签属于同一分类维度。每组只选一项，多选条件使用 Filter。</p></div></header><div class="docs-spec-table-wrap"><table class="docs-spec-table"><thead><tr><th>主题</th><th>规则</th></tr></thead><tbody><tr><td>规格与层级</td><td>Level 表示规格，Depth 取决于业务从属，Emphasis 表示视觉强调程度。常规用 2–3 层，复杂业务可用 4 层。L1 只放页面头部。</td></tr>
+<tr><td>同级搭配</td><td>上层强、下层弱。L3 光标比纯文字突出，L4 实心按钮和 L5 描边按钮也比同级纯文字突出。避免将 L4 实心按钮放在 L4 纯文字下方。</td></tr>
+<tr><td>持仓示例</td><td>L2 光标切换持仓、交易、委托 → L4 实心胶囊区分股票、基金、理财 → L4 纯文字筛选全部、盈利、亏损。后两层规格相同，职责不同。</td></tr>
+<tr><td>连续区域</td><td>避免连续两排光标或相近字号的纯文字，只保留一组实心蓝按钮。分割线按需放在末层。独立卡片分别判断。</td></tr>
+<tr><td>切换用途</td><td>Tabs 切换并列内容，不创建新的导航层级；分段控制切换视图或模式；有顺序的流程使用步骤条。</td></tr><tr><td>排列方式</td><td>默认左对齐，单项按内容宽度排列。</td></tr><tr><td>长标签与滚动</td><td>确保文字完整；标签较长或数量较多时按内容宽度横向滚动，当前项自动进入可视区。</td></tr><tr><td>状态</td><td>同组只选中一项，选中通过指示线或背景表达。禁用项不可触发，业务应说明原因。</td></tr><tr><td>内容保留</td><td>切换不自动提交数据。真实应用按业务需要保留筛选、输入、滚动位置和已加载内容。</td></tr><tr><td>加载与提醒</td><td>异步内容显示局部加载反馈，避免整页闪烁；L2 光标用红点提示更新，不显示数字徽标。</td></tr><tr><td>触控与键盘</td><td>点击热区至少44×44；支持方向键、Home/End，并关联选中页签与内容面板。</td></tr></tbody></table></div></section>
+</article>
+<article class="docs-sheet" id="tabs-cases">
+ <section class="docs-section">
+  <header class="docs-section-head"><div><h2>推荐层级搭配</h2><p>先确定每层切换的内容，再选择规格。点击示例中的页签，查看各层选中状态。</p></div></header>
+  <div class="examples">
+   <div class="panel"><strong>方案一 · 持仓列表</strong><span class="docs-stage-label">L3 光标 → L5 描边矩形</span><div id="plan-list"></div><p>先选资产类型，再看盈利或亏损的持仓。紧凑的描边按钮为列表留出更多空间。</p></div>
+   <div class="panel"><strong>方案二 · 账户总览</strong><span class="docs-stage-label">L2 光标 → L4 实心胶囊 → L4 纯文字</span><div id="plan-account"></div><p>先选业务，再选资产类型，最后筛选状态。后两层同为 L4，用实心背景突出资产类型。</p></div>
+  </div>
+ </section>
+</article>
+<article class="docs-sheet" id="tabs-composition">
+ <section class="docs-section">
+  <header class="docs-section-head"><h2>Do / Don’t</h2></header>
+  <div class="examples">
+   <div class="panel"><strong class="yes">Do · 同级上强下弱</strong><div id="emphasis-good"></div><p>用 L4 实心胶囊选资产类型，用 L4 纯文字筛选盈亏。</p></div>
+   <div class="panel"><strong class="no">Don’t · 下层抢占注意力</strong><div id="emphasis-bad"></div><p>实心按钮放在下层，容易让人把盈亏筛选当成主要分类。</p></div>
+   <div class="panel"><strong class="yes">Do · 相邻层区分形态</strong><div id="cursor-good"></div><p>主分类用 L2 光标，子分类用 L3 纯文字，选中位置更清楚。</p></div>
+   <div class="panel"><strong class="no">Don’t · 连续使用光标</strong><div id="cursor-bad"></div><p>两排蓝色指示线距离过近，主分类和子分类难以区分。</p></div>
+  </div>
+ </section>
+</article></main><script src="../phone-stage.js?v=20261216-tabs14"></script><script src="../../assets/scripts/gj-m-markup.js"></script><script src="../../assets/scripts/gj-m-templates.js?v=20261216-tabs14"></script><script src="../../assets/scripts/gj-m-tabs.js?v=20261216-tabs14"></script><script src="tabs.js?v=20261216-tabs14"></script></body></html>

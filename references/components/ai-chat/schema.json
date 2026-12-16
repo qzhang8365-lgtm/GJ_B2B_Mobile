@@ -35,5 +35,650 @@
     "math",
     "nested-list",
     "streaming-protocol"
-  ]
+  ],
+  "keyRegistration": {
+    "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+    "pageNodeId": "955:474",
+    "verifiedAt": "2026-11-10",
+    "readOnly": true,
+    "components": {
+      "AI_chat_item/avatar": {
+        "nodeId": "955:655",
+        "name": "AI_chat_item/avatar",
+        "componentSetKey": "525f799ac7f115c08fc84a7ee971ee40fa34f8ac",
+        "defaultVariantId": "955:654",
+        "variants": [
+          {
+            "nodeId": "955:654",
+            "name": "role=Agent",
+            "componentKey": "039af822ef5552ab7f7a91794cfa783531ec79e2",
+            "properties": {
+              "role": "Agent"
+            }
+          },
+          {
+            "nodeId": "955:656",
+            "name": "role=User",
+            "componentKey": "9399060ca0a4e99d05eae071e7bb406f6d9163fe",
+            "properties": {
+              "role": "User"
+            }
+          }
+        ]
+      },
+      "Chat_bubble_user": {
+        "nodeId": "956:88",
+        "name": "Chat_bubble_user",
+        "componentSetKey": "c598fff251e8415baaf5bfda87ca7efa8f98a0f3",
+        "defaultVariantId": "956:87",
+        "variants": [
+          {
+            "nodeId": "956:87",
+            "name": "Avatar=true, Time=true",
+            "componentKey": "f8a74ab3b8ecf11cad6bf86c2ce3c533bc22f0a5",
+            "properties": {
+              "Avatar": "true",
+              "Time": "true"
+            }
+          },
+          {
+            "nodeId": "956:126",
+            "name": "Avatar=true, Time=false",
+            "componentKey": "4ef0ae2ab7231ad59776cb8f1ca9560a55528ca3",
+            "properties": {
+              "Avatar": "true",
+              "Time": "false"
+            }
+          },
+          {
+            "nodeId": "956:99",
+            "name": "Avatar=false, Time=true",
+            "componentKey": "9d95d05eeaf6a9190450c43283485ede370172af",
+            "properties": {
+              "Avatar": "false",
+              "Time": "true"
+            }
+          },
+          {
+            "nodeId": "956:134",
+            "name": "Avatar=false, Time=false",
+            "componentKey": "034c878c2a8bc4fc5cde5c19432ef69ed4c7e6c4",
+            "properties": {
+              "Avatar": "false",
+              "Time": "false"
+            }
+          }
+        ]
+      },
+      "Chat_bubble_user/think_window": {
+        "nodeId": "1135:10918",
+        "name": "Chat_bubble_user/think_window",
+        "componentKey": "e9652bd3b43e4b36bd471a20e9984a792308f24d"
+      },
+      "Chat_bubble_Agent": {
+        "nodeId": "956:160",
+        "name": "Chat_bubble_Agent",
+        "componentSetKey": "cc67c96e7b8f09db437c79429066419d57326bb5",
+        "defaultVariantId": "956:159",
+        "variants": [
+          {
+            "nodeId": "956:159",
+            "name": "Avatar=true, Time=true",
+            "componentKey": "71a200b77c121296076f9b54a898f68fc419c76a",
+            "properties": {
+              "Avatar": "true",
+              "Time": "true"
+            }
+          },
+          {
+            "nodeId": "956:170",
+            "name": "Avatar=false, Time=true",
+            "componentKey": "1c9bb31d451cef9c17bcc17938c088fbacf20457",
+            "properties": {
+              "Avatar": "false",
+              "Time": "true"
+            }
+          },
+          {
+            "nodeId": "956:179",
+            "name": "Avatar=true, Time=false",
+            "componentKey": "e5bc89b88dfdf3714eda5040f6c070efd0c27286",
+            "properties": {
+              "Avatar": "true",
+              "Time": "false"
+            }
+          },
+          {
+            "nodeId": "956:188",
+            "name": "Avatar=false, Time=false",
+            "componentKey": "1936ee89a8d24b424ca3cbec3ec30446dd1aa29f",
+            "properties": {
+              "Avatar": "false",
+              "Time": "false"
+            }
+          }
+        ]
+      },
+      "AI_chat_item/avatar/Chat_icon_set": {
+        "nodeId": "957:448",
+        "name": "AI_chat_item/avatar/Chat_icon_set",
+        "componentKey": "a36ef8ee77628b67e4fc8f3a1e53677a2fd593a4",
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_thumbup",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:422",
+              "name": "icf_system_thumbup",
+              "componentKey": "5cf37f071a266c4f7426d2ec09b5228f50425c48",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:41",
+              "name": "icf_system_thumbup",
+              "componentKey": "9cea6de067cc4679b4430b4789ad721a02193f6a",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          },
+          {
+            "layer": "icf_system_thumbdown",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:424",
+              "name": "icf_system_thumbdown",
+              "componentKey": "7ba0bdbbbf0d492eada09dc55cabe526e6910f0f",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:42",
+              "name": "icf_system_thumbdown",
+              "componentKey": "91de67ad0598517d8e31a42eb96c1a5a036502c9",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          },
+          {
+            "layer": "icf_system_copy",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:408",
+              "name": "icf_system_copy",
+              "componentKey": "7569a6c21dfdb59299b2f0466e8951d0811fcbcd",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:34",
+              "name": "icf_system_copy",
+              "componentKey": "aaa7972a24a3cabcd6b8cebe19a4e8ea318eb70c",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          },
+          {
+            "layer": "icf_system_share",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:418",
+              "name": "icf_system_share",
+              "componentKey": "de614101db097ad76a1d9469d34922e6258f01fb",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:39",
+              "name": "icf_system_share",
+              "componentKey": "e8e1ebd39e3fdd49039e1263d52a1c4dd837a7c1",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          },
+          {
+            "layer": "icf_system_refresh",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:401",
+              "name": "icf_system_refresh",
+              "componentKey": "4fb15069a118f950d72ef6c04787bd6ee141e1ca",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:31",
+              "name": "icf_system_refresh",
+              "componentKey": "52ece34c232c4e3173701bd104d41a810c2ea57a",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          },
+          {
+            "layer": "icf_system_sound-on",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "957:425",
+              "name": "icf_system_sound-on",
+              "componentKey": "97a00105357261e482b97a5e7c254a4ef74cb039",
+              "remote": false
+            },
+            "libraryComponentPending": "尚未核实与该图标对应的共享母版"
+          },
+          {
+            "layer": "icf_system_more",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:393",
+              "name": "icf_system_more",
+              "componentKey": "391bb5c224c1eabb490cf603e4a2526ce0ff7085",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:27",
+              "name": "icf_system_more",
+              "componentKey": "ff1a1acee6b1cc89d71ada405d9c716eb6cb74a6",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          },
+          {
+            "layer": "icf_Arrow_caret-down",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:25",
+              "name": "icf_Arrow_caret-down",
+              "componentKey": "6065db16b5fb1079cb6527e1ba5575e967a375ff",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "4032:1989",
+              "name": "icf_Arrow_caret-down",
+              "componentKey": "bbba6b1a24fede4f16185935f09ad6d8ced438e3",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          }
+        ]
+      },
+      "AI_chat_item": {
+        "nodeId": "960:626",
+        "name": "AI_chat_item",
+        "componentSetKey": "e47ae80257aa60f6b34e8e310fedb518d59cee8b",
+        "defaultVariantId": "960:625",
+        "variants": [
+          {
+            "nodeId": "960:625",
+            "name": "Property 1=think_inspector",
+            "componentKey": "b036839947fe915657ae806f5793b913679607f9",
+            "properties": {
+              "Property 1": "think_inspector"
+            }
+          },
+          {
+            "nodeId": "960:627",
+            "name": "Property 1=finished",
+            "componentKey": "1b0b4ffbf2716b30c96480c74d34d6f60e8539cc",
+            "properties": {
+              "Property 1": "finished"
+            }
+          },
+          {
+            "nodeId": "960:631",
+            "name": "Property 1=error",
+            "componentKey": "67ce2fd307a2778d34464db8aca5e6fd2aa5d13d",
+            "properties": {
+              "Property 1": "error"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_loading",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:387",
+              "name": "icf_system_loading",
+              "componentKey": "9c91b413365c17762c7f4206a8a1dbb0ae18e0ae",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:24",
+              "name": "icf_system_loading",
+              "componentKey": "267bacbe6b927db00506b7da5a47d4461e8707fe",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            },
+            "variantNodeIds": [
+              "960:625"
+            ]
+          },
+          {
+            "layer": "icon_AIfinished",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "16:7",
+              "name": "icon_AIfinished",
+              "componentKey": "b1e64adeea8754c9ccb99087d8da4ca1bab899d4",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "16:7",
+              "name": "icon_AIfinished",
+              "componentKey": "b1e64adeea8754c9ccb99087d8da4ca1bab899d4",
+              "matchedBy": "Figma 母版名与业务图标资源名一致"
+            },
+            "resourceName": "icon_AIfinished",
+            "variantNodeIds": [
+              "960:627"
+            ]
+          },
+          {
+            "layer": "icf_system_close-circle",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:369",
+              "name": "icf_system_close-circle",
+              "componentKey": "11fadae6d56bb1084b96ab73153e257b9e9dfaae",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:14",
+              "name": "icf_system_close-circle",
+              "componentKey": "d66efeff5cb0cd5c22f0f72442ca2c7d159b4355",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            },
+            "variantNodeIds": [
+              "960:631"
+            ]
+          }
+        ]
+      },
+      "AI_chat_item/source": {
+        "nodeId": "960:691",
+        "name": "AI_chat_item/source",
+        "componentKey": "7d9951f5242ab9ab03488d42e9616dc5cda088f4"
+      },
+      "sourc_icon": {
+        "nodeId": "1135:10576",
+        "name": "sourc_icon",
+        "componentSetKey": "4fa9f5ccc790a2d9774fdb648166dc275b537858",
+        "defaultVariantId": "1135:10550",
+        "variants": [
+          {
+            "nodeId": "1135:10550",
+            "name": "Property 1=Default",
+            "componentKey": "0036c92a57f4ef6729828a36d8e5d8e4c06d460a",
+            "properties": {
+              "Property 1": "Default"
+            }
+          },
+          {
+            "nodeId": "1135:10577",
+            "name": "Property 1=Variant2",
+            "componentKey": "7a3c8a0118b9902c0859c85e2f1a59a48b3b1734",
+            "properties": {
+              "Property 1": "Variant2"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_file_link-line",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1135:10575",
+              "name": "icf_file_link-line",
+              "componentKey": "df054ffecef96393509dce1dcf96f94a6e4d7a11",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "4046:10356",
+              "name": "icf_file_link-line",
+              "componentKey": "5c898f248d4d716a23920be66be4dfd8d0774d38",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            },
+            "variantNodeIds": [
+              "1135:10577"
+            ]
+          }
+        ]
+      },
+      "Chat_bubble_user/preset_question": {
+        "nodeId": "1135:10935",
+        "name": "Chat_bubble_user/preset_question",
+        "componentKey": "7fde35ed5494a6b56da017a13ab93e5b919acf4c",
+        "fixedIconBindings": [
+          {
+            "layer": "icf_contact_chat1-fill",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1592:12247",
+              "name": "icf_contact_chat1-fill",
+              "componentKey": "1500cf7675d1563ee38f1db0d5fa9d162391f631",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "4032:8504",
+              "name": "icf_contact_chat1-fill",
+              "componentKey": "de5121ad3ce3ee9e3b95b8430c4d4adac6edb913",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            }
+          }
+        ]
+      },
+      "AIchat_sendbutton": {
+        "nodeId": "2080:4400",
+        "name": "AIchat_sendbutton",
+        "componentSetKey": "bf7343596b67af0324834fc884e08ec9ebe4effe",
+        "defaultVariantId": "2080:4399",
+        "variants": [
+          {
+            "nodeId": "2080:4399",
+            "name": "State=disable",
+            "componentKey": "e4e7c4a82cccaa66d1662924b6dc9794be3fbe9b",
+            "properties": {
+              "State": "disable"
+            }
+          },
+          {
+            "nodeId": "2080:4401",
+            "name": "State=active",
+            "componentKey": "81254625ae90683697dffaf70e339c1e5af451e4",
+            "properties": {
+              "State": "active"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icon_send",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "2080:4334",
+              "name": "icon_send",
+              "componentKey": "c38774bdbaa8f82361dac2c734fbe3905275ee85",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "2080:4334",
+              "name": "icon_send",
+              "componentKey": "c38774bdbaa8f82361dac2c734fbe3905275ee85",
+              "matchedBy": "Figma 母版名与业务图标资源名一致"
+            },
+            "resourceName": "icon_send",
+            "variantNodeIds": [
+              "2080:4399",
+              "2080:4401"
+            ]
+          }
+        ]
+      },
+      "Chat_Input": {
+        "nodeId": "2080:4405",
+        "name": "Chat_Input",
+        "componentSetKey": "0f357fae8a8b6721a736a681e74580eedbad6dce",
+        "defaultVariantId": "2080:4404",
+        "variants": [
+          {
+            "nodeId": "2080:4404",
+            "name": "State=Basic",
+            "componentKey": "8090c002ba441ba7612cb642a160fff86702f2b7",
+            "properties": {
+              "State": "Basic"
+            }
+          },
+          {
+            "nodeId": "2080:4406",
+            "name": "State=modal",
+            "componentKey": "b36ddb09d8dfa5ef95f33e59650d449c6785fc3c",
+            "properties": {
+              "State": "modal"
+            }
+          },
+          {
+            "nodeId": "2080:4415",
+            "name": "State=full",
+            "componentKey": "287e2b8a7826c2c3c4694e56b13fd5daef8ea382",
+            "properties": {
+              "State": "full"
+            }
+          },
+          {
+            "nodeId": "2089:4795",
+            "name": "State=recording",
+            "componentKey": "668828672ff1399141b8aaf237225200060aff39",
+            "properties": {
+              "State": "recording"
+            }
+          },
+          {
+            "nodeId": "2089:4888",
+            "name": "State=analyzing",
+            "componentKey": "acbe1ad6c7b21563eeda056d7f7813f991890488",
+            "properties": {
+              "State": "analyzing"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icon_send",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "2080:4334",
+              "name": "icon_send",
+              "componentKey": "c38774bdbaa8f82361dac2c734fbe3905275ee85",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "2080:4334",
+              "name": "icon_send",
+              "componentKey": "c38774bdbaa8f82361dac2c734fbe3905275ee85",
+              "matchedBy": "Figma 母版名与业务图标资源名一致"
+            },
+            "resourceName": "icon_send",
+            "variantNodeIds": [
+              "2080:4404",
+              "2080:4406"
+            ]
+          },
+          {
+            "layer": "icon_shendusikao ",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "16:13",
+              "name": "icon_shendusikao ",
+              "componentKey": "ece612d8f0e4abfa865d1ae20e4077fc44412643",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "16:13",
+              "name": "icon_shendusikao ",
+              "componentKey": "ece612d8f0e4abfa865d1ae20e4077fc44412643",
+              "matchedBy": "Figma 母版名去除尾部空格后与业务图标资源名一致"
+            },
+            "resourceName": "icon_shendusikao",
+            "variantNodeIds": [
+              "2080:4406"
+            ]
+          },
+          {
+            "layer": "system/icon_plus_circle",
+            "boundComponent": {
+              "name": "system/icon_plus_circle",
+              "componentKey": "44d1af571905f40c1a4558eb68a59b72ca73de51",
+              "remote": true,
+              "referenceFileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "referenceNodeId": "2080:4436"
+            },
+            "libraryComponentPending": "尚未核实与该图标对应的共享母版",
+            "variantNodeIds": [
+              "2080:4415",
+              "2089:4795",
+              "2089:4888"
+            ]
+          },
+          {
+            "layer": "system/icon_microphone",
+            "boundComponent": {
+              "name": "system/icon_microphone",
+              "componentKey": "3bb3ec0691c0144d4a76c477653494aa728a6394",
+              "remote": true,
+              "referenceFileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "referenceNodeId": "2080:4438"
+            },
+            "libraryComponentPending": "尚未核实与该图标对应的共享母版",
+            "variantNodeIds": [
+              "2080:4415",
+              "2089:4888"
+            ]
+          },
+          {
+            "layer": "system/icon_stop_fill",
+            "boundComponent": {
+              "name": "system/icon_stop_fill",
+              "componentKey": "99ad93dc5e7c54cb0019f8b3ac5c8d2a443ba7c0",
+              "remote": true,
+              "referenceFileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "referenceNodeId": "2080:4502"
+            },
+            "libraryComponentPending": "尚未核实与该图标对应的共享母版",
+            "variantNodeIds": [
+              "2089:4795"
+            ]
+          },
+          {
+            "layer": "icf_system_loading",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "15:387",
+              "name": "icf_system_loading",
+              "componentKey": "9c91b413365c17762c7f4206a8a1dbb0ae18e0ae",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:24",
+              "name": "icf_system_loading",
+              "componentKey": "267bacbe6b927db00506b7da5a47d4461e8707fe",
+              "matchedBy": "General manifest 图标名或 Key 精确匹配"
+            },
+            "variantNodeIds": [
+              "2089:4888"
+            ]
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1136:30",
+        "name": "Markdown AI Output stream dialog",
+        "type": "FRAME"
+      }
+    ]
+  }
 }

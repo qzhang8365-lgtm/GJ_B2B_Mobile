@@ -63,3 +63,9 @@ button, input, select, textarea { font-family: inherit; }
 已编译 112 个原始色、123 个语义/品牌色、25 个尺寸（含控件）、30 个文字样式、6 个效果、9 个渐变。已通过源码与派生产物一致性检查及 320/375/450/600/960 宽度的换算检查。
 
 已完成桌面 Chrome 五档视口的字体、颜色、渐变与玻璃模糊核验，见 [浏览器验证报告](browser-validation/REPORT.md)。Safari、移动端 WebView、系统字体放大和真机验证仍未完成；团队库发布状态、数字字体资源等仍见 [pending-confirmation.md](pending-confirmation.md)。本包不含组件 API、状态契约或页面布局实现。
+
+## 图层级来源（2026-11-11）
+
+统一机器包保留 figmaId / figmaKey，CSS 提供实现值。页面使用 embed-icons 或 export-layers 后，来源目录和图层采集模块随 HTML 携带，契约见 [layer-export.md](../layer-export.md)。CSS 计算值、原始表达式、Variable 引用及 Text / Effect / Paint / Grid Style 分开记录。
+
+直接 Token 引用、计算表达式、显式样式声明和动态状态分别验收。实际 CSS px 与设计原值受 rem、画幅和字号下限影响，回写时不能把两者混为一值。语义间距无独立 Figma Key，保留其别名链至基础间距。未知来源保留实际值并列出待核对项。

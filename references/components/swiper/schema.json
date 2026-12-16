@@ -2,7 +2,7 @@
   "$schema": "gj-design-skill/mobile-component-schema/v1",
   "id": "swiper",
   "name": "轮播 Swiper",
-  "category": "展示组件",
+  "category": "导航组件",
   "source": {
     "type": "figma",
     "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
@@ -10,12 +10,116 @@
     "nodes": {
       "swiper": "58:4247（serial indicator=false 58:4248 / true 1719:3523）",
       "pageIndicator": "1680:5056（Style=Light / Dark）",
-      ".dot": "1680:5067（ture × style）",
+      ".dot": "1680:5067（active=true / false × style=light / dark）",
       "serial indicator": "1719:3227",
       "usage": "948:7482"
     },
     "extractedAt": "2026-10-12",
-    "readOnly": true
+    "readOnly": true,
+    "components": {
+      "swiper": {
+        "nodeId": "58:4247",
+        "name": "swiper",
+        "componentSetKey": "da9417d811909ca910ae6fd547801633b3740175",
+        "defaultVariantId": "58:4248",
+        "variants": [
+          {
+            "nodeId": "58:4248",
+            "name": "serial indicator=false",
+            "componentKey": "e9018a90081f56e9d342e53248212cd86cb8717d",
+            "properties": {
+              "serial indicator": "false"
+            }
+          },
+          {
+            "nodeId": "1719:3523",
+            "name": "serial indicator=true",
+            "componentKey": "bc653aaec820b2729372ca34700a522f398eb3b7",
+            "properties": {
+              "serial indicator": "true"
+            }
+          }
+        ]
+      },
+      "pageIndicator": {
+        "nodeId": "1680:5056",
+        "name": "pageIndicator",
+        "componentSetKey": "111b1946e9197e596c9a2ddb187c32ba30fd63ef",
+        "defaultVariantId": "1680:5057",
+        "variants": [
+          {
+            "nodeId": "1680:5057",
+            "name": "Style=Light",
+            "componentKey": "71f80460e212104f7f1e01cbfec70aea7273c5b2",
+            "properties": {
+              "Style": "Light"
+            }
+          },
+          {
+            "nodeId": "1680:5062",
+            "name": "Style=Dark",
+            "componentKey": "0dc1b3cea8a0ac9cf421d321499d4c207a3b04a9",
+            "properties": {
+              "Style": "Dark"
+            }
+          }
+        ]
+      },
+      ".dot": {
+        "nodeId": "1680:5067",
+        "name": ".dot",
+        "componentSetKey": "4c80cb069816f034d82f9c75a50acf638f7df333",
+        "defaultVariantId": "1680:5068",
+        "variants": [
+          {
+            "nodeId": "1680:5068",
+            "name": "active=true, style=light",
+            "componentKey": "d72acbecafba454a1f41a65786a4af382d8e7c3d",
+            "properties": {
+              "active": "true",
+              "style": "light"
+            }
+          },
+          {
+            "nodeId": "1680:5071",
+            "name": "active=false, style=light",
+            "componentKey": "7abfac1f7ba1f785cd460aee080c0b65b83b3648",
+            "properties": {
+              "active": "false",
+              "style": "light"
+            }
+          },
+          {
+            "nodeId": "1680:5074",
+            "name": "active=true, style=dark",
+            "componentKey": "c6e422a912599e5a7abf7ef9625b4ab41de95e50",
+            "properties": {
+              "active": "true",
+              "style": "dark"
+            }
+          },
+          {
+            "nodeId": "1680:5077",
+            "name": "active=false, style=dark",
+            "componentKey": "71c5caf09d2941fea0b79d0bc20b70bb4c5a7535",
+            "properties": {
+              "active": "false",
+              "style": "dark"
+            }
+          }
+        ]
+      },
+      "serial indicator": {
+        "nodeId": "1719:3227",
+        "name": "serial indicator",
+        "componentKey": "36e29c0ce7491c5d748fc6702aa81dd07ffca8e2"
+      }
+    },
+    "usageExample": {
+      "nodeId": "948:7482",
+      "type": "FRAME"
+    },
+    "keysVerifiedAt": "2026-11-10"
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

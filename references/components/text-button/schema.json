@@ -8,7 +8,9 @@
     "node": "1158:2359",
     "page": "Mobile_按钮Button（11:1610）",
     "extractedAt": "2026-10-09（复核：删除 hover、新增 Style、文字样式改绑本地）",
-    "readOnly": true
+    "readOnly": true,
+    "componentSetKey": "35b9bd8088c1d31c04c5664973ac57198616763c",
+    "defaultVariantId": "1159:1751"
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -17,7 +19,549 @@
   },
   "variants": {
     "count": 54,
-    "matrix": "3 size × 3 state × 3 icon × 2 style"
+    "matrix": "3 size × 3 state × 3 icon × 2 style",
+    "entries": [
+      {
+        "nodeId": "1159:1751",
+        "componentKey": "0adb016c90668e23b39816da34deeb3a33a9fd0b",
+        "properties": {
+          "size": "Large",
+          "state": "default",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2585",
+        "componentKey": "8c70d4a02cf584f409797a915252680bef8f82a3",
+        "properties": {
+          "size": "Large",
+          "state": "default",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1753",
+        "componentKey": "b117d0539d905ffcc5096a7c7f298222911523fe",
+        "properties": {
+          "size": "Large",
+          "state": "default",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2587",
+        "componentKey": "dcc9f5f3883e28c79ed5fa7329c916f09b489389",
+        "properties": {
+          "size": "Large",
+          "state": "default",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1757",
+        "componentKey": "d6793fe6de361c22428d2e80d08cf97ecc58362c",
+        "properties": {
+          "size": "Large",
+          "state": "default",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2591",
+        "componentKey": "d51a6c925f93d85d8e794abd7d423cbec9e3e35e",
+        "properties": {
+          "size": "Large",
+          "state": "default",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1771",
+        "componentKey": "62d0f8302459c617651d09046a48068d9cc15070",
+        "properties": {
+          "size": "Large",
+          "state": "pressed",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2595",
+        "componentKey": "9f2b70b18bb7958c14dc45ff141b04f59e75e3b4",
+        "properties": {
+          "size": "Large",
+          "state": "pressed",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1773",
+        "componentKey": "f662171cd14717a3eac73e46d7f6163fa9882ff0",
+        "properties": {
+          "size": "Large",
+          "state": "pressed",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2597",
+        "componentKey": "14be6cce0147e83ce26224140b6c49a0a5822df6",
+        "properties": {
+          "size": "Large",
+          "state": "pressed",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1777",
+        "componentKey": "520785184a615110320ca97b617d340281c5a029",
+        "properties": {
+          "size": "Large",
+          "state": "pressed",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2601",
+        "componentKey": "7413a0f5792181f4f0f32680eb5a363830ce0c2e",
+        "properties": {
+          "size": "Large",
+          "state": "pressed",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1781",
+        "componentKey": "52c5174d1a5384bd21d3c019afb0445d210d7b71",
+        "properties": {
+          "size": "Large",
+          "state": "disabled",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2605",
+        "componentKey": "fbd16ee72582904b7796f5c71b34d7e9f3800ea2",
+        "properties": {
+          "size": "Large",
+          "state": "disabled",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1783",
+        "componentKey": "1a35ca50e97682d29686d97ef6232847411394b2",
+        "properties": {
+          "size": "Large",
+          "state": "disabled",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2607",
+        "componentKey": "8324d9e465b0cfb8cdc3b093c1df15a6ebbe860c",
+        "properties": {
+          "size": "Large",
+          "state": "disabled",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1787",
+        "componentKey": "3fb6978da38658d475ade6a0a2f550b3239b8709",
+        "properties": {
+          "size": "Large",
+          "state": "disabled",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2611",
+        "componentKey": "2da026c35beb8daa501386a7c9ea3131765f7d97",
+        "properties": {
+          "size": "Large",
+          "state": "disabled",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1791",
+        "componentKey": "fe892d2eea953a5da15da60815b856e4cf2173af",
+        "properties": {
+          "size": "Medium",
+          "state": "default",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2615",
+        "componentKey": "a2bd215eff2fedba7dcb39dc3f94ff9f824d894d",
+        "properties": {
+          "size": "Medium",
+          "state": "default",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1793",
+        "componentKey": "60d62ca2e153effb20d92eb9efbf1d32ef7a1059",
+        "properties": {
+          "size": "Medium",
+          "state": "default",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2617",
+        "componentKey": "690b24f6d72ac379e91b3361b124315252015cbb",
+        "properties": {
+          "size": "Medium",
+          "state": "default",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1797",
+        "componentKey": "fddafd50db938cef6d6c006b45f6b221f0105274",
+        "properties": {
+          "size": "Medium",
+          "state": "default",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2621",
+        "componentKey": "a5b8e15c2a3a849b34df1ba112a458a67ee5a7b0",
+        "properties": {
+          "size": "Medium",
+          "state": "default",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1811",
+        "componentKey": "2ebd7e48830044f877fd6257b191938f205e15f5",
+        "properties": {
+          "size": "Medium",
+          "state": "pressed",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2625",
+        "componentKey": "596d9e71be4f9a0fe230a2492b2fbc7456984b44",
+        "properties": {
+          "size": "Medium",
+          "state": "pressed",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1813",
+        "componentKey": "2334b9357ce343eb1df69881ba32e6d3421ea4d8",
+        "properties": {
+          "size": "Medium",
+          "state": "pressed",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2627",
+        "componentKey": "f6d1f90b1c55facf96ca1b7d213c4a121b7a646f",
+        "properties": {
+          "size": "Medium",
+          "state": "pressed",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1817",
+        "componentKey": "bf72e3ca25c07a4d8d6470a633067315c2c5faf7",
+        "properties": {
+          "size": "Medium",
+          "state": "pressed",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2631",
+        "componentKey": "9ba4ce30fc01d4974a50f9e73d8f1b1a99d382cb",
+        "properties": {
+          "size": "Medium",
+          "state": "pressed",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1821",
+        "componentKey": "f0b9f1aaf295eed60bba829a8952200a5b0c91a7",
+        "properties": {
+          "size": "Medium",
+          "state": "disabled",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2635",
+        "componentKey": "a9a550ca6b5d17441fbb885143fa6f12c666b0ec",
+        "properties": {
+          "size": "Medium",
+          "state": "disabled",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1823",
+        "componentKey": "93c9170ac66165d29aadd64e18a96b32f5cc517c",
+        "properties": {
+          "size": "Medium",
+          "state": "disabled",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2637",
+        "componentKey": "b834456de286cb53ba255ded0087411c5270aabf",
+        "properties": {
+          "size": "Medium",
+          "state": "disabled",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1827",
+        "componentKey": "030d784e845fe30fcb8734e639ff192cfff3ff48",
+        "properties": {
+          "size": "Medium",
+          "state": "disabled",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2641",
+        "componentKey": "40b2f71a81e75ce6038fc3721af1caefbff8400a",
+        "properties": {
+          "size": "Medium",
+          "state": "disabled",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1831",
+        "componentKey": "129d3bc09a62acfaa90c2db8764f53f2a7de5988",
+        "properties": {
+          "size": "Small",
+          "state": "default",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2645",
+        "componentKey": "77808ed5349baef862a270151e715bb83faa0596",
+        "properties": {
+          "size": "Small",
+          "state": "default",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1833",
+        "componentKey": "c8848d6d0d7879ddc6ce899801357263130f4a0d",
+        "properties": {
+          "size": "Small",
+          "state": "default",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2647",
+        "componentKey": "721193a23007d28cfad41dafdeaa15cd5efd0193",
+        "properties": {
+          "size": "Small",
+          "state": "default",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1837",
+        "componentKey": "ff74c91828ebd74e3cda3f73273df7f1eda59980",
+        "properties": {
+          "size": "Small",
+          "state": "default",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2651",
+        "componentKey": "3c9b7da7b6f40258ccb79fff0702b2a7be692236",
+        "properties": {
+          "size": "Small",
+          "state": "default",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1851",
+        "componentKey": "ca5ab6645e25883af38080d0c233c41e0bba26fe",
+        "properties": {
+          "size": "Small",
+          "state": "pressed",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2655",
+        "componentKey": "5c45cae579093db537f145fab7c1087ad603e2a9",
+        "properties": {
+          "size": "Small",
+          "state": "pressed",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1853",
+        "componentKey": "a140d2d7e5fafa2016b4f884bedaeb28f573a525",
+        "properties": {
+          "size": "Small",
+          "state": "pressed",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2657",
+        "componentKey": "300f8cd0965baeb1805e9ac2038e7950ffd51277",
+        "properties": {
+          "size": "Small",
+          "state": "pressed",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1857",
+        "componentKey": "b712979bc11d2419ceaab1caa8696f1f342bf783",
+        "properties": {
+          "size": "Small",
+          "state": "pressed",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2661",
+        "componentKey": "3d5946cfd0c9d7d5f708f478f90bb074c2aa3005",
+        "properties": {
+          "size": "Small",
+          "state": "pressed",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1861",
+        "componentKey": "3bd941011dc8708bd973d4da12b998c12b345a6d",
+        "properties": {
+          "size": "Small",
+          "state": "disabled",
+          "icon": "None",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2665",
+        "componentKey": "c71e9d69083b64a93bf1e78977978d9c02b65caa",
+        "properties": {
+          "size": "Small",
+          "state": "disabled",
+          "icon": "None",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1863",
+        "componentKey": "abedd29b9ffda9ad60db877c04a7f7472ccbecd9",
+        "properties": {
+          "size": "Small",
+          "state": "disabled",
+          "icon": "Left_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2667",
+        "componentKey": "cdbb3ee3b68ebd330b3eb8767f7d7d6e515c8815",
+        "properties": {
+          "size": "Small",
+          "state": "disabled",
+          "icon": "Left_Icon",
+          "Style": "blue"
+        }
+      },
+      {
+        "nodeId": "1159:1867",
+        "componentKey": "563dcd710c7be974a1552667b95a355b08041316",
+        "properties": {
+          "size": "Small",
+          "state": "disabled",
+          "icon": "Right_Icon",
+          "Style": "grey"
+        }
+      },
+      {
+        "nodeId": "1662:2671",
+        "componentKey": "490d95ec52460dfe7657e4790b9b0f2dfcab020c",
+        "properties": {
+          "size": "Small",
+          "state": "disabled",
+          "icon": "Right_Icon",
+          "Style": "blue"
+        }
+      }
+    ]
   },
   "properties": {
     "size": {
@@ -61,7 +605,23 @@
       "figmaProperty": "ButtonIcon#1158:0",
       "default": "icf_system_search",
       "library": "references/icons/index.json → general（iconfont）",
-      "rule": "只能使用图标库已登记图标；颜色始终与文字一致"
+      "rule": "只能使用图标库已登记图标；颜色始终与文字一致",
+      "defaultFigmaComponent": {
+        "boundComponent": {
+          "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+          "nodeId": "1595:6897",
+          "name": "icf_system_search",
+          "componentKey": "9399484af60c8f0ee6878676f77fef2b04bf8388",
+          "remote": false
+        },
+        "libraryComponent": {
+          "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+          "nodeId": "2399:60",
+          "componentKey": "de00c5fdf2224b6d684e54cc9b767e05d8f3c528",
+          "name": "icf_system_search",
+          "matchedBy": "General manifest 规范图标名精确匹配"
+        }
+      }
     },
     "style": {
       "type": "enum",

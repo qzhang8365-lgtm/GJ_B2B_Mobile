@@ -3,8 +3,8 @@
  * 生成后验收脚本（移动端）。规则见 references/generation-verification.md。
  *
  * 用法：
- *   node scripts/verify-page.cjs <页面 html 路径或 URL> [--widths 375,320,768] [--container h5|webview|miniprogram]
- *                                [--shots <截图目录>] [--json] [--file]
+ *   node scripts/verify-page.cjs <页面 html 路径或 URL> [--widths 375,420,320,768] [--container h5|webview|miniprogram]
+ *                                [--shots <截图目录>] [--json] [--file] [--generated]
  * 本地路径默认用内置静态服务（以包含 SKILL.md 的目录为根）以 http 打开；--file 改为 file:// 直接打开，
  * 用于验证“双击 HTML 离线打开”的交付方式（Chromium 下 file:// 的 SVG mask 图标会被跨域拦截）。
  * 依赖：Playwright（npm i -D playwright；或全局安装后设置 NODE_PATH）。
@@ -12,6 +12,13 @@
  */
 const path = require('path');
 const fs = require('fs');
+const { verifyComponentContracts } = require('./lib/verify-component-contracts.cjs');
+const inventory = require('../references/components/inventory.json').components.flatMap(component => {
+  const classes = typeof component.foundationClass === 'string'
+    ? component.foundationClass.match(/\.gj-[\w-]+/g) : null;
+  return classes ? [[component.id, classes.join(',')]] : [];
+});
+const { verifyPickerContracts } = require('./lib/verify-picker-contracts.cjs');
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) {
   console.error('未找到 playwright：请先安装（npm i -D playwright），或设置 NODE_PATH 指向全局 node_modules。');
@@ -19,7 +26,7 @@ try { ({ chromium } = require('playwright')); } catch (e) {
 }
 
 const args = process.argv.slice(2);
-if (!args.length || args[0].startsWith('--')) { console.error('用法：node scripts/verify-page.cjs <页面> [--widths 375,320,768] [--container h5|webview|miniprogram] [--shots dir] [--json]'); process.exit(2); }
+if (!args.length || args[0].startsWith('--')) { console.error('用法：node scripts/verify-page.cjs <页面> [--widths 375,420,320,768] [--container h5|webview|miniprogram] [--shots dir] [--json]'); process.exit(2); }
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : d; };
 const target = args[0];
 const http = require('http');
@@ -29,7 +36,7 @@ function findRoot(p) { let d = path.dirname(path.resolve(p)); while (d !== path.
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.cjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.woff': 'font/woff' };
 function serve(root) { return new Promise(ok => { const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); srv.listen(0, '127.0.0.1', () => ok(srv)); }); }
 let url, server;
-const widths = opt('widths', '375,320,768').split(',').map(Number);
+const widths = opt('widths', '375,420,320,768').split(',').map(Number);
 const container = opt('container', 'h5');
 const shots = opt('shots', null);
 const asJson = args.includes('--json');
@@ -59,6 +66,43 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       const name = el => { const c = (el.className && el.className.baseVal === undefined ? el.className : '') || ''; return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (c ? '.' + String(c).trim().split(/\s+/).slice(0, 2).join('.') : ''); };
       const visible = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
       const vw = document.documentElement.clientWidth;
+      // 仅检查明确的组件语义，画幅缩放按实际业务根字号计算。
+      const eachVisible = (selector, fn) => [...document.querySelectorAll(selector)].filter(visible).forEach(fn);
+      eachVisible('.gj-m-chart-xlabel,.gj-m-chart-ylabel,.gj-m-chart-unit', el => {
+        const style = getComputedStyle(el);
+        if (style.fontSize !== '12px' || style.fontWeight !== '400') B.push(name(el) + ' 轴刻度应固定 12px / 400');
+      });
+      eachVisible('.gj-m-chart-plot', plot => {
+        const dots = [...plot.querySelectorAll('.gj-m-chart-indicator-dot')].filter(visible);
+        const sizes = dots.map(el => el.getBoundingClientRect());
+        if (sizes.some(r => Math.abs(r.width - r.height) > .25 || Math.abs(r.width - sizes[0].width) > .25))
+          B.push('同一绘图区指示点应等大、正圆');
+        const lines = [...plot.querySelectorAll('.gj-m-chart-line')].filter(el => el.getClientRects().length);
+        if (new Set(lines.map(el => getComputedStyle(el).strokeWidth)).size > 1) W.push('复核折线是否同级且等宽');
+      });
+      eachVisible('.gj-m-popup-panel .gj-m-popup-header .gj-m-popup-title', el => {
+        const style = getComputedStyle(el);
+        if (style.fontWeight !== '600' || Math.abs(parseFloat(style.fontSize) - parseFloat(getComputedStyle(document.documentElement).fontSize)*.16) > .1)
+          B.push('底部面板主标题应为 H4-CN-S');
+      });
+      eachVisible('.gj-m-metric-record,.gj-m-metric-grid[data-align-rows]', grid => {
+        const rows = new Map();
+        for (const item of grid.children) {
+          const label = item.querySelector('.gj-m-metric-label');
+          if (!label || !visible(label)) continue;
+          const y = Math.round(item.getBoundingClientRect().top), top = label.getBoundingClientRect().top;
+          if (rows.has(y) && Math.abs(rows.get(y)-top) > 1) B.push('同排指标字段名没有对齐');
+          rows.set(y, top);
+        }
+      });
+      eachVisible('.gj-m-card + .gj-m-card', el => {
+        const prev=el.previousElementSibling, a=prev.getBoundingClientRect(), b=el.getBoundingClientRect();
+        if (!visible(prev) || b.top<a.bottom || b.left>=a.right || b.right<=a.left) return;
+        const probe=document.createElement('div');
+        probe.style.cssText='position:absolute;visibility:hidden;height:var(--space-card-l1-gap)';
+        el.append(probe); const target=probe.getBoundingClientRect().height; probe.remove();
+        if (target && Math.abs(b.top-a.bottom-target)>.5) W.push('相邻卡片实测间距 '+(b.top-a.bottom).toFixed(2)+'px，复核是否为一级卡片及重复留白');
+      });
       // 1 页面横向溢出
       if (document.documentElement.scrollWidth > vw + 1) B.push(`页面横向溢出：scrollWidth ${document.documentElement.scrollWidth} > ${vw}`);
       // 2 盒模型
@@ -92,7 +136,7 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       // 9 图标资源与颜色
       document.querySelectorAll('.gj-icon').forEach(el => { const v = el.style.getPropertyValue('--gj-icon') || getComputedStyle(el).getPropertyValue('--gj-icon'); if (v && !/icons\/(iconfont|fileicon|glassicon|general)\//.test(v)) B.push('图标不是图标库资源：' + v.trim().slice(0, 60)); });
       const iconColor = [];
-      document.querySelectorAll('.gj-m-button > .gj-icon, .gj-m-text-button > .gj-icon').forEach(el => { if (!visible(el)) return; const host = el.parentElement; const bg = getComputedStyle(el).backgroundColor, fg = getComputedStyle(host).color; if (bg !== fg) iconColor.push(name(host)); });
+      document.querySelectorAll('.gj-m-button > .gj-icon, .gj-m-text-button > .gj-icon').forEach(el => { if (!visible(el)) return; const host = el.parentElement; const bg = el.matches('.gj-inline-icon') ? getComputedStyle(el).color : getComputedStyle(el).backgroundColor, fg = getComputedStyle(host).color; if (bg !== fg) iconColor.push(name(host)); });
       if (iconColor.length) W.push('按钮内图标颜色与文字不一致：' + [...new Set(iconColor)].slice(0, 6).join('、'));
       // 10 同一行控件高度一致
       const rows = new Map();
@@ -113,6 +157,23 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       if (!/width=device-width/.test(vp)) B.push('viewport 缺少 width=device-width');
       return { B, W };
     }, { SCALE, container });
+    const contracts = await page.evaluate(verifyComponentContracts, { inventory });
+    res.B.push(...contracts.B);
+    res.W.push(...contracts.W);
+    res.checks = contracts.checks;
+    res.visibleComponents = contracts.present;
+    if (!isRemote && container !== 'miniprogram') {
+      res.openPanels = {};
+      const picker = await verifyPickerContracts(page, args.includes('--generated'), async panelId => {
+        const panel = await page.evaluate(verifyComponentContracts, { inventory, panelId });
+        res.B.push(...panel.B.map(issue => `#${panelId} ${issue}`));
+        res.W.push(...panel.W.map(issue => `#${panelId} ${issue}`));
+        res.openPanels[panelId] = { checks: panel.checks, visibleComponents: panel.present };
+      });
+      res.pickerChecks = picker.inspected;
+      res.B.push(...picker.blockers);
+      res.W.push(...picker.warnings);
+    }
     if (errors.length) res.B.push('脚本 / 控制台错误：' + errors.slice(0, 5).join(' | '));
     if (failed.length) res.B.push('资源加载失败：' + [...new Set(failed)].slice(0, 6).join('、'));
     if (shots) { fs.mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, `${path.basename(target).replace(/\W+/g, '_')}-${w}.png`), fullPage: true }); }
@@ -127,6 +188,14 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
     for (const [w, r] of Object.entries(report.widths)) {
       console.log(`\n## ${w} 宽`);
       if (!r.B.length && !r.W.length) console.log('- 通过');
+      const checked = Object.entries(r.checks).filter(([, check]) => check.inspected);
+      console.log('- 已执行组件检查：' + (checked.map(([id, check]) => `${id} ×${check.inspected}`).join('、') || '无适用节点'));
+      console.log('- 可见组件（按基座选择器识别）：' + (r.visibleComponents.join('、') || '无'));
+      if (r.pickerChecks) console.log(`- 实测弹层：Select ×${r.pickerChecks.select}、DatePicker ×${r.pickerChecks.datepicker}`);
+      for (const [id, panel] of Object.entries(r.openPanels || {})) {
+        const checks = Object.entries(panel.checks).filter(([, check]) => check.inspected);
+        if (checks.length) console.log(`- #${id}：` + checks.map(([name, check]) => `${name} ×${check.inspected}`).join('、'));
+      }
       r.B.forEach(x => console.log('- 【阻断】' + x));
       r.W.forEach(x => console.log('- 【提示】' + x));
     }

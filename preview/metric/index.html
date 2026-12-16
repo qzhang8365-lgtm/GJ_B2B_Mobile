@@ -26,7 +26,7 @@
     .lab>div{width:100%}
     @media(max-width:960px){.grid2{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -35,6 +35,10 @@
     <h1>数据指标 Metric</h1>
     <p>突出关键数值、变化趋势和业务含义，方便快速识别核心结果并做横向或纵向比较。</p>
   </header>
+  <article class="docs-sheet" style="margin-bottom:24px"><section class="docs-section">
+    <header class="docs-section-head"><div><h2>主次指标与长值</h2><p>常规组统一对齐。紧凑记录按空间减少列数，数值行、字段名行分别对齐，保留原单位与精度。</p></div></header>
+    <label>示例场景　<select id="case-mode"><option>期限与收益</option><option>长金额、区间与缺失</option></select></label><div data-component="metric" id="case-stage" style="margin-top:16px"></div>
+  </section></article>
 
   <article class="docs-sheet" id="metric-stat">
     <header class="sheet-head"><div><h2>单个指标<span class="sub">Metric Stat</span></h2><p>数值 + 标签，可加单位和信息图标；数字字号 16–24，默认 20。</p></div></header>
@@ -113,7 +117,7 @@
         <tr><td>重点</td><td>优先展示对业务判断最重要的指标。</td><td>避免平均分配视觉权重。</td></tr>
         <tr><td>口径</td><td>同一组指标保持单位、精度和时间口径一致；口径说明用信息图标补充。</td><td>不在同一组里混用“元”和“万元”。</td></tr>
         <tr><td>字号</td><td>数字默认 20（N4）；需要突出时用 24（N3），信息密集时用 18 / 16（N5 / N6）；同一组指标字号一致。</td><td>不小于 16，不超过 24；不在同一组里混用字号。</td></tr>
-        <tr><td>数量</td><td>并列比较控制在 3–4 项；数值过长时换大单位（万 / 亿）或减少列数。</td><td>移动端一行不放超过 4 个指标；数值不截断。</td></tr>
+        <tr><td>数量</td><td>并列比较控制在 3–4 项；数值过长时先重分列宽或减少列数，保留业务单位和精度。</td><td>移动端一行不放超过 4 个指标；数值不截断。</td></tr>
         <tr><td>颜色</td><td>红色表示上涨、绿色表示下跌，仅用于有明确涨跌方向的数据。</td><td>不用红绿做普通强调。</td></tr>
         <tr><td>缺失值</td><td>暂不可用统一显示“--”。</td><td>不用 0 代替；整体为空或加载失败用空状态组件。</td></tr>
         <tr><td>读屏</td><td>趋势写完整含义，如“较上期上涨 20%”；信息图标 aria-label 写“××口径说明”。</td><td>不只靠颜色或箭头表达涨跌。</td></tr>
@@ -181,5 +185,5 @@
   ['pB','pS','pA','pN','pL','pD','pU','pI'].forEach(k=>$(k).addEventListener('change',render));render();
 })();
 </script>
-</body>
+<script src="../../assets/scripts/gj-m-markup.js?v=20261216-mobile"></script><script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script><script src="../component-cases.js?v=20261216-mobile"></script></body>
 </html>

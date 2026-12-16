@@ -14,7 +14,49 @@
     },
     "usageFrame": "948:6019",
     "extractedAt": "2026-10-09",
-    "readOnly": true
+    "readOnly": true,
+    "components": {
+      "row": {
+        "nodeId": "58:9967",
+        "name": "3.index-bar-row",
+        "componentSetKey": "2f5d7438c6fe34b76853bddc7d924eed77b76550",
+        "defaultVariantId": "58:9968",
+        "variants": [
+          {
+            "nodeId": "58:9968",
+            "name": "State=default",
+            "componentKey": "43348ee23e6e3ebcd02def17d38ad3608f3f686d",
+            "properties": {
+              "State": "default"
+            }
+          },
+          {
+            "nodeId": "58:9971",
+            "name": "State=active",
+            "componentKey": "7f8bdac5579aab674299604ab4b9e0db0fa30e2c",
+            "properties": {
+              "State": "active"
+            }
+          }
+        ]
+      },
+      "sidebar": {
+        "nodeId": "58:9974",
+        "name": ".index-bar-2.sidebar",
+        "componentKey": "72b68cc9399800af8514f32a1bfd64bf55e33726"
+      },
+      "page": {
+        "nodeId": "58:10609",
+        "name": "1.indexBar",
+        "componentKey": "d5e9dc28e6b84dc7ed370a46828feabda4e63713"
+      }
+    },
+    "usageExample": {
+      "nodeId": "948:5651",
+      "type": "INSTANCE",
+      "componentNodeId": "58:10609"
+    },
+    "keysVerifiedAt": "2026-11-10"
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -48,7 +90,11 @@
     "padding": "8 16",
     "bg": "Background/Background",
     "text": "P3_CN-R 14/22 Text/Tiatery",
-    "note": "设计方确认左右边距 16；IDX-M-004 已按用户确认关闭，Figma 只读读数留存于 audit.md"
+    "note": "设计方确认左右边距 16；IDX-M-004 已按用户确认关闭，Figma 只读读数留存于 audit.md",
+    "figmaFrames": [
+      "58:10450",
+      "1662:4651"
+    ]
   },
   "listItemInFigmaExample": {
     "height": 48,

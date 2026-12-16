@@ -70,3 +70,7 @@
 ## 2026-10-20 证券投资情况申报
 
 新增 `investment-declaration.html`，按真实项目截图的信息结构重做，两步申报 + 报告关联页，所有人员、企业、账号与金额改为虚构数据。覆盖股权编辑、报告文件关联、账户原因、基金持仓、必填校验和模拟提交；详细验证见 `investment-declaration-verification.md`。
+
+### 2026-11-11 个股诊断图层来源补录
+
+问题为先前页面 41 个组件节点缺少 Figma 变体声明，原因是页面早于 PR-039 的图层携带流程。按 schema 和只读核对的 Figma 属性补录，新增 stock-diagnosis-provenance.js，在初始和动态渲染节点上登记变体 Key、属性、文字内容及正式网页变体的差异说明。交互状态同步更新，Card 通栏、Metric n6 和业务图表使用已有规则与来源注记。补齐本页动态加载所用 Skeleton 的组件集和全部三种变体 Key，源 schema 验证后同步安装副本。同步文件包括页面 HTML、专用来源脚本、Skeleton schema；复用现有导出入口，验收结果见 planning/maintenance/stock-layer-registration。既有交互脚本的吸顶断言改为比较当前计算 top，兼容原页状态栏偏移。

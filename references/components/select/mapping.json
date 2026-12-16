@@ -18,7 +18,8 @@
   "valueMap": {
     "L": "高 40、内边距 8/12、间距 4、圆角 8、P2 16/24、图标 20",
     "M": "高 32、内边距 8、圆角 6、P3 14/22、图标 16",
-    "message": "框下方 4，P5 12/18 Feedback/error&rise"
+    "message": "框下方 4，P5 12/18 Feedback/error&rise",
+    "bottom.title": "底部面板共用 Panel_header，H4-CN-S 16/24 600"
   },
   "tokenMap": {
     "fill": "Background/Background + Border/default",
@@ -64,7 +65,8 @@
     "style": "同一表单不混用填充式与描边式"
   },
   "pageRules": {
-    "PR-018": "顶部筛选区堆叠时选择器改用 M"
+    "PR-018": "顶部筛选区堆叠时选择器改用 M",
+    "PR-021": "页面、卡片、分组、记录逐级区分。总览核心数字最突出，主要指标次之，基准等对比数字至少低一级。附属数据与字段协调，单位可弱化。GJTypeDisplay 强调数字统一绑定对应 NUM-S 字重 700，常规 400 和中等 500 保留。中文半粗体沿用 600。"
   },
   "pending": {},
   "templates": {

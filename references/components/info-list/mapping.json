@@ -47,7 +47,8 @@
     "grid": "<dl class=\"gj-m-info-list gj-m-info-grid\"><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">风险等级</dt><dd class=\"gj-m-info-value\">C3</dd></div><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">持仓数</dt><dd class=\"gj-m-info-value\">5</dd></div></dl>",
     "tip": "<dt class=\"gj-m-info-label\"><span class=\"gj-m-info-label-text\">可用资金</span><button type=\"button\" class=\"gj-m-info-tip\" aria-label=\"可用资金说明\"><span class=\"gj-icon\" style=\"--gj-icon:url('{ROOT}assets/icons/iconfont/icf_system_info.svg')\" aria-hidden=\"true\"></span></button></dt>",
     "list": "<dl class=\"gj-m-info-list gj-m-info-list-inline gj-m-info-list-plain\"><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">所属网点：</dt><dd class=\"gj-m-info-value\">建设银行建国路支行</dd></div><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">需求类型：</dt><dd class=\"gj-m-info-value\">AUM / 存款提升</dd></div></dl>",
-    "compact": "<dl class=\"gj-m-info-list gj-m-info-list-compact gj-m-info-list-plain\"><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">已签（30）：</dt><dd class=\"gj-m-info-value\">AI+投顾、AI股票解套、AI选好股</dd></div><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">服务阶段：</dt><dd class=\"gj-m-info-value\">建立信任阶段</dd></div></dl>"
+    "compact": "<dl class=\"gj-m-info-list gj-m-info-list-compact gj-m-info-list-plain\"><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">已签（30）：</dt><dd class=\"gj-m-info-value\">AI+投顾、AI股票解套、AI选好股</dd></div><div class=\"gj-m-info-item\"><dt class=\"gj-m-info-label\">服务阶段：</dt><dd class=\"gj-m-info-value\">建立信任阶段</dd></div></dl>",
+    "identity": "<div class=\"gj-m-info-head\"><div class=\"gj-m-info-identity\"><strong>稳健配置组合</strong><span class=\"gj-m-info-code\">001326</span></div><span class=\"gj-m-info-key\">1,800.00</span></div>"
   },
   "accessibility": {
     "semantics": "dl / dt / dd 表达名称与内容",
@@ -58,14 +59,17 @@
     "records": "混合记录列表的字段用文本行“字段名：值”，不用信息列表（PR-011）",
     "tagValue": "标签可作为值，用 Medium",
     "profileExpanded": "PR-020：compact只用于收起摘要及短字段；展开后完整服务段落允许自然换行，不使用compact截断；服务阶段右侧保留收起按钮。",
-    "inlineTypography": "PR-032：同一信息行字段名和值优先同字号/行高，用Text/Tiatery与Text/Primary区分，不只缩小字段名"
+    "inlineTypography": "PR-032：同一信息行字段名和值优先同字号/行高，用Text/Secondary与Text/Primary区分，不只缩小字段名"
   },
   "pageRules": {
     "PR-007": "卡片内信息列表首末行不再叠加内边距",
     "PR-011": "记录列表字段用文本行，不用信息列表",
     "PR-005": "标签作为值时用 Medium",
     "PR-020": "对象信息头收起紧凑、展开完整展示（2026-10-19设计方截图）",
-    "PR-032": "卡片信息列表同一行优先同字号与行高"
+    "PR-032": "卡片信息列表同一行优先同字号与行高",
+    "PR-015": "缺失日期或数值显示 --，缺失涨跌中性，零值保留 0。无基准不造对比。无权限按业务隐藏或禁用，不适用按口径处理。无图表数据、筛选无结果在受影响区域展示空态。",
+    "PR-027": "仅允许多行的对象头可按可用宽度将标签组整体移到下一行，避免孤立末项。默认单行仍省略标题。",
+    "PR-038": "对象头使用实际宽度与字体测量标签组是否放得下，禁止用名称字符数判断。"
   },
   "pending": {},
   "templates": {
@@ -100,6 +104,15 @@
           ]
         }
       }
+    },
+    "identity": {
+      "tpl": "<div class=\"gj-m-info-head\"><div class=\"gj-m-info-identity\"><strong>{{name}}</strong>{{#code}}<span class=\"gj-m-info-code\">{{code}}</span>{{/code}}{{#tags}}<span class=\"gj-m-info-tags\">{{{tags}}}</span>{{/tags}}</div>{{#keyText}}<span class=\"gj-m-info-key\">{{keyText}}</span>{{/keyText}}</div>",
+      "example": {
+        "name": "稳健配置组合",
+        "code": "001326",
+        "keyText": "1,800.00"
+      },
+      "params": "允许多行的对象头。keyText 为格式化字符串，tags 传拼好的 Tag HTML。无代码或标签时省略该属性。"
     }
   }
 }

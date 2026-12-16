@@ -11,7 +11,11 @@
       "rows": 1,
       "width": 375,
       "height": 70,
-      "icon": 40
+      "icon": 40,
+      "componentKey": "bdb8b2b8e9918819e5e4276dc0fd10eeb0c62cb7",
+      "properties": {
+        "grid": "3*1"
+      }
     },
     {
       "grid": "3*2",
@@ -20,7 +24,11 @@
       "rows": 2,
       "width": 375,
       "height": 152,
-      "icon": 40
+      "icon": 40,
+      "componentKey": "74f054ea5a5998dbcfb4acbeabfa5ba6c86721ac",
+      "properties": {
+        "grid": "3*2"
+      }
     },
     {
       "grid": "4*1",
@@ -29,7 +37,11 @@
       "rows": 1,
       "width": 375,
       "height": 70,
-      "icon": 40
+      "icon": 40,
+      "componentKey": "46f11f322c1f72925ea44e4fd9fe4c8ca2884c56",
+      "properties": {
+        "grid": "4*1"
+      }
     },
     {
       "grid": "4*2",
@@ -38,7 +50,11 @@
       "rows": 2,
       "width": 375,
       "height": 152,
-      "icon": 40
+      "icon": 40,
+      "componentKey": "ad23a810b558d3a53784fa0b05eabd61cfabf1ec",
+      "properties": {
+        "grid": "4*2"
+      }
     },
     {
       "grid": "5*1",
@@ -47,7 +63,11 @@
       "rows": 1,
       "width": 375,
       "height": 62,
-      "icon": 36
+      "icon": 36,
+      "componentKey": "320448f0a417a799fb1642b57d213ec85e2847e9",
+      "properties": {
+        "grid": "5*1"
+      }
     },
     {
       "grid": "5*2",
@@ -56,7 +76,11 @@
       "rows": 2,
       "width": 375,
       "height": 136,
-      "icon": 36
+      "icon": 36,
+      "componentKey": "4b8550e7a1f3ddbfe988329ca27dcb2cd36ed13c",
+      "properties": {
+        "grid": "5*2"
+      }
     }
   ],
   "unit": "design px at 375",
@@ -66,19 +90,100 @@
       "Medium": {
         "node": "224:391",
         "icon": 40,
-        "height": 70
+        "height": 70,
+        "componentKey": "2080fdf2819df984441660be4ec4af47414b9ba2",
+        "properties": {
+          "Size": "Medium",
+          "State": "Default"
+        }
       },
       "Small": {
         "node": "1680:6398",
         "icon": 36,
-        "height": 62
+        "height": 62,
+        "componentKey": "0f1d733208ddbb02499784aa3ec6196b27435e6b",
+        "properties": {
+          "Size": "Small",
+          "State": "Default"
+        }
       }
     },
+    "variants": [
+      {
+        "nodeId": "2320:569",
+        "componentKey": "ddf6a936922a5315b08269e5e638a59d9cae1266",
+        "properties": {
+          "Size": "Medium",
+          "State": "Pressed"
+        }
+      },
+      {
+        "nodeId": "2320:572",
+        "componentKey": "d212d1fd7af2ffa3e4c7f437e2542fbd1c540e33",
+        "properties": {
+          "Size": "Medium",
+          "State": "Disabled"
+        }
+      },
+      {
+        "nodeId": "2320:575",
+        "componentKey": "4334f335b6f13d6dc3cc89986ef6ff7a8c030d0c",
+        "properties": {
+          "Size": "Medium",
+          "State": "Loading"
+        }
+      },
+      {
+        "nodeId": "2320:584",
+        "componentKey": "4a945186e403460ac2effb9e72a4641a46fc1e91",
+        "properties": {
+          "Size": "Small",
+          "State": "Pressed"
+        }
+      },
+      {
+        "nodeId": "2320:587",
+        "componentKey": "bc0cb6798de9b24c8db9d5e2aa544d22df08ad10",
+        "properties": {
+          "Size": "Small",
+          "State": "Disabled"
+        }
+      },
+      {
+        "nodeId": "2320:590",
+        "componentKey": "f0a3b68023716736e66c6ad8eb27edd5b07ee8d9",
+        "properties": {
+          "Size": "Small",
+          "State": "Loading"
+        }
+      }
+    ],
     "iconLabelGap": 4,
     "horizontalPadding": 16,
     "rowGap": 12,
     "textStyle": "P5_CN-R",
-    "color": "Text/Secondary"
+    "color": "Text/Secondary",
+    "componentSetKey": "31f00893f2a329bd31a03a0c0c162cdffd90406e",
+    "defaultVariantId": "224:391",
+    "defaultInstanceSwaps": [
+      {
+        "property": "icon#1680:6",
+        "boundComponent": {
+          "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+          "nodeId": "688:18",
+          "name": "glassicon/investmentManage",
+          "componentKey": "0d5d735e3a019e0adb9a8224b9f1dcb0204b4ae3",
+          "remote": false
+        },
+        "libraryComponent": {
+          "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+          "nodeId": "3200:4871",
+          "componentKey": "7c544387dc70e8d548e71d86c60905c568681545",
+          "name": "glassicon/investmentManage",
+          "matchedBy": "Figma 共享库精确同名母版，顶层图层结构对应，画布本地 64.2×64.2 / 共享 64×64"
+        }
+      }
+    ]
   },
   "pagination": {
     "node": "1680:5473",
@@ -94,10 +199,17 @@
     },
     "gap": 3,
     "radius": 4,
-    "scope": "local component values; not global tokens"
+    "scope": "local component values; not global tokens",
+    "mainComponent": {
+      "nodeId": "58:3194",
+      "name": "Direction=Horizontal",
+      "componentKey": "2e3c4e070a0848998315c94263a06698a2587001"
+    }
   },
   "responsive": {
     "small": "5 columns become 4 at <=359; 3/4 remain; text floor 12px",
     "maxColumns": 5
-  }
+  },
+  "componentSetKey": "69a68855fa66ea12b393a780015bb793e04e9267",
+  "defaultVariantId": "1680:7124"
 }

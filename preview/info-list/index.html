@@ -19,7 +19,7 @@
     .lab>div{width:100%}
     @media(max-width:960px){.grid2{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -28,6 +28,10 @@
     <h1>信息列表 Info List</h1>
     <p>以“名称 + 内容”成对展示详情信息，用于订单、账户、产品等详情页。</p>
   </header>
+  <article class="docs-sheet" style="margin-bottom:24px"><section class="docs-section">
+    <header class="docs-section-head"><div><h2>字段与对象信息头</h2><p>普通字段名用 Secondary，值用 Primary，同行同字号、同行高。仅收起的 compact 附属字段名用三级色。</p></div></header>
+    <label>示例场景　<select id="case-mode"><option>名称与代码</option><option>长名称</option><option>无代码</option><option>无标签</option></select></label><div data-component="info-list" id="case-stage" style="margin-top:16px"></div>
+  </section></article>
 
   <article class="docs-sheet">
     <section class="docs-section" id="info-horizontal">
@@ -116,5 +120,5 @@
   ['pL','pD','pS','pI','pG'].forEach(k=>$(k).addEventListener('change',render));render();
 })();
 </script>
-</body>
+<script src="../../assets/scripts/gj-m-markup.js?v=20261216-mobile"></script><script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script><script src="../component-cases.js?v=20261216-mobile"></script></body>
 </html>

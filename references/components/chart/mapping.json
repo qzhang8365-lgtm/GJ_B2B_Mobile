@@ -4,6 +4,36 @@
   "figmaComponent": "图表 Chart：坐标轴、图例、折线、进度条、数据指示器（其余类型参照 PC）",
   "prototypeClass": "gj-m-chart-*",
   "note": "原型基座类名，不代表真实前端组件库 API。",
+  "figmaExport": {
+    "curve": {
+      "root": "[data-gj-chart=curve]",
+      "setNodeId": "2323:1170",
+      "axisGroupNodeId": "1892:21688",
+      "axes": "Series=1|2 × Style=Default|Fill。图例数与曲线数一致；Fill 的面积路径数与曲线数一致"
+    },
+    "divergingBar": {
+      "root": "[data-gj-chart=diverging-bar]",
+      "setNodeId": "2323:1235",
+      "axisGroupNodeId": "1892:21687",
+      "axes": "Color=Series|UpDown，五项及显式 --zero，.is-updown 对应 UpDown"
+    },
+    "percentageBar": {
+      "root": ".gj-m-chart-block > .gj-m-chart-percent 的父级",
+      "setNodeId": "2323:1263",
+      "axes": "Height=8 对应两段；Height=16 对应五段"
+    },
+    "ringProgress": {
+      "root": ".gj-m-chart-ring 或 .gj-m-chart-rings",
+      "setNodeId": "2323:1286",
+      "axes": "Items=1|3，使用标准环径"
+    },
+    "wordCloud": {
+      "root": ".gj-m-chart-cloud",
+      "setNodeId": "2323:1317",
+      "axes": "Words=5|9"
+    },
+    "text": "标题、图例、指标值和关键词写入图表自身属性；曲线单位及横向正负柱类目写入 content.axis 中对应轴组实例的真实属性名"
+  },
   "propertyMap": {
     "chart_item/y_axis style=dash": ".gj-m-chart-ytick > .gj-m-chart-ylabel",
     "chart_item/y_axis style=solid": ".gj-m-chart-ytick.is-solid（或容器 .gj-m-chart-axes-solid）",
@@ -21,6 +51,7 @@
     "chart_line Style=Fill": "+ defs > linearGradient.gj-m-chart-area-grad.gj-m-chart-sN（x1=0 y1=0 x2=0 y2=1，stop×2）+ path.gj-m-chart-area.gj-m-chart-sN（fill:url(#id)）",
     "chart_line line=N": "N 个系列依次 .gj-m-chart-s1 … -sN",
     "隐藏系列": ".is-off",
+    "Series": "可见数据点 1 个对应 Single，2 个及以上对应 Multiple",
     "indicator": ".gj-m-chart-plot > .gj-m-chart-indicator（left %）> .gj-m-chart-indicator-dot.gj-m-chart-sN（top %）",
     "1.Chart / Column": ".gj-m-chart-bars > .gj-m-chart-bar-group > .gj-m-chart-bar（--v 0–100）",
     "1.Chart / Stacked Column": ".gj-m-chart-bar-group > .gj-m-chart-bar-stack > .gj-m-chart-bar × N",
@@ -39,7 +70,7 @@
     "绘图视口高度": "templates.plotViewport：默认166（1.66rem），标题/图例/X标签/导航独立计量；height与heightRem显式变更需同步"
   },
   "valueMap": {
-    "axis": "{\"plot\": \"绘图区高 --gj-m-chart-h（默认 166），左侧 Y 标签宽 --gj-m-chart-y-w（默认 28），顶部留 9\", \"grid\": \"1px Border/default；默认虚线 2/2（.gj-m-chart-ytick），.is-solid / .gj-m-chart-axes-solid 实线；数值 0 的基线实线（无 0 时最下方一条）\", \"yLabel\": \"P5_CN-R 12/18 Text/Tiatery，右对齐，垂直居中于网格线，距绘图区 8\", \"xLabel\": \"P5_CN-R 12/18 Text/Tiatery，居中于刻度，距绘图区 8；首末 .is-start / .is-end 贴边\", \"xTick\": \".gj-m-chart-xaxis-tick：刻度线 1 × 8（虚线 / .gj-m-chart-xax…（完整见 schema.json）",
+    "axis": "{\"plot\": \"绘图区高 --gj-m-chart-h（默认 166），左侧 Y 标签宽 --gj-m-chart-y-w（默认 28），顶部留 9\", \"grid\": \"1px Border/default；默认虚线 2/2（.gj-m-chart-ytick），.is-solid / .gj-m-chart-axes-solid 实线；数值 0 的基线实线（无 0 时最下方一条）\", \"yLabel\": \"P5_CN-R 12/18 Text/Tiatery（X/Y 轴固定 12px、400），右对齐，垂直居中于网格线，距绘图区 8\", \"xLabel\": \"P5_CN-R 12/18 Text/Tiatery（X/Y 轴固定 12px、400），居中于刻度，距绘图区 8；首末 .is-start / .is-end 贴边\", \"xTick\": \".gj-m-chart-xaxis-tick：刻度线 1 × 8（虚线 / .gj-m-chart-xax…（完整见 schema.json）",
     "a11y": "图表容器 role=img + aria-label 写结论（如“近1月累计收益率走势，最新 5.2%”）；必要时提供数据表",
     "legend": "{\"item\": \".gj-m-legend：标记 + 名称，间距 4；名称 P5_CN-R 12/18 Text/Secondary；颜色 --gj-m-legend-color\", \"marks\": {\"line\": \".is-line：16 框内 12 × 3，圆角 2（折线 / 面积）\", \"dotline\": \".is-dotline：16 × 2 线 + 8 圆点（白 1px 描边）\", \"dot\": \".is-dot：8 圆点（饼图 / 散点）\", \"stack\": \".is-stack：8 方块，圆角 2（柱状 / 堆叠 / 环形）\"}, \"data\": \".gj-m-legend-data：图例 + 数值 .gj-m-legend-value（H6-CN-S 13/20 Text/Primary），间距 12\", \"layout\": \"横向 .gj-m-chart-leg…（完整见 schema.json）",
     "palette": "系列按 Chart/CH01 → CH10 顺序取色，超过 10 个循环；.gj-m-chart-s1…s10（设计方 2026-10-15）",
@@ -99,7 +130,8 @@
     "progressExpand": "<ul class=\"gj-m-chart-progress-list gj-m-chart-progress-list-inline is-expandable\"><li class=\"gj-m-chart-progress-item\"><button type=\"button\" class=\"gj-m-chart-progress-toggle\" data-expand=\"五星\" aria-expanded=\"true\" aria-label=\"五星 2 家，收起明细\"><span class=\"gj-m-chart-progress-name\">五星</span><span class=\"gj-m-chart-progress\" aria-hidden=\"true\"><span class=\"gj-m-chart-progress-bar\" style=\"--v:40\"></span></span><span class=\"gj-m-chart-progress-value\">2 家</span><span class=\"gj-m-chart-progress-caret\" aria-hidden=\"true\"></span></button><ul class=\"gj-m-chart-progress-detail\"><li><a class=\"gj-m-chart-progress-detail-item\" href=\"javascript:void 0\" data-go=\"中国银行东城根支行\"><span>中国银行东城根支行</span><span class=\"gj-icon\" style=\"--gj-icon:url('{ROOT}assets/icons/iconfont/icf_Arrow_right.svg')\" aria-hidden=\"true\"></span></a></li></ul></li><li class=\"gj-m-chart-progress-item\"><button type=\"button\" class=\"gj-m-chart-progress-toggle\" data-expand=\"一星\" disabled aria-label=\"一星 0 家\"><span class=\"gj-m-chart-progress-name\">一星</span><span class=\"gj-m-chart-progress\" aria-hidden=\"true\"><span class=\"gj-m-chart-progress-bar\" style=\"--v:0\"></span></span><span class=\"gj-m-chart-progress-value\">0 家</span><span></span></button></li></ul>",
     "legendList": "<div class=\"gj-m-chart-legend\"><span class=\"gj-m-legend\" style=\"--gj-m-legend-color:var(--ds-chart-ch01)\"><span class=\"gj-m-legend-mark\" aria-hidden=\"true\"></span>拜访</span><span class=\"gj-m-legend\" style=\"--gj-m-legend-color:var(--ds-feedback-warning)\"><span class=\"gj-m-legend-mark\" aria-hidden=\"true\"></span>活动</span></div>",
     "plotViewport": "<svg id=\"examplePlot\" class=\"gj-m-chart-line-svg\" viewBox=\"0 0 320 166\" style=\"display:block;width:100%;height:1.66rem\" role=\"img\" aria-label=\"价格走势示例\"></svg>",
-    "rangeNavigator": "<div data-chart-navigator style=\"position:relative;height:.16rem\"><input id=\"exampleWindow\" type=\"range\" min=\"0\" max=\"24\" value=\"24\" aria-label=\"图表历史区间\" style=\"position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:44px;margin:0;accent-color:var(--ds-text-blue)\"></div>"
+    "rangeNavigator": "<div data-chart-navigator style=\"position:relative;height:.16rem\"><input id=\"exampleWindow\" type=\"range\" min=\"0\" max=\"24\" value=\"24\" aria-label=\"图表历史区间\" style=\"position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:44px;margin:0;accent-color:var(--ds-text-blue)\"></div>",
+    "dual": "<div class=\"gj-m-chart-dual\" role=\"img\" aria-label=\"金额和收益率趋势\"><div class=\"gj-m-chart-scale\"><span class=\"gj-m-chart-ylabel\">12,000</span><span class=\"gj-m-chart-ylabel\">6,000</span><span class=\"gj-m-chart-ylabel\">0</span></div><div class=\"gj-m-chart-axes\"><div class=\"gj-m-chart-ytick\" style=\"top:0%\"></div><div class=\"gj-m-chart-ytick\" style=\"top:50%\"></div><div class=\"gj-m-chart-ytick\" style=\"top:100%\"></div><div class=\"gj-m-chart-plot\"><svg class=\"gj-m-chart-line-svg\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><polyline class=\"gj-m-chart-line gj-m-chart-s1\" points=\"0,80 25,48 50,58 75,24 100,32\"/><polyline class=\"gj-m-chart-line gj-m-chart-s2\" points=\"0,60 25,64 50,35 75,48 100,12\"/></svg><div class=\"gj-m-chart-indicator\" style=\"left:50%\"><i class=\"gj-m-chart-indicator-dot gj-m-chart-s1\" style=\"top:58%\"></i><i class=\"gj-m-chart-indicator-dot gj-m-chart-s2\" style=\"top:35%\"></i></div></div></div><div class=\"gj-m-chart-scale\" data-side=\"right\"><span class=\"gj-m-chart-ylabel\">+6%</span><span class=\"gj-m-chart-ylabel\">0%</span><span class=\"gj-m-chart-ylabel\">-6%</span></div><div class=\"gj-m-chart-xaxis\"><div class=\"gj-m-chart-xtick is-start\" style=\"left:0%\"><span class=\"gj-m-chart-xlabel\">12/01</span></div><div class=\"gj-m-chart-xtick \" style=\"left:50%\"><span class=\"gj-m-chart-xlabel\">12/03</span></div><div class=\"gj-m-chart-xtick is-end\" style=\"left:100%\"><span class=\"gj-m-chart-xlabel\">12/05</span></div></div></div>"
   },
   "accessibility": {
     "progress": "进度条 role=\"progressbar\" + aria-valuenow / aria-valuemax，或数值文字可读",
@@ -115,13 +147,15 @@
   "pageRules": {
     "PR-003": "分布数据用横排单色进度条，数值普通粗体",
     "PR-004": "就地展开明细，手风琴，行高 34",
-    "PR-022": "图表高度分层计量，默认绘图166，避免占位和热区撑高整体"
+    "PR-022": "图表高度分层计量，默认绘图166，避免占位和热区撑高整体",
+    "PR-015": "缺失日期或数值显示 --，缺失涨跌中性，零值保留 0。无基准不造对比。无权限按业务隐藏或禁用，不适用按口径处理。无图表数据、筛选无结果在受影响区域展示空态。",
+    "PR-033": "图表沿用业务数据、周期、采样和计算，不增加波动或数据点。",
+    "PR-034": "仅在授权范围内调整，保留图表数据口径与画幅，独立筛选区分别核对。",
+    "PR-036": "刻度标签可抽稀，禁止删改原始采样。交互前后核对系列及实际数据点。"
   },
   "pending": {
     "CH-M-001": "坐标轴单元命名部分修复",
-    "LG-M-003": "环形图等仍用旧图例",
-    "ID-M-001": "indicator 未做成变体",
-    "TY-M-001": "曲线、横向正负柱等移动端暂无组件"
+    "LG-M-003": "环形图等仍用旧图例"
   },
   "markupNote": "markup 中 fromPreview_* 片段由 scripts/check-mapping.cjs 从预览页实际渲染补录（2026-10-19），与预览页一致；其余为手写的常用写法。",
   "templates": {
@@ -219,6 +253,68 @@
         "label": "图表历史区间"
       },
       "params": "历史区间单滑块导航：id/min/max/value/label；视觉布局高16，原生输入热区44绝对定位，不撑大布局；事件由业务绑定。"
+    },
+    "dual": {
+      "tpl": "<div class=\"gj-m-chart-dual\" role=\"img\" aria-label=\"{{label}}\"><div class=\"gj-m-chart-scale\">{{#left}}<span class=\"gj-m-chart-ylabel\">{{.}}</span>{{/left}}</div><div class=\"gj-m-chart-axes\">{{#ticks}}<div class=\"gj-m-chart-ytick\" style=\"top:{{.}}%\"></div>{{/ticks}}<div class=\"gj-m-chart-plot\"><svg class=\"gj-m-chart-line-svg\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\">{{#series}}<polyline class=\"gj-m-chart-line gj-m-chart-s{{s}}\" points=\"{{points}}\"/>{{/series}}</svg>{{#indicator}}<div class=\"gj-m-chart-indicator\" style=\"left:{{x}}%\">{{#dots}}<i class=\"gj-m-chart-indicator-dot gj-m-chart-s{{s}}\" style=\"top:{{y}}%\"></i>{{/dots}}</div>{{/indicator}}</div></div><div class=\"gj-m-chart-scale\" data-side=\"right\">{{#right}}<span class=\"gj-m-chart-ylabel\">{{.}}</span>{{/right}}</div><div class=\"gj-m-chart-xaxis\">{{#dates}}<div class=\"gj-m-chart-xtick {{edge}}\" style=\"left:{{x}}%\"><span class=\"gj-m-chart-xlabel\">{{date}}</span></div>{{/dates}}</div></div>",
+      "example": {
+        "label": "金额和收益率趋势",
+        "left": [
+          "12,000",
+          "6,000",
+          "0"
+        ],
+        "right": [
+          "+6%",
+          "0%",
+          "-6%"
+        ],
+        "ticks": [
+          0,
+          50,
+          100
+        ],
+        "series": [
+          {
+            "s": 1,
+            "points": "0,80 25,48 50,58 75,24 100,32"
+          },
+          {
+            "s": 2,
+            "points": "0,60 25,64 50,35 75,48 100,12"
+          }
+        ],
+        "dates": [
+          {
+            "x": 0,
+            "date": "12/01",
+            "edge": "is-start"
+          },
+          {
+            "x": 50,
+            "date": "12/03",
+            "edge": ""
+          },
+          {
+            "x": 100,
+            "date": "12/05",
+            "edge": "is-end"
+          }
+        ],
+        "indicator": {
+          "x": 50,
+          "dots": [
+            {
+              "s": 1,
+              "y": 58
+            },
+            {
+              "s": 2,
+              "y": 35
+            }
+          ]
+        }
+      },
+      "params": "left/right 按各自轴范围等距，点坐标归一化至 0–100，保留原始样本。indicator 仅在定位时传。"
     }
   }
 }

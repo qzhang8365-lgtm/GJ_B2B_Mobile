@@ -4,7 +4,9 @@
     "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
     "pageId": "58:10676",
     "componentSet": "423:3707",
-    "readOnly": true
+    "readOnly": true,
+    "componentSetKey": "376d1d43a754ee480583487526fd85960fe045c0",
+    "defaultVariantId": "423:3714"
   },
   "properties": {
     "Type": {
@@ -52,7 +54,8 @@
       },
       "linePatterns": [
         []
-      ]
+      ],
+      "componentKey": "a20167acffa08169286288167098bd5ce26f8b29"
     },
     {
       "id": "423:3710",
@@ -65,7 +68,8 @@
       "linePatterns": [
         [],
         []
-      ]
+      ],
+      "componentKey": "910db878c8b1422ce97cc2a7ec217bf0a7e087d6"
     },
     {
       "id": "423:3714",
@@ -78,7 +82,8 @@
       "linePatterns": [
         [],
         []
-      ]
+      ],
+      "componentKey": "d10567de78422afb3c1eb29c920baece68cdd89f"
     },
     {
       "id": "423:3718",
@@ -91,7 +96,8 @@
       "linePatterns": [
         [],
         []
-      ]
+      ],
+      "componentKey": "d9fdde331bd51a882616bf3c779cba131aaf6037"
     },
     {
       "id": "423:3722",
@@ -106,7 +112,8 @@
           3,
           3
         ]
-      ]
+      ],
+      "componentKey": "661f8fd54008745af3176eaf923b43b1a0957d9e"
     },
     {
       "id": "423:3724",
@@ -125,7 +132,8 @@
           3,
           3
         ]
-      ]
+      ],
+      "componentKey": "ae939366fcaaeb747b2f76a0ba01a1a4360715a2"
     },
     {
       "id": "423:3728",
@@ -144,7 +152,8 @@
           3,
           3
         ]
-      ]
+      ],
+      "componentKey": "673488198d91f72d321bf395ef904c6d4c629061"
     },
     {
       "id": "423:3732",
@@ -163,7 +172,8 @@
           3,
           2
         ]
-      ]
+      ],
+      "componentKey": "29c8a202a10ec9024a46f74975daa67d5ce4eb5f"
     },
     {
       "id": "423:3736",
@@ -175,7 +185,8 @@
       },
       "linePatterns": [
         []
-      ]
+      ],
+      "componentKey": "4812128caf8b4d93729c94781846b5425b528162"
     },
     {
       "id": "423:3738",
@@ -205,7 +216,8 @@
           3,
           3
         ]
-      ]
+      ],
+      "componentKey": "e14396936a2edf24ae3f54e9985f0c872830309a"
     },
     {
       "id": "423:3742",

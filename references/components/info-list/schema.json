@@ -14,7 +14,137 @@
       "grid": "209:1647 Info_Grid（375 通栏，两列）"
     },
     "extractedAt": "2026-10-15",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "1871:20013",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "info_list_item/horizontal": {
+        "nodeId": "209:1376",
+        "name": "info_list_item/horizontal",
+        "componentSetKey": "8e8cee7d31aa0eb5bdc1b2c971968bc94510ead8",
+        "defaultVariantId": "209:1386",
+        "variants": [
+          {
+            "nodeId": "209:1386",
+            "name": "Align=justify, Nodata=false",
+            "componentKey": "ef56db431ecf267f4c4f02412c6c26effc495e2f",
+            "properties": {
+              "Align": "justify",
+              "Nodata": "false"
+            }
+          },
+          {
+            "nodeId": "1889:21105",
+            "name": "Align=start, Nodata=false",
+            "componentKey": "9210a1ff101a99076d1477109b22f51cca6a52a5",
+            "properties": {
+              "Align": "start",
+              "Nodata": "false"
+            }
+          },
+          {
+            "nodeId": "1889:21138",
+            "name": "Align=start, Nodata=true",
+            "componentKey": "2c9c7c5274116f3a448118cedfa97df241c7c35e",
+            "properties": {
+              "Align": "start",
+              "Nodata": "true"
+            }
+          },
+          {
+            "nodeId": "209:1429",
+            "name": "Align=justify, Nodata=true",
+            "componentKey": "4371b6a5c452559fec45b19773185b6ea1337392",
+            "properties": {
+              "Align": "justify",
+              "Nodata": "true"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_info",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6934",
+              "name": "icf_system_info",
+              "componentKey": "15094f08486351114988a2bd77d62c761aa0e8cf",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:22",
+              "name": "icf_system_info",
+              "componentKey": "b6cec2bc0d73681ff77e6b52c6401381b7da3a3e",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "209:1386",
+              "1889:21105",
+              "1889:21138",
+              "209:1429"
+            ]
+          }
+        ]
+      },
+      "Info_Grid": {
+        "nodeId": "209:1647",
+        "name": "Info_Grid",
+        "componentKey": "4389feae166d92be7381b7539a59ae1ade169136"
+      },
+      "info_list_item/vertical": {
+        "nodeId": "209:1564",
+        "name": "info_list_item/vertical",
+        "componentSetKey": "914206e11dcd131dc3e192f0b855976fd08e314b",
+        "defaultVariantId": "209:1572",
+        "variants": [
+          {
+            "nodeId": "209:1572",
+            "name": "Nodata=false",
+            "componentKey": "906727568e4644886d266bcfe5312686a1f21701",
+            "properties": {
+              "Nodata": "false"
+            }
+          },
+          {
+            "nodeId": "209:1585",
+            "name": "Nodata=true",
+            "componentKey": "2edeaa0782bdbe9c53980fa9713e263725792c94",
+            "properties": {
+              "Nodata": "true"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_info",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6934",
+              "name": "icf_system_info",
+              "componentKey": "15094f08486351114988a2bd77d62c761aa0e8cf",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:22",
+              "name": "icf_system_info",
+              "componentKey": "b6cec2bc0d73681ff77e6b52c6401381b7da3a3e",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "209:1572",
+              "209:1585"
+            ]
+          }
+        ]
+      },
+      "Info_List": {
+        "nodeId": "210:2333",
+        "name": "Info_List",
+        "componentKey": "b3a69333900f71ec84619e57914d7110b8ad7b9a"
+      }
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -36,5 +166,6 @@
     "plain": ".gj-m-info-list-plain：无分割线，行上下内边距 4（设计方 2026-10-15）；可与其他排列组合"
   },
   "a11y": "用 dl / dt / dd 表达名称与内容；信息图标 aria-label“××说明”，热区 44",
-  "multiline": "列表允许内容换行，名称与内容顶部对齐；宫格不换行、省略"
+  "multiline": "列表允许内容换行，名称与内容顶部对齐；宫格不换行、省略",
+  "h5Identity": "多行信息头含名称、可选代码和整组标签，右侧保留关键值。"
 }

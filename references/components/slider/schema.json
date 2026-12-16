@@ -13,7 +13,61 @@
       "Form_slider_rule": "1008:4898（标题 + 刻度滑块）"
     },
     "extractedAt": "2026-10-14",
-    "readOnly": true
+    "readOnly": true,
+    "components": {
+      "Form_slider": {
+        "nodeId": "1008:4851",
+        "componentKey": "dad0fd91df7025711aa0fbe5e792e2df22f51ee7",
+        "note": "独立主组件；标题 + 数值 + 连续滑块"
+      },
+      "Form_slider_rule": {
+        "nodeId": "1008:4898",
+        "componentKey": "bb32336e4cd4fe19b1deb8940a685325e10f6795",
+        "note": "独立主组件；标题 + 刻度滑块"
+      }
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "Slider": {
+      "nodeId": "1832:49",
+      "componentSetKey": "235ed8f48373731e5da5c912cb9fa2d1c8704166",
+      "defaultVariantId": "1008:4756",
+      "variants": [
+        {
+          "nodeId": "1008:4756",
+          "componentKey": "d4a6462826946a9f536b84c3039908280d136c6b",
+          "properties": {
+            "Type": "Continuous",
+            "State": "Default"
+          }
+        },
+        {
+          "nodeId": "1008:4823",
+          "componentKey": "069d4fbc6a1726d809a6bb79e83a3c63e556fadd",
+          "properties": {
+            "Type": "Continuous",
+            "State": "Disabled"
+          }
+        },
+        {
+          "nodeId": "1008:4839",
+          "componentKey": "0b379bd74773df91bc92814d8f14ab9aab8c60d2",
+          "properties": {
+            "Type": "Step",
+            "State": "Default"
+          }
+        },
+        {
+          "nodeId": "1832:28",
+          "componentKey": "e3c71069ec75c7568d9bb78544fd7e3d3a768e4a",
+          "properties": {
+            "Type": "Step",
+            "State": "Disabled"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

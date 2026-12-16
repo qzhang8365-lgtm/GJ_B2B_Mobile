@@ -19,7 +19,7 @@
     .lab>div{width:100%}
     @media(max-width:960px){.grid2{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261020-src1"></script>
+  <script src="../phone-stage.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -28,6 +28,10 @@
     <h1>卡片 Card</h1>
     <p>承载一组相关信息的白色容器，由标题、副标题和内容区组成。</p>
   </header>
+  <article class="docs-sheet" style="margin-bottom:24px"><section class="docs-section">
+    <header class="docs-section-head"><div><h2>独立分组与相邻卡片</h2><p>一级卡片之间只留一次 12 的设计间距。持有记录使用二级卡片，普通字段直接放入信息列表。</p></div></header>
+    <div data-component="card" id="case-stage" style="margin-top:16px"></div>
+  </section></article>
 
   <article class="docs-sheet">
     <section class="docs-section" id="card-structure">
@@ -117,5 +121,5 @@
   ['pR','pI','pS','pB'].forEach(k=>$(k).addEventListener('change',render));render();
 })();
 </script>
-</body>
+<script src="../../assets/scripts/gj-m-markup.js?v=20261216-mobile"></script><script src="../../assets/scripts/gj-m-templates.js?v=20261216-mobile"></script><script src="../component-cases.js?v=20261216-mobile"></script></body>
 </html>

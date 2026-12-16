@@ -17,7 +17,529 @@
       "usage": "1043:47"
     },
     "extractedAt": "2026-10-14",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "58:5100",
+    "keyRegisteredAt": "2026-12-10",
+    "components": {
+      "Dialog_item/Header": {
+        "nodeId": "161:4104",
+        "name": "Dialog_item/Header",
+        "componentSetKey": "9ca234f0eb5222c253d515cd2be75c940770e063",
+        "defaultVariantId": "161:4105",
+        "variants": [
+          {
+            "nodeId": "161:4105",
+            "name": "Icon=False, Title=True, Message=True, Status=Default",
+            "componentKey": "fb5cfdd1d42c73d4fd1d31a68a4ee6455f294a63",
+            "properties": {
+              "Icon": "False",
+              "Title": "True",
+              "Message": "True",
+              "Status": "Default"
+            }
+          },
+          {
+            "nodeId": "161:4130",
+            "name": "Icon=True, Title=True, Message=True, Status=Default",
+            "componentKey": "c8385b2f489e2a7b75dc7737330d0d71eab2ac61",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "True",
+              "Status": "Default"
+            }
+          },
+          {
+            "nodeId": "161:4140",
+            "name": "Icon=True, Title=False, Message=True, Status=Default",
+            "componentKey": "46a32b260ec3209d199e6e970357f12020fee22f",
+            "properties": {
+              "Icon": "True",
+              "Title": "False",
+              "Message": "True",
+              "Status": "Default"
+            }
+          },
+          {
+            "nodeId": "161:4175",
+            "name": "Icon=True, Title=True, Message=False, Status=Default",
+            "componentKey": "b4c4992b4d8586a30081e9bd89b82b4e70c03abd",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "False",
+              "Status": "Default"
+            }
+          },
+          {
+            "nodeId": "1839:91",
+            "name": "Icon=True, Title=True, Message=True, Status=Success",
+            "componentKey": "2bba78d37bf1c9530a3c13d70c2100a4027eeff2",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "True",
+              "Status": "Success"
+            }
+          },
+          {
+            "nodeId": "1839:97",
+            "name": "Icon=True, Title=False, Message=True, Status=Success",
+            "componentKey": "4f79b96a0588a134191e834a58c18cfbeb5698fc",
+            "properties": {
+              "Icon": "True",
+              "Title": "False",
+              "Message": "True",
+              "Status": "Success"
+            }
+          },
+          {
+            "nodeId": "1839:102",
+            "name": "Icon=True, Title=True, Message=False, Status=Success",
+            "componentKey": "1be696022c5f9863420cc6fbbdcf99731f6d704b",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "False",
+              "Status": "Success"
+            }
+          },
+          {
+            "nodeId": "1839:107",
+            "name": "Icon=True, Title=True, Message=True, Status=Error",
+            "componentKey": "55acb9b63cd126db5ce5e7b4329703247f82fc53",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "True",
+              "Status": "Error"
+            }
+          },
+          {
+            "nodeId": "1839:116",
+            "name": "Icon=True, Title=False, Message=True, Status=Error",
+            "componentKey": "9edfe89c227b3a7844901b2f97b8835ec7138514",
+            "properties": {
+              "Icon": "True",
+              "Title": "False",
+              "Message": "True",
+              "Status": "Error"
+            }
+          },
+          {
+            "nodeId": "1839:124",
+            "name": "Icon=True, Title=True, Message=False, Status=Error",
+            "componentKey": "e78bdaf7b5237e85fc14de5e560f82f947e37d98",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "False",
+              "Status": "Error"
+            }
+          },
+          {
+            "nodeId": "1839:132",
+            "name": "Icon=True, Title=True, Message=True, Status=Warning",
+            "componentKey": "7b54c644dbfef5d7aabfc6302070168e6b9fc8f5",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "True",
+              "Status": "Warning"
+            }
+          },
+          {
+            "nodeId": "1839:140",
+            "name": "Icon=True, Title=False, Message=True, Status=Warning",
+            "componentKey": "1d766dec512486b5b66a91e145f236e01b500bee",
+            "properties": {
+              "Icon": "True",
+              "Title": "False",
+              "Message": "True",
+              "Status": "Warning"
+            }
+          },
+          {
+            "nodeId": "1839:147",
+            "name": "Icon=True, Title=True, Message=False, Status=Warning",
+            "componentKey": "fe0d0a6d0b22f3190ba1dd0faaa2d9ae73443f63",
+            "properties": {
+              "Icon": "True",
+              "Title": "True",
+              "Message": "False",
+              "Status": "Warning"
+            }
+          }
+        ],
+        "defaultInstanceSwaps": [
+          {
+            "property": "Icon#1037:78",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6973",
+              "name": "icf_system_check-circle-fill",
+              "componentKey": "ef018628cbd36df4c94b22eb6d4f35497722f244",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "3107:2163",
+              "name": "icf_system_check-circle-fill",
+              "componentKey": "97494f40f9de03f7764af54b6486dbfb3e8fec76",
+              "matchedBy": "General manifest 图标名精确匹配"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_close-circle-fill",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6979",
+              "name": "icf_system_close-circle-fill",
+              "componentKey": "3c8712e0ce8068034885d031005c144c7569cc32",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2943:2511",
+              "name": "icf_system_close-circle-fill",
+              "componentKey": "83a16fe32db2889c40da48f63e7905049a41927d",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "1839:107",
+              "1839:116",
+              "1839:124"
+            ]
+          },
+          {
+            "layer": "icf_system_warning-fill",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6895",
+              "name": "icf_system_warning-fill",
+              "componentKey": "429d16955efa16374250b3626f8281dc356e5211",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "3107:2146",
+              "name": "icf_system_warning-fill",
+              "componentKey": "776ac69ea276a7b1473c8cbb3972fe5e9b5030c7",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "1839:132",
+              "1839:140",
+              "1839:147"
+            ]
+          }
+        ]
+      },
+      "Dialog_center": {
+        "nodeId": "161:4250",
+        "name": "Dialog_center",
+        "componentSetKey": "bf00889667eddf4727d49f4a9dfb58f451130011",
+        "defaultVariantId": "161:4213",
+        "variants": [
+          {
+            "nodeId": "161:4213",
+            "name": "Buttons=1",
+            "componentKey": "cd40faeb518ada93bfc725e4734c9ba77a701e03",
+            "properties": {
+              "Buttons": "1"
+            }
+          },
+          {
+            "nodeId": "1822:16351",
+            "name": "Buttons=2",
+            "componentKey": "20cbe2a6f373b33b7abfb466181bed25a5c5a6a5",
+            "properties": {
+              "Buttons": "2"
+            }
+          }
+        ]
+      },
+      "Dialog_item/Panel_bar": {
+        "nodeId": "313:8560",
+        "name": "Dialog_item/Panel_bar",
+        "componentKey": "e3fc7ebac83f7310b10905d5e26ba0baf3356cef"
+      },
+      "Dialog_item/Panel_header": {
+        "nodeId": "58:4611",
+        "name": "Dialog_item/Panel_header",
+        "componentSetKey": "8bb84972e152993547f358a86bb4b38b02d6ea91",
+        "defaultVariantId": "58:4612",
+        "variants": [
+          {
+            "nodeId": "58:4612",
+            "name": "Title=true, Line=false, Align=center, Subtitle=false, save=false",
+            "componentKey": "f8db782039f7f1daedb2f5b8cb6f1d67d720f71b",
+            "properties": {
+              "Title": "true",
+              "Line": "false",
+              "Align": "center",
+              "Subtitle": "false",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "145:96",
+            "name": "Title=true, Line=true, Align=center, Subtitle=false, save=false",
+            "componentKey": "35babee8554e943027f41d4be3448d7d893c5371",
+            "properties": {
+              "Title": "true",
+              "Line": "true",
+              "Align": "center",
+              "Subtitle": "false",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "1891:21161",
+            "name": "Title=true, Line=false, Align=left, Subtitle=false, save=false",
+            "componentKey": "33fa34c400ca80790483c6cad203820cc1d19141",
+            "properties": {
+              "Title": "true",
+              "Line": "false",
+              "Align": "left",
+              "Subtitle": "false",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "1891:21165",
+            "name": "Title=true, Line=true, Align=left, Subtitle=false, save=false",
+            "componentKey": "8c419270317a6f454c1fe39795937091360116a6",
+            "properties": {
+              "Title": "true",
+              "Line": "true",
+              "Align": "left",
+              "Subtitle": "false",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "58:4622",
+            "name": "Title=false, Line=false, Align=center, Subtitle=false, save=false",
+            "componentKey": "8ecf3693b72383e83e07920609a872934ba3ff88",
+            "properties": {
+              "Title": "false",
+              "Line": "false",
+              "Align": "center",
+              "Subtitle": "false",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "145:103",
+            "name": "Title=false, Line=true, Align=center, Subtitle=false, save=false",
+            "componentKey": "f9964442e6232a1356159482db7bcdecf8bd742a",
+            "properties": {
+              "Title": "false",
+              "Line": "true",
+              "Align": "center",
+              "Subtitle": "false",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "1892:21173",
+            "name": "Title=true, Line=false, Align=center, Subtitle=true, save=false",
+            "componentKey": "83758106a13b564a675f75cc28f34044a3595b6e",
+            "properties": {
+              "Title": "true",
+              "Line": "false",
+              "Align": "center",
+              "Subtitle": "true",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "1892:21177",
+            "name": "Title=true, Line=true, Align=center, Subtitle=true, save=false",
+            "componentKey": "efd23153d29aab5cd920b4e8b8602b0acf7ec1c2",
+            "properties": {
+              "Title": "true",
+              "Line": "true",
+              "Align": "center",
+              "Subtitle": "true",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "1892:21181",
+            "name": "Title=true, Line=false, Align=left, Subtitle=true, save=false",
+            "componentKey": "5b6c16906ae4eb34f3fe9dc681b3bed6bca2f41e",
+            "properties": {
+              "Title": "true",
+              "Line": "false",
+              "Align": "left",
+              "Subtitle": "true",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "1892:21185",
+            "name": "Title=true, Line=true, Align=left, Subtitle=true, save=false",
+            "componentKey": "89c6577055d9ace66ea8d69038b728f7661068b0",
+            "properties": {
+              "Title": "true",
+              "Line": "true",
+              "Align": "left",
+              "Subtitle": "true",
+              "save": "false"
+            }
+          },
+          {
+            "nodeId": "1930:24600",
+            "name": "Title=true, Line=false, Align=center, Subtitle=false, save=true",
+            "componentKey": "3a7470a3b2371263796bada564422aef094cb4eb",
+            "properties": {
+              "Title": "true",
+              "Line": "false",
+              "Align": "center",
+              "Subtitle": "false",
+              "save": "true"
+            }
+          },
+          {
+            "nodeId": "1930:24604",
+            "name": "Title=true, Line=true, Align=center, Subtitle=false, save=true",
+            "componentKey": "e92ed006025c1eb214428bc21c324fe6e7991c69",
+            "properties": {
+              "Title": "true",
+              "Line": "true",
+              "Align": "center",
+              "Subtitle": "false",
+              "save": "true"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "icf_system_close-md",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6884",
+              "name": "icf_system_close-md",
+              "componentKey": "defa0aadf58ef0cf13876f05379b7a3c7353a78d",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:16",
+              "name": "icf_system_close-md",
+              "componentKey": "e7b57cf80218997f0a2f88f4048938a4eaa3da04",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "58:4612",
+              "145:96",
+              "1891:21161",
+              "1891:21165",
+              "58:4622",
+              "145:103",
+              "1892:21173",
+              "1892:21177",
+              "1892:21181",
+              "1892:21185"
+            ]
+          }
+        ]
+      },
+      "Dialog_bottom": {
+        "nodeId": "1037:12071",
+        "name": "Dialog_bottom",
+        "componentSetKey": "ba01ec8dc685a3a15ce67e7ffc7c1b56ff568a39",
+        "defaultVariantId": "313:8664",
+        "variants": [
+          {
+            "nodeId": "313:8664",
+            "name": "Title=False",
+            "componentKey": "fb2efd1aff399e422a4c4ac6a6b905e08545cd8a",
+            "properties": {
+              "Title": "False"
+            }
+          },
+          {
+            "nodeId": "1037:12072",
+            "name": "Title=True",
+            "componentKey": "549f16a86bb378abc95edc1e98758a1815d40bb6",
+            "properties": {
+              "Title": "True"
+            }
+          }
+        ]
+      },
+      "Modal_buttonset": {
+        "nodeId": "161:4011",
+        "name": "Modal_buttonset",
+        "componentSetKey": "6f2cbbd02a33ab4950be7b19e6a6a3cb5a23bac9",
+        "pageNodeId": "11:1610",
+        "defaultVariantId": "161:4010",
+        "variants": [
+          {
+            "nodeId": "161:4010",
+            "name": "button count=2buttons, align=horizontal, button style=Default",
+            "componentKey": "02a4c3871846fd926368710b44c108afca814712",
+            "properties": {
+              "button count": "2buttons",
+              "align": "horizontal",
+              "button style": "Default"
+            }
+          },
+          {
+            "nodeId": "161:4059",
+            "name": "button count=2buttons, align=horizontal, button style=blocks",
+            "componentKey": "0a555c80daf83622c9a1c14d418764994e3a86a7",
+            "properties": {
+              "button count": "2buttons",
+              "align": "horizontal",
+              "button style": "blocks"
+            }
+          },
+          {
+            "nodeId": "161:4066",
+            "name": "button count=1button, align=horizontal, button style=blocks",
+            "componentKey": "1e16626e2e8a920d99a706b930df5d26dda1500b",
+            "properties": {
+              "button count": "1button",
+              "align": "horizontal",
+              "button style": "blocks"
+            }
+          },
+          {
+            "nodeId": "161:4012",
+            "name": "button count=1button, align=horizontal, button style=Default",
+            "componentKey": "33f37fc6c98d7bb1f25bccab4baa9a86aefb4da9",
+            "properties": {
+              "button count": "1button",
+              "align": "horizontal",
+              "button style": "Default"
+            }
+          },
+          {
+            "nodeId": "994:3280",
+            "name": "button count=2buttons, align=vertical, button style=Default",
+            "componentKey": "e50bbb658b669af049c6565ad0ac4c50191f985c",
+            "properties": {
+              "button count": "2buttons",
+              "align": "vertical",
+              "button style": "Default"
+            }
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1043:47",
+        "name": "Dialog 组件说明",
+        "type": "FRAME"
+      }
+    ]
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -35,7 +557,7 @@
   "bottom": {
     "panel": "Background/Container，顶部圆角 16，贴底，最高 90%，底部留安全区",
     "bar": "无标题时：高 20，32×4 圆角 2 Border/secondary；正文上间距 10、左右 16",
-    "header": "Title/Line/Align(center|left)/Subtitle；单行52、双行74；padding10/12；主行32；主标题P2 16/24、副标题P3 14/22 Text/Tiatery；关闭在主行右侧",
+    "header": "Title/Line/Align(center|left)/Subtitle；单行52、双行74；padding10/12；主行32；主标题H4-CN-S 16/24 600（H5）、副标题P3 14/22 Text/Tiatery；关闭在主行右侧",
     "body": "有标题时上下 8、左右 16；内容超长只滚动正文",
     "footer": "取消（Tertiary）+ 确认（Primary），内边距 16，间距 12"
   }

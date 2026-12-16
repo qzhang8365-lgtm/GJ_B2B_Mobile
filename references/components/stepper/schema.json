@@ -12,7 +12,146 @@
       "usage": "1076:8"
     },
     "extractedAt": "2026-10-12",
-    "readOnly": true
+    "readOnly": true,
+    "keyRegistrationExcluded": {
+      "1076:8": "组件说明页（FRAME），非母版"
+    },
+    "keyRegisteredAt": "2026-11-09"
+  },
+  "variantSets": {
+    "stepper": {
+      "nodeId": "158:2968",
+      "componentSetKey": "f5cb3af6e339aa19e1318008ef0c885a871aead6",
+      "defaultVariantId": "158:2969",
+      "variants": [
+        {
+          "nodeId": "158:2969",
+          "componentKey": "b010c5a70c3b826d388e69fc22a75bae25f15732",
+          "properties": {
+            "State": "default",
+            "Style": "default",
+            "Boundary": "none"
+          }
+        },
+        {
+          "nodeId": "1619:12575",
+          "componentKey": "1c24a001b0eb932f0823433cd034bda9aa7e7a15",
+          "properties": {
+            "State": "default",
+            "Style": "stroke",
+            "Boundary": "none"
+          }
+        },
+        {
+          "nodeId": "1074:907",
+          "componentKey": "7ed67a158beb0c59c887954a4e00513132e4ace5",
+          "properties": {
+            "State": "limited",
+            "Style": "default",
+            "Boundary": "max"
+          }
+        },
+        {
+          "nodeId": "1619:12582",
+          "componentKey": "7bb637a5fc777b31809070fd789cb452ac9adb50",
+          "properties": {
+            "State": "limited",
+            "Style": "stroke",
+            "Boundary": "max"
+          }
+        },
+        {
+          "nodeId": "158:2976",
+          "componentKey": "ca1f4da9da4b899487ee5321627253d956a0207a",
+          "properties": {
+            "State": "disabled",
+            "Style": "default",
+            "Boundary": "none"
+          }
+        },
+        {
+          "nodeId": "1619:12591",
+          "componentKey": "6d39d102c0ed436b06e1c394fd5bbb0fae3db5b8",
+          "properties": {
+            "State": "disabled",
+            "Style": "stroke",
+            "Boundary": "none"
+          }
+        },
+        {
+          "nodeId": "1768:40",
+          "componentKey": "87000bfb84e0150d188ef6dd740f53791276c889",
+          "properties": {
+            "State": "limited",
+            "Style": "default",
+            "Boundary": "min"
+          }
+        },
+        {
+          "nodeId": "1768:49",
+          "componentKey": "e7e97622865d3a9ce43df188db24ac9dcf9b86f4",
+          "properties": {
+            "State": "error",
+            "Style": "default",
+            "Boundary": "min"
+          }
+        },
+        {
+          "nodeId": "1768:58",
+          "componentKey": "3d5135c11f6b084e8d4f23e8f0a0d7b1baa0a944",
+          "properties": {
+            "State": "error",
+            "Style": "default",
+            "Boundary": "max"
+          }
+        },
+        {
+          "nodeId": "1768:67",
+          "componentKey": "082dc306954972957329bf6357d7bf43b89c8de9",
+          "properties": {
+            "State": "active",
+            "Style": "default",
+            "Boundary": "none"
+          }
+        },
+        {
+          "nodeId": "1768:74",
+          "componentKey": "49eadf71238b648efa97ea3b64b0380253cdd42e",
+          "properties": {
+            "State": "limited",
+            "Style": "stroke",
+            "Boundary": "min"
+          }
+        },
+        {
+          "nodeId": "1768:83",
+          "componentKey": "70549e054fcade3f818590e14379e5949f1def7b",
+          "properties": {
+            "State": "error",
+            "Style": "stroke",
+            "Boundary": "min"
+          }
+        },
+        {
+          "nodeId": "1768:92",
+          "componentKey": "0ef69506954220e90b24a899032d6b3143e4c493",
+          "properties": {
+            "State": "error",
+            "Style": "stroke",
+            "Boundary": "max"
+          }
+        },
+        {
+          "nodeId": "1768:101",
+          "componentKey": "1548610d186e3b17f10407d6a5cd44dd82baceb7",
+          "properties": {
+            "State": "active",
+            "Style": "stroke",
+            "Boundary": "none"
+          }
+        }
+      ]
+    }
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",

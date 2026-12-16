@@ -1,0 +1,17 @@
+{
+  "$schema": "gj-design-skill/mobile-component-schema/v1",
+  "id": "keyboard",
+  "name": "键盘 Keyboard",
+  "source": {
+    "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+    "page": "313:4600",
+    "readOnly": true,
+    "components": {
+      "iosPinyin": {
+        "nodeId": "313:8541",
+        "name": "IOS_拼音-全键盘",
+        "componentKey": "711b8278332f6ab3505a1b1bb4c66d3c2fe6b337"
+      }
+    }
+  }
+}

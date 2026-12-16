@@ -13,17 +13,688 @@
       "yGroup": "1892:21688 chart_item/y_axis_group（横向网格：6 条线间距 32、Y 标签宽 28、X 标签距网格 8）",
       "xGroup": "1892:21687 chart_item/x_axis_group（纵向网格：类目在左距 12、竖线首条实线）",
       "reference": "178:3445 1.Chart / Multi-series Line",
-      "legend": "1892:21392 Chart_item/Legend（Style=line|dot|stack|dotline）",
-      "legendData": "1892:21428 Chart_item（图例 + 数值，style=dot|stack）",
+      "legend": "1892:21392 chart_item/legend（style 组合以组件登记为准）",
+      "legendData": "1892:21428 chart_item/legend_data（style 组合以组件登记为准）",
       "line": "1892:23047 chart_line（line=1–2 × Style=Default|Fill；line=3–5 仅 Default，2026-10-15 经授权补充）",
-      "indicator": "1892:23082 indicator",
+      "indicator": "2320:1732 chart_item/indicator（Series=Single / Multiple）",
       "legacy": "178:3445–186:8567 等 1.Chart / …（Column、Stacked Column、Donut、Pie、Segmented Progress、Bubble、Radar、Gauge、Single Progress、Progress List），取尺寸参考",
       "pcReference": "国金B端设计skill（PC）preview/chart + references/components/chart/rules.md：类型、结构与规则",
       "dataCard": "1906:23090 chart_item/data_card（Property 1=data_detail_card 单指标 / Variant2 多指标）"
     },
     "extractedAt": "2026-10-15",
     "readOnly": true,
-    "scope": "已上传：坐标轴、图例、折线图、数据指示器；其余类型（曲线、柱状、饼/环、百分比、雷达、仪表、进度、环状进度、词云）参照 PC 端规则 + 移动端旧版组件尺寸构建"
+    "scope": "已上传：坐标轴、图例、折线图、数据指示器；已补齐曲线、横向正负柱、柱状百分比、环状进度、词云的移动端母版；其余类型按各自已登记的组件及规则核对",
+    "pageNodeId": "176:2316",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "1.Chart / Multi-series Line": {
+        "nodeId": "178:3445",
+        "name": "1.Chart / Multi-series Line",
+        "componentKey": "e13fcb0560209713a0d7247aece4b4d920c8fb02",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Area": {
+        "nodeId": "178:3446",
+        "name": "1.Chart / Area",
+        "componentKey": "c390a3e95de2c346e70d1f5c39498b27f9c5a1d1",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Column": {
+        "nodeId": "178:3447",
+        "name": "1.Chart / Column",
+        "componentKey": "359a30207c0a3ae411435f9ad196c208380a4427",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Stacked Column": {
+        "nodeId": "178:3448",
+        "name": "1.Chart / Stacked Column",
+        "componentKey": "e9b5a0e340ed98c3939d485e6de69122fef77d9b",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Donut · Vertical Legend": {
+        "nodeId": "178:4218",
+        "name": "1.Chart / Donut · Vertical Legend",
+        "componentKey": "e87f8dad9b6acd681f646064688f6a6a4a131681",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Pie · Vertical Legend": {
+        "nodeId": "181:301",
+        "name": "1.Chart / Pie · Vertical Legend",
+        "componentKey": "a814f2190784024e4053f613ac63b881902430cd",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Donut · Horizontal Legend": {
+        "nodeId": "178:4219",
+        "name": "1.Chart / Donut · Horizontal Legend",
+        "componentKey": "a711da8a4d587c93e11b2b15a6e187c3bc67ea05",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Pie · Horizontal Legend": {
+        "nodeId": "181:189",
+        "name": "1.Chart / Pie · Horizontal Legend",
+        "componentKey": "beecd2d0d1892b098b4c7ef20eaaa74037ad3ab2",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Segmented Progress": {
+        "nodeId": "179:508",
+        "name": "1.Chart / Segmented Progress",
+        "componentKey": "cf1d358237b2637084b871c8553fdb7e5bbc4c40",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。",
+        "fixedIconBindings": [
+          {
+            "layer": "icf_Arrow_trending-up",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:20",
+              "name": "icf_Arrow_trending-up",
+              "componentKey": "742597b2c06ba08bb5a6a49a86550fe83a289caa",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2463:1793",
+              "name": "icf_Arrow_trending-up",
+              "componentKey": "7828be32af194ed227dd26bd6fa8cf3673f08a2e",
+              "matchedBy": "General manifest 图标名精确匹配"
+            }
+          }
+        ]
+      },
+      "1.Chart / Bubble": {
+        "nodeId": "184:7786",
+        "name": "1.Chart / Bubble",
+        "componentKey": "6fc7bf1c6f6e23a090046ca476f49bbc264fd5bc",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Radar": {
+        "nodeId": "186:8567",
+        "name": "1.Chart / Radar",
+        "componentKey": "a5d34b2e00fadcc15ef929a45290374754ee3709",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Diverging Bubble": {
+        "nodeId": "184:8034",
+        "name": "1.Chart / Diverging Bubble",
+        "componentKey": "0b9534f89f77cb69c4a8e65b949e766a1ad4ccc5",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Gauge": {
+        "nodeId": "186:8270",
+        "name": "1.Chart / Gauge",
+        "componentKey": "5ecb1cdf2402603a7f05e3b2c5779a1674ccda73",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "chart_item/y_axis": {
+        "nodeId": "186:8570",
+        "name": "chart_item/y_axis",
+        "componentSetKey": "74737fd0b1fe8067e037086fb9b0565dfc45fc9a",
+        "defaultVariantId": "186:8589",
+        "variants": [
+          {
+            "nodeId": "186:8589",
+            "name": "Style=dash",
+            "componentKey": "ee695936428db1cb0e4492554cdde21b1fd0e9ba",
+            "properties": {
+              "Style": "dash"
+            }
+          },
+          {
+            "nodeId": "186:8593",
+            "name": "Style=solid",
+            "componentKey": "e12c8e40baf1306197f9a5552e160defcd72874c",
+            "properties": {
+              "Style": "solid"
+            }
+          }
+        ]
+      },
+      "chart_item/y_axis_group": {
+        "nodeId": "1892:21688",
+        "name": "chart_item/y_axis_group",
+        "componentKey": "6f35b557576e240f2230c00543b12409f7996dfa",
+        "textProperties": {
+          "单位#2333:6": "单位"
+        }
+      },
+      "chart_item/x_axis": {
+        "nodeId": "186:8607",
+        "name": "chart_item/x_axis",
+        "componentSetKey": "e72f1a6b09a267b23676330a90bcea0824147c3b",
+        "defaultVariantId": "186:8608",
+        "variants": [
+          {
+            "nodeId": "186:8608",
+            "name": "Style=dash",
+            "componentKey": "92aa09e5253e2afa5b8a23952b401e848c1a03d9",
+            "properties": {
+              "Style": "dash"
+            }
+          },
+          {
+            "nodeId": "186:8612",
+            "name": "Style=solid",
+            "componentKey": "21a40ac8fdb64ab5256ee7c4f4bfe757701a28d3",
+            "properties": {
+              "Style": "solid"
+            }
+          }
+        ]
+      },
+      "chart_item/x_axis_group": {
+        "nodeId": "1892:21687",
+        "name": "chart_item/x_axis_group",
+        "componentKey": "496c6a073d22690bbf2bdf52589a4a0f1735e93c",
+        "textProperties": {
+          "类目 1#2333:0": "TEXT",
+          "类目 2#2333:1": "TEXT",
+          "类目 3#2333:2": "TEXT",
+          "类目 4#2333:3": "TEXT",
+          "类目 5#2333:4": "TEXT",
+          "类目 6#2333:5": "TEXT"
+        }
+      },
+      "1.Chart / Single Progress": {
+        "nodeId": "201:2832",
+        "name": "1.Chart / Single Progress",
+        "componentKey": "71fdd1d301553b9e7b4b67bde03e22436c4edde5",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "1.Chart / Progress List": {
+        "nodeId": "201:2873",
+        "name": "1.Chart / Progress List",
+        "componentKey": "4d34844917f14910d86c23c464dc99bc3420d504",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。",
+        "fixedIconBindings": [
+          {
+            "layer": "icf_Arrow_trending-up",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:20",
+              "name": "icf_Arrow_trending-up",
+              "componentKey": "742597b2c06ba08bb5a6a49a86550fe83a289caa",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2463:1793",
+              "name": "icf_Arrow_trending-up",
+              "componentKey": "7828be32af194ed227dd26bd6fa8cf3673f08a2e",
+              "matchedBy": "General manifest 图标名精确匹配"
+            }
+          }
+        ]
+      },
+      "2.Chart Item / Progress": {
+        "nodeId": "818:416",
+        "name": "2.Chart Item / Progress",
+        "componentSetKey": "961d2c873d6486800f0666181ca6b4d4afb93872",
+        "defaultVariantId": "818:412",
+        "variants": [
+          {
+            "nodeId": "818:412",
+            "name": "default=default, style=bar",
+            "componentKey": "8113a68ac9c3d17290eb3ccceed78f864dde4c19",
+            "properties": {
+              "default": "default",
+              "style": "bar"
+            }
+          },
+          {
+            "nodeId": "818:423",
+            "name": "default=with_metric, style=bar",
+            "componentKey": "bd54f38bf8277c0257834d420f51f28083151175",
+            "properties": {
+              "default": "with_metric",
+              "style": "bar"
+            }
+          },
+          {
+            "nodeId": "818:460",
+            "name": "default=default3, style=column",
+            "componentKey": "19129989946070a2e6a92d82e4890173ba67624c",
+            "properties": {
+              "default": "default3",
+              "style": "column"
+            }
+          },
+          {
+            "nodeId": "818:471",
+            "name": "default=default4, style=column",
+            "componentKey": "820689707781263bb22d56a3286274a488352376",
+            "properties": {
+              "default": "default4",
+              "style": "column"
+            }
+          }
+        ],
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。",
+        "fixedIconBindings": [
+          {
+            "layer": "icf_Arrow_trending-up",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "21:20",
+              "name": "icf_Arrow_trending-up",
+              "componentKey": "742597b2c06ba08bb5a6a49a86550fe83a289caa",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2463:1793",
+              "name": "icf_Arrow_trending-up",
+              "componentKey": "7828be32af194ed227dd26bd6fa8cf3673f08a2e",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "818:460"
+            ]
+          }
+        ]
+      },
+      "1.Chart /stock_market": {
+        "nodeId": "1127:9590",
+        "name": "1.Chart /stock_market",
+        "componentKey": "fa3e8cd181dd55391ed3a8f1b1236ec9855ab2a0",
+        "note": "Figma 页内历史图表母版，按现存 Key 登记。网页变体适用范围以图表 mapping 和规则为准。"
+      },
+      "chart_item/cross_cursor": {
+        "nodeId": "1127:9732",
+        "name": "chart_item/cross_cursor",
+        "componentKey": "a6305fd6306ecdeab0e27104a68c55cefe864329"
+      },
+      "chart_item/legend": {
+        "nodeId": "1892:21392",
+        "name": "chart_item/legend",
+        "componentSetKey": "20e3a9d57fb15fefd7c312726f0d1e50fe88aeb0",
+        "defaultVariantId": "1892:21373",
+        "variants": [
+          {
+            "nodeId": "1892:21373",
+            "name": "Style=line",
+            "componentKey": "4b706ca912daa9bf30770a31710774c153ec9a8b",
+            "properties": {
+              "Style": "line"
+            }
+          },
+          {
+            "nodeId": "1892:21388",
+            "name": "Style=dot",
+            "componentKey": "102906afa39e6cc7987f31754056f0a0bb5db4c9",
+            "properties": {
+              "Style": "dot"
+            }
+          },
+          {
+            "nodeId": "1892:21387",
+            "name": "Style=stack",
+            "componentKey": "5fce5ae25617aaafcf8c634bf0489d810a499e9e",
+            "properties": {
+              "Style": "stack"
+            }
+          },
+          {
+            "nodeId": "1892:21391",
+            "name": "Style=dotline",
+            "componentKey": "a1d42e35c5736acb969941fedad7cbb99411b9a5",
+            "properties": {
+              "Style": "dotline"
+            }
+          }
+        ]
+      },
+      "chart_item/legend_data": {
+        "nodeId": "1892:21428",
+        "name": "chart_item/legend_data",
+        "componentSetKey": "bc27e44440e454966d46d3e32478549a180893ab",
+        "defaultVariantId": "1892:21426",
+        "variants": [
+          {
+            "nodeId": "1892:21426",
+            "name": "Style=stack",
+            "componentKey": "8e63e500736cee8d5beff4d9db7c2ecf7cd122ae",
+            "properties": {
+              "Style": "stack"
+            }
+          },
+          {
+            "nodeId": "1892:21427",
+            "name": "Style=dot",
+            "componentKey": "82352d7203e69ac0ce826db944c4675d0efbebc3",
+            "properties": {
+              "Style": "dot"
+            }
+          }
+        ]
+      },
+      "chart_line": {
+        "nodeId": "1892:23047",
+        "name": "chart_line",
+        "componentSetKey": "ca3d315b73f8af9bd24bcfe59349424d03a6f15c",
+        "defaultVariantId": "1892:23046",
+        "variants": [
+          {
+            "nodeId": "1892:23046",
+            "name": "Lines=1, Style=Default",
+            "componentKey": "0688ea6fd1a5169e35894c7d528db6535ddccbfb",
+            "properties": {
+              "Lines": "1",
+              "Style": "Default"
+            }
+          },
+          {
+            "nodeId": "1892:23068",
+            "name": "Lines=1, Style=Fill",
+            "componentKey": "e0bb5a0bb4748dd3984bdb69467ec1d95a3a496e",
+            "properties": {
+              "Lines": "1",
+              "Style": "Fill"
+            }
+          },
+          {
+            "nodeId": "1892:23057",
+            "name": "Lines=2, Style=Default",
+            "componentKey": "5968711bb55fed78d9b34780dd490022f89521f3",
+            "properties": {
+              "Lines": "2",
+              "Style": "Default"
+            }
+          },
+          {
+            "nodeId": "1892:23073",
+            "name": "Lines=2, Style=Fill",
+            "componentKey": "be6c2086c25511918c1385b0f3a8df47f73fff77",
+            "properties": {
+              "Lines": "2",
+              "Style": "Fill"
+            }
+          },
+          {
+            "nodeId": "1907:7",
+            "name": "Lines=3, Style=Default",
+            "componentKey": "7be39c72a5e4e2bf27834e1c2fda82c57016ac51",
+            "properties": {
+              "Lines": "3",
+              "Style": "Default"
+            }
+          },
+          {
+            "nodeId": "1907:20",
+            "name": "Lines=4, Style=Default",
+            "componentKey": "2063449b779715f57117325dfba19c95b0614ecb",
+            "properties": {
+              "Lines": "4",
+              "Style": "Default"
+            }
+          },
+          {
+            "nodeId": "1907:36",
+            "name": "Lines=5, Style=Default",
+            "componentKey": "69abf1ce6285452bcbcf03ad4216b0cfcbadc4d8",
+            "properties": {
+              "Lines": "5",
+              "Style": "Default"
+            }
+          }
+        ]
+      },
+      "chart_curve": {
+        "nodeId": "2323:1170",
+        "name": "chart_curve",
+        "componentSetKey": "fdf05585dbf146ce4778d154d980a1de51fe4746",
+        "defaultVariantId": "2323:1114",
+        "variants": [
+          {
+            "nodeId": "2323:1114",
+            "componentKey": "6d1101fe6dd1124a35efda001c6f46a5b9194782",
+            "properties": {
+              "Series": "1",
+              "Style": "Default"
+            },
+            "textProperties": {
+              "系列 1#2337:0": "本期"
+            },
+            "axisInstanceNodeId": "2329:1113"
+          },
+          {
+            "nodeId": "2323:1140",
+            "componentKey": "7dada089dbc672614b1e6edfe42976a4a8b7d1d5",
+            "properties": {
+              "Series": "2",
+              "Style": "Default"
+            },
+            "textProperties": {
+              "系列 1#2337:0": "本期",
+              "系列 2#2337:5": "对比系列"
+            },
+            "axisInstanceNodeId": "2329:1147"
+          },
+          {
+            "nodeId": "2337:1251",
+            "componentKey": "227bd6f2287b114d337dde222025cb8afab88390",
+            "properties": {
+              "Series": "1",
+              "Style": "Fill"
+            },
+            "textProperties": {
+              "系列 1#2337:0": "本期"
+            },
+            "axisInstanceNodeId": "2337:1252"
+          },
+          {
+            "nodeId": "2337:1292",
+            "componentKey": "e8eb6696df8289b4c7d0668e16989e0e9fb7ac80",
+            "properties": {
+              "Series": "2",
+              "Style": "Fill"
+            },
+            "textProperties": {
+              "系列 1#2337:0": "本期",
+              "系列 2#2337:5": "对比系列"
+            },
+            "axisInstanceNodeId": "2337:1293"
+          }
+        ]
+      },
+      "chart_diverging_bar": {
+        "nodeId": "2323:1235",
+        "name": "chart_diverging_bar",
+        "componentSetKey": "6fedd650d31dae486e5f8c74e18533be39de83d2",
+        "defaultVariantId": "2323:1171",
+        "variants": [
+          {
+            "nodeId": "2323:1171",
+            "componentKey": "7ff79e8157eb96cb162749b0b95190d6197b2849",
+            "properties": {
+              "Color": "Series"
+            },
+            "textProperties": {
+              "单位#2323:18": "单位：%"
+            },
+            "axisInstanceNodeId": "2329:1181"
+          },
+          {
+            "nodeId": "2323:1203",
+            "componentKey": "6a5b3289c811fd723e6495ec6ff77364eddcafe2",
+            "properties": {
+              "Color": "UpDown"
+            },
+            "textProperties": {
+              "单位#2323:18": "单位：%"
+            },
+            "axisInstanceNodeId": "2329:1224"
+          }
+        ]
+      },
+      "chart_percentage_bar": {
+        "nodeId": "2323:1263",
+        "name": "chart_percentage_bar",
+        "componentSetKey": "7fd7a8f7be3e3d2fe895ded285068a7252fe3318",
+        "defaultVariantId": "2323:1236",
+        "variants": [
+          {
+            "nodeId": "2323:1236",
+            "componentKey": "49b39753c1fae99a960f7e2812712496e5bb8ae8",
+            "properties": {
+              "Height": "8"
+            },
+            "textProperties": {
+              "标题#2323:35": "项目总数",
+              "总量#2323:36": "2,821 项",
+              "图例 1#2323:37": "投行 62%",
+              "图例 2#2323:38": "财富 38%"
+            }
+          },
+          {
+            "nodeId": "2323:1245",
+            "componentKey": "c025515c85f5a5080ed39c9a433274d30c37cb61",
+            "properties": {
+              "Height": "16"
+            },
+            "textProperties": {
+              "标题#2323:35": "项目总数",
+              "总量#2323:36": "2,821 项",
+              "图例 1#2323:37": "投行 33%",
+              "图例 2#2323:38": "财富 20%",
+              "图例 3#2323:39": "总部 22%",
+              "图例 4#2323:40": "鼎兴 5%",
+              "图例 5#2323:41": "机构 20%"
+            }
+          }
+        ]
+      },
+      "chart_ring_progress": {
+        "nodeId": "2323:1286",
+        "name": "chart_ring_progress",
+        "componentSetKey": "d8417f5d48fcc2e2717f7be8bd8d7357d79b857f",
+        "defaultVariantId": "2323:1264",
+        "variants": [
+          {
+            "nodeId": "2323:1264",
+            "componentKey": "86134823c52537defa4552ee95a9e187833dfe29",
+            "properties": {
+              "Items": "1"
+            },
+            "textProperties": {
+              "进度 1#2323:53": "85%",
+              "指标 1#2323:54": "完成度"
+            }
+          },
+          {
+            "nodeId": "2323:1270",
+            "componentKey": "f214ddca189d115f700d57185c9d7eea624b17a9",
+            "properties": {
+              "Items": "3"
+            },
+            "textProperties": {
+              "进度 1#2323:53": "65%",
+              "指标 1#2323:54": "开户",
+              "进度 2#2323:55": "48%",
+              "指标 2#2323:56": "入金",
+              "进度 3#2323:57": "82%",
+              "指标 3#2323:58": "活跃"
+            }
+          }
+        ]
+      },
+      "chart_word_cloud": {
+        "nodeId": "2323:1317",
+        "name": "chart_word_cloud",
+        "componentSetKey": "0aa398ae630d6ef87178bc43404d75e930ebbe5e",
+        "defaultVariantId": "2323:1287",
+        "variants": [
+          {
+            "nodeId": "2323:1287",
+            "componentKey": "616bb95fdf07d4d0bb5adf7c48c2c367287326d5",
+            "properties": {
+              "Words": "5"
+            },
+            "textProperties": {
+              "关键词 1#2323:77": "财富管理",
+              "关键词 2#2323:78": "ETF",
+              "关键词 3#2323:79": "科创板",
+              "关键词 4#2323:80": "降费",
+              "关键词 5#2323:81": "分红"
+            }
+          },
+          {
+            "nodeId": "2323:1298",
+            "componentKey": "15c8305e58baba186de21014f3e3430c4141a11c",
+            "properties": {
+              "Words": "9"
+            },
+            "textProperties": {
+              "关键词 1#2323:77": "财富管理",
+              "关键词 2#2323:78": "ETF",
+              "关键词 3#2323:79": "科创板",
+              "关键词 4#2323:80": "降费",
+              "关键词 5#2323:81": "分红",
+              "关键词 6#2323:82": "港股通",
+              "关键词 7#2323:83": "REITs",
+              "关键词 8#2323:84": "可转债",
+              "关键词 9#2323:85": "北交所"
+            }
+          }
+        ]
+      },
+      "chart_item/indicator": {
+        "nodeId": "2320:1732",
+        "name": "chart_item/indicator",
+        "componentSetKey": "0ff7559c906621c7d93c112cd0fee7788995e47f",
+        "defaultVariantId": "1892:23082",
+        "variants": [
+          {
+            "nodeId": "1892:23082",
+            "componentKey": "a4dc75d1848b02e979c9fdba1f20010adf3458cf",
+            "properties": {
+              "Series": "Multiple"
+            }
+          },
+          {
+            "nodeId": "2320:1726",
+            "componentKey": "eeeea2b20c3ed3d26c79973fb34013dae1a2d1c1",
+            "properties": {
+              "Series": "Single"
+            }
+          }
+        ]
+      },
+      "chart_item/data_card": {
+        "nodeId": "1906:23090",
+        "name": "chart_item/data_card",
+        "componentSetKey": "018d57a87c4d6520d85ea4bbe50fed437362a2a8",
+        "defaultVariantId": "1127:9748",
+        "variants": [
+          {
+            "nodeId": "1127:9748",
+            "name": "Series=single",
+            "componentKey": "a0d66c48a2fe8a49a0aea46a882c03f9e5f9fbf0",
+            "properties": {
+              "Series": "single"
+            }
+          },
+          {
+            "nodeId": "1906:23091",
+            "name": "Series=multiple",
+            "componentKey": "1e25490f22ab3ae346907a3235bfe28dfdf149fc",
+            "properties": {
+              "Series": "multiple"
+            }
+          }
+        ]
+      }
+    },
+    "examples": [
+      {
+        "nodeId": "1089:164",
+        "name": "Chart 图表组件说明",
+        "type": "FRAME"
+      },
+      {
+        "nodeId": "1892:21272",
+        "name": "Card",
+        "type": "INSTANCE"
+      }
+    ]
   },
   "foundation": {
     "file": "assets/styles/gj-b2b-mobile-components.css",
@@ -32,12 +703,12 @@
   "axis": {
     "plot": "绘图区高 --gj-m-chart-h（默认 166），左侧 Y 标签宽 --gj-m-chart-y-w（默认 28），顶部留 9",
     "grid": "1px Border/default；默认虚线 2/2（.gj-m-chart-ytick），.is-solid / .gj-m-chart-axes-solid 实线；数值 0 的基线实线（无 0 时最下方一条）",
-    "yLabel": "P5_CN-R 12/18 Text/Tiatery，右对齐，垂直居中于网格线，距绘图区 8",
-    "xLabel": "P5_CN-R 12/18 Text/Tiatery，居中于刻度，距绘图区 8；首末 .is-start / .is-end 贴边",
+    "yLabel": "P5_CN-R 12/18 Text/Tiatery（X/Y 轴固定 12px、400），右对齐，垂直居中于网格线，距绘图区 8",
+    "xLabel": "P5_CN-R 12/18 Text/Tiatery（X/Y 轴固定 12px、400），居中于刻度，距绘图区 8；首末 .is-start / .is-end 贴边",
     "xTick": ".gj-m-chart-xaxis-tick：刻度线 1 × 8（虚线 / .gj-m-chart-xaxis-solid 实线），标签距底 14",
     "series": "系列图形放 .gj-m-chart-plot（SVG 铺满，viewBox 0 0 100 100 + preserveAspectRatio=none + vector-effect=non-scaling-stroke）",
     "vertical": ".gj-m-chart-axes.gj-m-chart-axes-v：竖向网格 .gj-m-chart-vtick（首条 .is-solid），左侧类目 .gj-m-chart-ycat（右对齐，距 12），下方数值 .gj-m-chart-xaxis",
-    "unit": ".gj-m-chart-unit：坐标轴左上方，与图表左边缘对齐，P5_CN-R 12/18 Text/Tiatery，距首条网格单元 8（单位底到首条网格线 15）；刻度标签只写数字"
+    "unit": ".gj-m-chart-unit：坐标轴左上方，与图表左边缘对齐，P5_CN-R 12/18 Text/Tiatery（X/Y 轴固定 12px、400），距首条网格单元 8（单位底到首条网格线 15）；刻度标签只写数字"
   },
   "a11y": "图表容器 role=img + aria-label 写结论（如“近1月累计收益率走势，最新 5.2%”）；必要时提供数据表",
   "legend": {
@@ -89,7 +760,14 @@
       "posNeg": "0 基线 --zero，正 CH01 / 负 CH02 .is-negative",
       "label": ".gj-m-chart-bar-label H7 12/18"
     },
-    "pie": {"class": ".gj-m-chart-pie(-lg) > svg > path.gj-m-chart-slice", "size": "160–180（默认 160，-lg 180）", "donutInner": "74%", "gap": "2px 容器色描边", "center": "N3 24/36 + 单位 P5", "label": "P3 14/22 Regular 白字，<8% 隐藏"},
+    "pie": {
+      "class": ".gj-m-chart-pie(-lg) > svg > path.gj-m-chart-slice",
+      "size": "160–180（默认 160，-lg 180）",
+      "donutInner": "74%",
+      "gap": "2px 容器色描边",
+      "center": "N3 24/36 + 单位 P5",
+      "label": "P3 14/22 Regular 白字，<8% 隐藏"
+    },
     "percentage": {
       "class": ".gj-m-chart-percent(-lg) > .gj-m-chart-percent-seg",
       "height": "8 / 16",
@@ -117,7 +795,13 @@
       "list": "名称 P3 + 数值 N6 16/24（数字字体），行距 16",
       "single": "大数值 N2 32/48"
     },
-    "progressRing": {"class": ".gj-m-chart-ring > svg + .gj-m-chart-ring-center；多项 .gj-m-chart-rings", "size": 88, "arc": "直径 1/10", "center": "N4 20/30 + 名称 P5 12/18", "multiGap": "24（最大 32）"},
+    "progressRing": {
+      "class": ".gj-m-chart-ring > svg + .gj-m-chart-ring-center；多项 .gj-m-chart-rings",
+      "size": 88,
+      "arc": "直径 1/10",
+      "center": "N4 20/30 + 名称 P5 12/18",
+      "multiGap": "24（最大 32）"
+    },
     "wordCloud": {
       "class": ".gj-m-chart-cloud > .gj-m-chart-cloud-item.is-w1|2|3",
       "weights": "10% 底 12 / 20% 底 14 / 实色底白字 16 Semibold"
@@ -136,5 +820,6 @@
     "mark": "8 圆点 系列色",
     "position": "贴绘图区顶，竖线右侧 8；> 55% 时放左侧",
     "numberFont": "普通 UI 字体 Regular（Figma 为 GJTypeDisplay Medium，按用户规则改）"
-  }
+  },
+  "h5Dual": "两外列 max-content，左右外对齐。中列共用 X 轴及绘图区。轴 12px/18px 400，点 8×8 等比，线 2px。"
 }

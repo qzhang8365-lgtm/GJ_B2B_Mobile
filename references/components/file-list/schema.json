@@ -4,7 +4,209 @@
   "source": {
     "node": "1807:15986（File_list_item）",
     "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
-    "readOnly": true
+    "readOnly": true,
+    "pageNodeId": "1807:16076",
+    "keyRegisteredAt": "2026-11-10",
+    "components": {
+      "File_list_item": {
+        "nodeId": "1807:15986",
+        "name": "File_list_item",
+        "componentSetKey": "6486bb29d1ce8e283c0265c054a2e7d0972d7f7d",
+        "defaultVariantId": "1807:15985",
+        "variants": [
+          {
+            "nodeId": "1807:15985",
+            "name": "Icon=true, FileInfo=true, Actions=true",
+            "componentKey": "8b480f7317ed9abbcbfaf1e58f1bca9b798621a2",
+            "properties": {
+              "Icon": "true",
+              "FileInfo": "true",
+              "Actions": "true"
+            }
+          },
+          {
+            "nodeId": "1807:15987",
+            "name": "Icon=true, FileInfo=false, Actions=true",
+            "componentKey": "8ec22eb98f07e67d7b6c73052a40d5d7a6ceb82c",
+            "properties": {
+              "Icon": "true",
+              "FileInfo": "false",
+              "Actions": "true"
+            }
+          },
+          {
+            "nodeId": "1807:16008",
+            "name": "Icon=true, FileInfo=false, Actions=false",
+            "componentKey": "0295f9c06e07a5587d11b783b0edb0e0db010b65",
+            "properties": {
+              "Icon": "true",
+              "FileInfo": "false",
+              "Actions": "false"
+            }
+          },
+          {
+            "nodeId": "1817:235",
+            "name": "Icon=true, FileInfo=true, Actions=false",
+            "componentKey": "8906155a36da0a70c06e2c836add1e6b3d24a447",
+            "properties": {
+              "Icon": "true",
+              "FileInfo": "true",
+              "Actions": "false"
+            }
+          },
+          {
+            "nodeId": "1817:246",
+            "name": "Icon=false, FileInfo=true, Actions=true",
+            "componentKey": "18d5f73877f94eda0f9ad396de479dd9fd4a1daa",
+            "properties": {
+              "Icon": "false",
+              "FileInfo": "true",
+              "Actions": "true"
+            }
+          },
+          {
+            "nodeId": "1817:257",
+            "name": "Icon=false, FileInfo=true, Actions=false",
+            "componentKey": "5360576b1d6daa4ca53f50f478a36b5da78e6bb1",
+            "properties": {
+              "Icon": "false",
+              "FileInfo": "true",
+              "Actions": "false"
+            }
+          },
+          {
+            "nodeId": "1817:268",
+            "name": "Icon=false, FileInfo=false, Actions=true",
+            "componentKey": "58f1c8d35562831af2f5b1d394db1ef09d3acbf9",
+            "properties": {
+              "Icon": "false",
+              "FileInfo": "false",
+              "Actions": "true"
+            }
+          },
+          {
+            "nodeId": "1817:279",
+            "name": "Icon=false, FileInfo=false, Actions=false",
+            "componentKey": "a6fbfb4ddb64d0406e97761e0fc34d4841196356",
+            "properties": {
+              "Icon": "false",
+              "FileInfo": "false",
+              "Actions": "false"
+            }
+          }
+        ],
+        "fixedIconBindings": [
+          {
+            "layer": "file icon",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "688:610",
+              "name": "file/24px/pdf",
+              "componentKey": "45a2f1e4160af3c1945692b53688718edbf699ef",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "3495:1703",
+              "name": "fileicon/24px-pdf",
+              "componentKey": "b34da8ca096f250deb24f57b60cfe515c7207be5",
+              "matchedBy": "已核对两库母版 Key 和 24×24 画布；3 倍 PNG 有效像素仅 1 处差异"
+            },
+            "variantNodeIds": [
+              "1807:15985",
+              "1807:15987",
+              "1807:16008",
+              "1817:235",
+              "1817:246",
+              "1817:257",
+              "1817:268",
+              "1817:279"
+            ]
+          },
+          {
+            "layer": "delete icon",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6882",
+              "name": "icf_system_eye",
+              "componentKey": "d7fe9b7dd0cac4105060846aef088bf1a596462b",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:48",
+              "name": "icf_system_eye",
+              "componentKey": "5200c235280a12b5c436cdb24ad8b70c84fa702a",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "1807:15985",
+              "1807:15987",
+              "1807:16008",
+              "1817:235",
+              "1817:246",
+              "1817:257",
+              "1817:268",
+              "1817:279"
+            ]
+          },
+          {
+            "layer": "delete icon",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1595:6961",
+              "name": "icf_system_share",
+              "componentKey": "86bbf985b187c97c9249f1880d872e3fe1878434",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:39",
+              "name": "icf_system_share",
+              "componentKey": "e8e1ebd39e3fdd49039e1263d52a1c4dd837a7c1",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "1807:15985",
+              "1807:15987",
+              "1807:16008",
+              "1817:235",
+              "1817:246",
+              "1817:257",
+              "1817:268",
+              "1817:279"
+            ]
+          },
+          {
+            "layer": "delete icon",
+            "boundComponent": {
+              "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+              "nodeId": "1592:11899",
+              "name": "icf_file_download",
+              "componentKey": "caf36a611ef1777c48ef1d4180892c9749d61f6d",
+              "remote": false
+            },
+            "libraryComponent": {
+              "fileKey": "8b01I1e3TzH1IhYlr3tJzd",
+              "nodeId": "2399:108",
+              "name": "icf_file_download",
+              "componentKey": "f22c695ac49497d92039a6bc6dc15ed19e9f8278",
+              "matchedBy": "General manifest 图标名精确匹配"
+            },
+            "variantNodeIds": [
+              "1807:15985",
+              "1807:15987",
+              "1807:16008",
+              "1817:235",
+              "1817:246",
+              "1817:257",
+              "1817:268",
+              "1817:279"
+            ]
+          }
+        ]
+      }
+    }
   },
   "variants": [
     "Icon",

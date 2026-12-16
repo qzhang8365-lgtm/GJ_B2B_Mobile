@@ -1,0 +1,29 @@
+{
+  "$schema": "gj-design-skill/mobile-component-schema/v1",
+  "id": "tooltip",
+  "name": "工具提示 Tooltip",
+  "source": {
+    "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
+    "page": "1936:24759",
+    "readOnly": true,
+    "components": {
+      "tooltip": {
+        "nodeId": "1936:24766",
+        "name": "Tooltip",
+        "componentKey": "991fce937ec8f2e431a26743d5ca5bbdda43c627"
+      }
+    }
+  },
+  "appearance": {
+    "maxTextWidth": 160,
+    "padding": 12,
+    "radius": 8,
+    "arrow": {
+      "width": 12.8187,
+      "height": 5.6302
+    },
+    "typography": "P3_CN-R",
+    "background": "Background/MK_60",
+    "text": "Text/Reversal"
+  }
+}
