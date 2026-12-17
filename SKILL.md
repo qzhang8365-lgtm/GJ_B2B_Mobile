@@ -47,7 +47,7 @@ description: 为国金内部员工使用的 B 端移动端产品生成或检查�
 
 ## 页面生成流程
 
-新建或授权改造先识别业务来源、画幅、筛选范围和信息层级。涉及金融数据先读 `references/tokens/numeric-font-usage.md` 和 `references/components/metric/rules.md`。选组件后核对组合并实际渲染，按生成验收中的场景回归检查。
+新建或授权改造先识别业务来源、画幅、筛选范围和信息层级。涉及指标列表时按 PR-024 统一同类记录的列宽，分别对齐数值、名称与附属行，并按规定顺序处理长值。涉及指标或金融数据先读 `references/tokens/numeric-font-usage.md` 和 `references/components/metric/rules.md`。选组件后核对组合并实际渲染，按生成验收中的场景回归检查。
 
 按顺序执行；每一步只读该步需要的资料。全部资料的用途与读取顺序见 `references/library-index.json`。
 

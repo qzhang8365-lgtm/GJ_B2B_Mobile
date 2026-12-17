@@ -22,7 +22,7 @@
     "灰色背景指标（1871:20192）": ".gj-m-metric-tile.gj-m-metric-tile-gray，放在 .gj-m-metric-card 内"
   },
   "valueMap": {
-    "stat": "{\"value\": \"默认 N4_NUM-S 20/30（2026-12-16 核对 Metric_Stat 为 N4）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同组一致；单位 P5_CN-R Text/Primary，间距 4\", \"label\": \"P5_CN-R Text/Secondary；信息图标 icf_system_info 16（Text/Tiatery，热区 44）\", \"tone\": {\"rise\": \"Feedback/error&rise\", \"decline\": \"Feedback/success&decline\", \"empty\": \"「--」Text/Tiatery\"}, \"align\": \"居中（默认）/ .gj-m-metric-left\", \"labelTop\": \"标签写在数值前\"}",
+    "stat": "{\"value\": \"默认 N4_NUM-S 20/30（2026-12-16 核对 Metric_Stat 为 N4）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同级指标字号、字重一致；单位 P5_CN-R Text/Primary，间距 4\", \"label\": \"P5_CN-R Text/Secondary；信息图标 icf_system_info 16（Text/Tiatery，热区 44）\", \"tone\": {\"rise\": \"Feedback/error&rise\", \"decline\": \"Feedback/success&decline\", \"empty\": \"「--」Text/Tiatery\"}, \"align\": \"居中（默认）/ .gj-m-metric-left\", \"labelTop\": \"标签写在数值前\"}",
     "grid": "{\"columns\": \"4（默认）/ .gj-m-metric-grid-3\", \"left\": \".gj-m-metric-grid-left（无内边距）\", \"columnGap\": 8}",
     "card": "{\"padding\": 16, \"radius\": \"Radius-LG 12\", \"gap\": 16, \"title\": \"H4-CN-S Text/Primary\", \"desc\": \"P3_CN-R Text/Tiatery，与标题间距 4\"}",
     "trend": "{\"icon\": \"上涨 icf_Arrow_arrow-up-large（Line F087），下跌 icf_Arrow_arrow-down-large（Line F0B9）；持平 icf_Arrow_flat；16\", \"text\": \"H7-CN-S 12/18\", \"flat\": \"文字和横线 Text/Tiatery\"}",
@@ -81,7 +81,7 @@
     "PR-015": "缺失日期或数值显示 --，缺失涨跌中性，零值保留 0。无基准不造对比。无权限按业务隐藏或禁用，不适用按口径处理。无图表数据、筛选无结果在受影响区域展示空态。",
     "PR-019": "独立金融数字和产品代码优先 GJTypeDisplay。普通日期、时间及叙述内数量跟随系统正文，日期默认常规字重。组件已规定时优先遵循。",
     "PR-021": "页面、卡片、分组、记录逐级区分。总览核心数字最突出，主要指标次之，基准等对比数字至少低一级。附属数据与字段协调，单位可弱化。GJTypeDisplay 强调数字统一绑定对应 NUM-S 字重 700，常规 400 和中等 500 保留。中文半粗体沿用 600。",
-    "PR-024": "按内容、权重和空间分列。数值行、字段名行分别对齐，列内方向一致。常规组统一对齐，紧凑业务行末列可靠右。长金额、区间、百分比与中文单位先试排，优先重分宽度或减列，保留单位及精度，不截断、不擅自换算。"
+    "PR-024": "同类记录按整组数据共享列宽。数值、名称、附属数据分行对齐，列内方向一致。溢出依次重分列宽、按档收紧列距、经业务允许调整格式或单位、减列或分行、按规格降字号。保留精度和完整数值。"
   },
   "pending": {
     "MT-M-002": "上涨 / 下跌箭头图标不在图标库，暂不处理"

@@ -377,7 +377,7 @@
     "class": ".gj-m-metric / .gj-m-metric-grid / .gj-m-metric-card / .gj-m-trend / .gj-m-metric-tile"
   },
   "stat": {
-    "value": "默认 N4_NUM-S 20/30（2026-12-16 核对 Metric_Stat 为 N4）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同组一致；单位 P5_CN-R Text/Primary，间距 4",
+    "value": "默认 N4_NUM-S 20/30（2026-12-16 核对 Metric_Stat 为 N4）；可选 .gj-m-metric-n3 24 / -n5 18 / -n6 16，同级指标字号、字重一致；单位 P5_CN-R Text/Primary，间距 4",
     "label": "P5_CN-R Text/Secondary；信息图标 icf_system_info 16（Text/Tiatery，热区 44）",
     "tone": {
       "rise": "Feedback/error&rise",
