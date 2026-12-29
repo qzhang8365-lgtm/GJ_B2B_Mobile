@@ -8,4 +8,6 @@
 
 解压后从 `SKILL.md` 开始，离线浏览请打开 `preview/index.html`。安装包合并图标和规范文件，网站保留单个 SVG 下载。
 
-SHA-256 `5d8c6132b9782caeb0b9f5eb3ee4ea710036cc8e796d3d3435b108d4c69c3ef9`
+[下载 v1.1.0 安装包](https://raw.githubusercontent.com/qzhang8365-lgtm/GJ_B2B_Mobile/refs/heads/release-packages/v1.1.0/gj-b2b-mobile-design-skill-v1.1.0.zip)。站点通过独立资源分支提供下载，已安装的 Skill 通过 GitHub Releases 检查更新。
+
+SHA-256 `3c0049cffbcc707864e4281dea67cd0f222ae6eb99e9465dd122480c55321db3`
