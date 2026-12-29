@@ -17,7 +17,7 @@ header p{margin:0;color:var(--sub);font-size:14px}
 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
 figcaption{font-size:14px;font-weight:600}
 figcaption span{display:block;font-weight:400;color:var(--sub);font-size:12px;text-align:center;margin-top:2px}
-.phone{width:375px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--frame);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.phone{width:375px;outline:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--frame);box-shadow:0 8px 24px rgba(0,0,0,.08)}
 iframe{display:block;width:100%;height:812px;border:0;background:var(--frame)}
 @media (max-width:420px){.phone{width:calc(100vw - 32px)}}
 </style>
@@ -25,7 +25,8 @@ iframe{display:block;width:100%;height:812px;border:0;background:var(--frame)}
 <body>
 <header>
   <h1>端到端验证页面</h1>
-  <p>按 skill 页面生成流程产出的页面，均为 375 × 812 视口（顶部手机状态栏为示意，由页面生成时默认加上），可在框内直接滚动和操作。</p>
+  <p>按 skill 页面生成流程产出的页面，以 375 × 812 为基准，窄屏随可用宽度缩放。可在框内直接滚动和操作，顶部状态栏为示意。</p>
+  <p><a href="../figma-pages/index.html">查看独立导入验证页和 7 个页面模板 →</a></p>
 </header>
 <main class="row">
   <figure><div class="phone"><iframe src="investment-declaration.html" title="证券投资情况申报"></iframe></div><figcaption>证券投资情况申报<span>investment-declaration.html · 虚构数据 · 股权 / 账户持仓 / 报告关联</span></figcaption></figure>

@@ -4,9 +4,10 @@ import json, re, subprocess, sys
 from pathlib import Path
 from urllib.parse import unquote
 import xml.etree.ElementTree as ET
+from lib.reference_pack import read_source
 ROOT=Path(__file__).resolve().parents[1]
 subprocess.run([sys.executable,str(ROOT/'scripts/build-tokens.py'),'--check'],check=True)
-def read(n):return json.loads((ROOT/'references/tokens'/n).read_text())
+def read(n):return json.loads(read_source(ROOT/'references/tokens'/n))
 p=read('gj-b2b-mobile.tokens.json'); css=(ROOT/'assets/styles/gj-b2b-mobile-tokens.css').read_text()
 allcolors={**p['color']['primitive'],**p['color']['semantic']}
 for s in read('colors.json')['colors']:

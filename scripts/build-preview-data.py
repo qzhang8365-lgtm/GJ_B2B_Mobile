@@ -14,6 +14,7 @@
 这些文件只供预览站使用，生成页面时不要读取。
 """
 import json, re, sys, pathlib
+from lib.reference_pack import read_source
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DROP = {'figmaId', 'figmaKey', 'source', 'publication', 'scope'}
 HEAD = '/* 由 scripts/build-preview-data.py 生成，请勿手改；只供预览站使用，生成页面时不要读取。 */\n'
@@ -48,7 +49,7 @@ def icon_rules():
 def build():
     tokens = json.loads((ROOT / 'references/tokens/gj-b2b-mobile.tokens.json').read_text())
     tokens = strip({k: v for k, v in tokens.items() if k not in ('$schema', 'meta')})
-    divider = json.loads((ROOT / 'references/components/divider/source.json').read_text())
+    divider = json.loads(read_source(ROOT / 'references/components/divider/source.json'))
     return {
         'preview/_data/tokens.js': js('tokens', tokens),
         'preview/_data/divider.js': js('divider', {'tree': {'children': divider['tree']['children']}}),

@@ -1,7 +1,8 @@
 /* Figma 来源只取技能登记文件，数值相同不作为绑定依据。 */
-const fs = require('fs');
+const fs = require('./references.cjs');
 const path = require('path');
 const crypto = require('crypto');
+const figma = require('./figma-protocol.cjs');
 const ROOT = path.resolve(__dirname, '../..');
 
 function buildCatalog() {
@@ -20,6 +21,7 @@ function buildCatalog() {
   recordSource('references/tokens/gj-b2b-mobile.tokens.json');
   recordSource('assets/scripts/gj-m-layer-export.js');
   recordSource('scripts/lib/layer-catalog.cjs');
+  recordSource('scripts/lib/figma-protocol.cjs');
   function token(kind, name, item) {
     const id = kind + ':' + name;
     const ref = { id, kind, name, value: item.value, resolvedValue: item.resolvedValue, aliasOf: item.aliasOf,
@@ -148,14 +150,16 @@ function buildCatalog() {
   return catalog;
 }
 
-function embeddedBlock() {
-  const catalog = JSON.stringify(buildCatalog()).replace(/</g, '\\u003c');
+function embeddedBlock(data = buildCatalog()) {
+  const catalog = JSON.stringify(data).replace(/</g, '\\u003c');
   const runtime = fs.readFileSync(path.join(ROOT, 'assets/scripts/gj-m-layer-export.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-  return '<!-- gj-m-layers:start -->\n<script type="application/json" id="gj-m-layer-catalog">' + catalog + '</script>\n<script>' + runtime + '</script>\n<!-- gj-m-layers:end -->';
+  return '<!-- gj-m-layers:start -->\n<script type="application/json" id="gj-m-layer-catalog">' + catalog + '</script>\n<script>' + runtime + '\n' + figma.runtime + '</script>\n<!-- gj-m-layers:end -->';
 }
 
-function embed(html) {
-  const block = embeddedBlock();
+function embed(html, { check = false } = {}) {
+  const data = buildCatalog();
+  html = figma.annotate(html, data, check);
+  const block = embeddedBlock(data);
   const start = '<!-- gj-m-layers:start -->';
   const end = '<!-- gj-m-layers:end -->';
   if (html.includes(start) !== html.includes(end)) throw new Error('图层携带区块标记不完整');

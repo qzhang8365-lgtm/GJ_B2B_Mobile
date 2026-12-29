@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const general = require('./lib/general-icons.cjs');
 /*
  * 组件写法一致性检查（移动端）。
  * mapping.json 的 markup 是组件写法的唯一来源；预览页、页面模式（kit.js）与端到端示例都应与之一致。
@@ -17,18 +18,19 @@ const ROOT = path.resolve(__dirname, '..');
 const verbose = process.argv.includes('--verbose'), asJson = process.argv.includes('--json');
 const CSS = fs.readFileSync(path.join(ROOT, 'assets/styles/gj-b2b-mobile-components.css'), 'utf8');
 const cssClasses = new Set((CSS.match(/\.gj-m-[a-zA-Z0-9_-]+/g) || []).map(s => s.slice(1)));
+const refs = require('./lib/references.cjs');
 const COMP = path.join(ROOT, 'references/components');
 const inv = JSON.parse(fs.readFileSync(path.join(COMP, 'inventory.json'), 'utf8')).components;
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 let snippetHtml = '';
-const serve = () => new Promise(ok => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/__mapping__.html') { r.writeHead(200, { 'Content-Type': MIME['.html'] }); r.end(snippetHtml); return; } const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); s.listen(0, '127.0.0.1', () => ok(s)); });
+const serve = () => new Promise(ok => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/__mapping__.html') { r.writeHead(200, { 'Content-Type': MIME['.html'] }); r.end(snippetHtml); return; } const f = path.join(ROOT, u); if (general.serve(f, r)) return; if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); s.listen(0, '127.0.0.1', () => ok(s)); });
 
 /* 片段页：每个片段一个区块，记录来源组件 */
 const rows = []; let mappingText = '';
-for (const d of fs.readdirSync(COMP)) {
-  const f = path.join(COMP, d, 'mapping.json'); if (!fs.existsSync(f)) continue;
-  const raw = fs.readFileSync(f, 'utf8'); mappingText += raw; const m = JSON.parse(raw);
+for (const d of general.readdirSync(COMP)) {
+  const f = path.join(COMP, d, 'mapping.json'); if (!refs.existsSync(f)) continue;
+  const raw = refs.readFileSync(f, 'utf8'); mappingText += raw; const m = JSON.parse(raw);
   for (const [k, v] of Object.entries(m.markup || {})) if (typeof v === 'string') rows.push(`<div class="__r" data-k="${d}.${k}">${v.replace(/\{ROOT\}/g, '/')}</div>`);
 }
 snippetHtml = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/styles/gj-b2b-mobile-tokens.css"><link rel="stylesheet" href="/assets/styles/gj-b2b-mobile-components.css"><style>html{font-size:100px}*{box-sizing:border-box}body{margin:0;padding:16px;font-size:.14rem;width:375px}.__r{position:relative;transform:translateZ(0);margin:8px 0}</style></head><body>${rows.join('')}</body></html>`;
@@ -59,8 +61,8 @@ const collect = () => { const cls = new Set(), pairs = new Set();
 
   /* 预览页、页面模式、端到端示例 */
   const targets = [...new Set(inv.map(c => c.preview && c.preview.split('#')[0]).filter(Boolean))];
-  for (const d of fs.readdirSync(path.join(ROOT, 'preview/patterns'))) if (fs.existsSync(path.join(ROOT, 'preview/patterns', d, 'index.html'))) targets.push(`preview/patterns/${d}/index.html`);
-  if (fs.existsSync(path.join(ROOT, 'planning/e2e'))) for (const f of fs.readdirSync(path.join(ROOT, 'planning/e2e'))) if (/\.html$/.test(f) && f !== 'index.html' && !f.startsWith('_')) targets.push(`planning/e2e/${f}`);
+  for (const d of general.readdirSync(path.join(ROOT, 'preview/patterns'))) if (general.exists(path.join(ROOT, 'preview/patterns', d, 'index.html'))) targets.push(`preview/patterns/${d}/index.html`);
+  if (general.exists(path.join(ROOT, 'planning/e2e'))) for (const f of general.readdirSync(path.join(ROOT, 'planning/e2e'))) if (/\.html$/.test(f) && f !== 'index.html' && !f.startsWith('_')) targets.push(`planning/e2e/${f}`);
   const missCls = new Map(), missPairs = new Map();
   const documented = c => new RegExp('(^|[^a-z0-9-])' + c.replace(/-/g, '\\-') + '(?![a-z0-9-])').test(mappingText);
   const prefix = c => c.replace(/^gj-m-/, '').split('-')[0];

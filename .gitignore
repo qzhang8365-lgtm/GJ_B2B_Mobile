@@ -19,3 +19,6 @@ planning/日报-*.md
 
 # 自动升级检查时间戳
 .update-check
+
+# 本地验收证据与历史索引
+.ui-acceptance/

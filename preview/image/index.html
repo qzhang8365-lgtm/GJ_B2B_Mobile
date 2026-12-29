@@ -26,7 +26,7 @@
     .sheet-head+.docs-section{padding-top:0;border-top:0}
     @media(max-width:960px){.grid2{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261216-mobile"></script>
+  <script src="../phone-stage.js?v=20261228-controls"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -147,7 +147,7 @@
   $('pFail').addEventListener('change',renderLab);renderLab();
 
   // 上传
-  show('upload',`<div class="row" style="flex-wrap:nowrap">${[['','Small 120'],[' gj-m-image-upload-160','Medium 160'],[' gj-m-image-upload-240','Large 240']].map(([c,t])=>`<button type="button" class="gj-m-image-upload${c}" aria-label="上传图片（${t}）"><span class="gj-icon" aria-hidden="true"></span></button>`).join('')}</div>`);
+  show('upload',`<div class="row" style="flex-wrap:wrap">${[['','Small 120'],[' gj-m-image-upload-160','Medium 160'],[' gj-m-image-upload-240','Large 240']].map(([c,t])=>`<button type="button" class="gj-m-image-upload${c}" aria-label="上传图片（${t}）"><span class="gj-icon" aria-hidden="true"></span></button>`).join('')}</div>`);
   show('gEdit',`<div class="scr"><div class="card"><div class="tt">现场照片</div>${grid([0,1,'loading','error'],{add:1})}</div></div>`);
   show('gRead',`<div class="scr"><div class="card"><div class="tt">现场照片</div>${grid([0,1,2,0],{readonly:true})}</div></div>`);
 

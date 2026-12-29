@@ -48,14 +48,14 @@ body{background:var(--ds-background-background)}
 </ul></section>
 
 </article></main>
-<script src="../phone-stage.js?v=20261216-mobile"></script>
+<script src="../phone-stage.js?v=20261228-controls"></script>
 <script>
 (function(){
 document.querySelectorAll('.ic-grid[data-icons]').forEach(g=>{g.innerHTML=g.dataset.icons.split(' ').map(n=>'<div class="ic-cell"><img src="../../assets/icons/business/220/'+n+'.svg" alt=""><code>'+n+'</code></div>').join('')});
 const B='assets/icons/business/220/',S='assets/icons/business/share/';
 const ic=n=>`<span class="gj-icon" style="--gj-icon:url('../icons/iconfont/${n}.svg')" aria-hidden="true"></span>`;
 const icb=n=>`<span class="gj-icon" style="--gj-icon:url('../icons/business/share/${n}.svg')" aria-hidden="true"></span>`;
-const css=`.dm-page{padding:.16rem;background:var(--ds-background-container)}.dm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.16rem .08rem}.dm-mask{display:flex;flex-direction:column;justify-content:flex-end;min-height:3.2rem;background:var(--ds-background-mk-60)}.dm-wrap{display:flex;flex-wrap:wrap;gap:.16rem .08rem;padding:.16rem;background:var(--ds-background-container)}`;
+const css=`.dm-page{padding:.16rem;background:var(--ds-background-container)}.dm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.16rem .08rem}.dm-mask[hidden],.share-open[hidden]{display:none}.dm-mask{display:flex;flex-direction:column;justify-content:flex-end;min-height:3.2rem;background:var(--ds-background-mk-60)}.dm-wrap{display:flex;flex-wrap:wrap;gap:.16rem .08rem;padding:.16rem;background:var(--ds-background-container)}`;
 const o={css,widths:[],height:'auto',background:'var(--ds-background-background)'};
 const M=(id,html)=>GJPhone.mount(document.getElementById(id),{...o,html});
 const page=h=>`<div class="dm-page">${h}</div>`;
@@ -79,7 +79,32 @@ const ch={wechat:['微信好友','share_wechat'],moments:['微信朋友圈','sha
 const fn={longimage:['保存长图',icb('share_save-longimage')],image:['保存图片',icb('share_save-image')],pdf:['生成PDF',icb('share_pdf')],link:['复制链接',ic('icf_file_link-line')],forward:['转发',ic('icf_system_share')],mass:['群发',icb('share_mass-send')]};
 const item=k=>ch[k]?`<button type="button" class="gj-m-share-item"><img class="gj-m-share-icon" src="${S}${ch[k][1]}.svg" alt=""><span class="gj-m-share-label">${ch[k][0]}</span></button>`:`<button type="button" class="gj-m-share-item"><span class="gj-m-share-icon is-func">${fn[k][1]}</span><span class="gj-m-share-label">${fn[k][0]}</span></button>`;
 const row=(ks,c='')=>`<div class="gj-m-share-row${c?' '+c:''}">${ks.map(item).join('')}</div>`;
-const sheet=b=>`<div class="dm-mask"><section class="gj-m-popup-panel gj-m-popup-dialog" role="dialog" aria-label="生成AI+换签链接"><header class="gj-m-popup-header"><div class="gj-m-popup-header-row"><span class="gj-m-popup-title">生成AI+换签链接</span><button type="button" class="gj-m-popup-close" aria-label="关闭"><span class="gj-icon" aria-hidden="true"></span></button></div></header><div class="gj-m-popup-body gj-m-share-body">${b}</div></section></div>`;
+// Each sample has its own iframe. Keep initial previews open without stealing page focus.
+for (const id of ['sheetA','sheetB','sheetC']) {
+  document.getElementById(id).addEventListener('phone:ready', ({detail:{doc}}) => {
+    const mask=doc.querySelector('.dm-mask'), trigger=doc.querySelector('.share-open');
+    const dialog=mask.querySelector('[role=dialog]'), close=dialog.querySelector('.gj-m-popup-close');
+    function show(open) {
+      mask.hidden=!open;
+      trigger.hidden=open;
+      (open ? close : trigger).focus({preventScroll:true});
+    }
+    trigger.addEventListener('click',()=>show(true));
+    close.addEventListener('click',()=>show(false));
+    mask.addEventListener('click',e=>{if(e.target===mask)show(false)});
+    dialog.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();show(false);return}
+      if(e.key!=='Tab')return;
+      const buttons=dialog.querySelectorAll('button:not(:disabled)');
+      const first=buttons[0],last=buttons[buttons.length-1];
+      if(e.shiftKey ? e.target===first : e.target===last){
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    });
+  });
+}
+const sheet=b=>`<button type="button" hidden class="share-open gj-m-button gj-m-button-primary" aria-haspopup="dialog">打开分享面板</button><div class="dm-mask"><section class="gj-m-popup-panel gj-m-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title"><header class="gj-m-popup-header"><div class="gj-m-popup-header-row"><span class="gj-m-popup-title" id="share-title">生成AI+换签链接</span><button type="button" class="gj-m-popup-close" aria-label="关闭"><span class="gj-icon" aria-hidden="true"></span></button></div></header><div class="gj-m-popup-body gj-m-share-body">${b}</div></section></div>`;
 M('sheetA',sheet(row(['wechat','wecom','link'],'is-even')+'<p class="gj-m-share-hint">选择后可直接分享给客户</p>'));
 M('sheetB',sheet(row(['wechat','moments','qq','wecom'],'is-even')));
 M('sheetC',sheet(row(['wechat','moments','qq','wecom'])+row(['longimage','image','pdf','link','forward','mass'])));

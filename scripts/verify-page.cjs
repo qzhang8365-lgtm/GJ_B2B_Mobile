@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const general = require('./lib/general-icons.cjs');
 /*
  * 生成后验收脚本（移动端）。规则见 references/generation-verification.md。
  *
@@ -25,44 +26,11 @@ try { ({ chromium } = require('playwright')); } catch (e) {
   process.exit(2);
 }
 
-const args = process.argv.slice(2);
-if (!args.length || args[0].startsWith('--')) { console.error('用法：node scripts/verify-page.cjs <页面> [--widths 375,420,320,768] [--container h5|webview|miniprogram] [--shots dir] [--json]'); process.exit(2); }
-const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : d; };
-const target = args[0];
-const http = require('http');
-const isRemote = /^https?:|^file:/.test(target);
-const useFile = args.includes('--file');
-function findRoot(p) { let d = path.dirname(path.resolve(p)); while (d !== path.dirname(d)) { if (fs.existsSync(path.join(d, 'SKILL.md'))) return d; d = path.dirname(d); } return process.cwd(); }
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.cjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.woff': 'font/woff' };
-function serve(root) { return new Promise(ok => { const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); srv.listen(0, '127.0.0.1', () => ok(srv)); }); }
-let url, server;
-const widths = opt('widths', '375,420,320,768').split(',').map(Number);
-const container = opt('container', 'h5');
-const shots = opt('shots', null);
-const asJson = args.includes('--json');
 const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
 
-(async () => {
-  if (isRemote) url = target;
-  else if (useFile) url = 'file://' + path.resolve(target);
-  else { const root = findRoot(target); server = await serve(root); url = `http://127.0.0.1:${server.address().port}/` + path.relative(root, path.resolve(target)).split(path.sep).map(encodeURIComponent).join('/'); }
-  let browser;
-  try { browser = await chromium.launch(); } catch (e) {
-    console.error('无法启动 Chromium：Playwright 的浏览器还没有下载到本机。请在 Skill 目录运行 `npx playwright install chromium` 后重试。\n原始错误：' + String(e.message).split('\n')[0]);
-    if (server) server.close(); process.exit(2);
-  }
-  const report = { page: target, container, widths: {}, blockers: 0, warnings: 0 };
-  for (const w of widths) {
-    const page = await browser.newPage({ viewport: { width: w, height: 812 }, deviceScaleFactor: 2 });
-    const errors = [], failed = [];
-    page.on('pageerror', e => errors.push(e.message));
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-    page.on('requestfailed', r => failed.push(r.url()));
-    page.on('response', r => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url()); });
-    await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(300);
-    const res = await page.evaluate(({ SCALE, container }) => {
-      const B = [], W = [];
+async function scanMobile(page, { container = 'h5', pickers = false, generated = false, businessMasks = {}, enhanced=false } = {}) {
+    const res = await page.evaluate(({ SCALE, container, businessMasks, enhanced }) => {
+      const B = [], W = [], evidence=[];
       const name = el => { const c = (el.className && el.className.baseVal === undefined ? el.className : '') || ''; return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (c ? '.' + String(c).trim().split(/\s+/).slice(0, 2).join('.') : ''); };
       const visible = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
       const vw = document.documentElement.clientWidth;
@@ -113,7 +81,11 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       document.querySelectorAll('body *').forEach(el => { if (!visible(el)) return; const s = getComputedStyle(el); if (s.position === 'fixed') return; const r = el.getBoundingClientRect(); if ((r.right > vw + 1 || r.left < -1) && !inScroller(el)) outs.add(name(el)); });
       if (outs.size) B.push('元素超出屏幕：' + [...outs].slice(0, 8).join('、'));
       // 4 文字被截断但未设置省略（叶子文本）
-      document.querySelectorAll('body *').forEach(el => { if (!visible(el) || el.children.length) return; const s = getComputedStyle(el); if (!el.textContent.trim()) return; if (el.scrollWidth > el.clientWidth + 1 && s.overflow !== 'visible' && s.textOverflow !== 'ellipsis' && !/(auto|scroll)/.test(s.overflowX)) W.push('文字被裁切且无省略号：' + name(el) + '「' + el.textContent.trim().slice(0, 12) + '」'); });
+      document.querySelectorAll('body *').forEach(el => { if (!visible(el) || el.children.length) return; const s = getComputedStyle(el); if (!el.textContent.trim()) return;
+        if(enhanced&&el.matches('.gj-m-ai-sr')&&s.clip==='rect(0px, 0px, 0px, 0px)'&&s.position==='absolute'&&el.clientWidth<=1&&el.clientHeight<=1){
+          evidence.push({reason:'读屏专用文本，视觉裁切符合隐藏结构',target:name(el)});return;
+        }
+        if (el.scrollWidth > el.clientWidth + 1 && s.overflow !== 'visible' && s.textOverflow !== 'ellipsis' && !/(auto|scroll)/.test(s.overflowX)) W.push('文字被裁切且无省略号：' + name(el) + '「' + el.textContent.trim().slice(0, 12) + '」'); });
       // 5 字号下限
       const small = new Map();
       document.querySelectorAll('body *').forEach(el => { if (!visible(el)) return; const t = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (!t) return; const fz = parseFloat(getComputedStyle(el).fontSize); if (fz < 10) B.push(`字号 ${fz}px 小于 10：${name(el)}「${el.textContent.trim().slice(0, 10)}」`); else if (fz < 12) small.set(name(el), fz); });
@@ -123,7 +95,37 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       const smallHit = [];
       document.querySelectorAll('button, a[href], [role=button], [role=tab], [role=switch], input[type=checkbox], input[type=radio], select').forEach(el => {
         let t = el; if (/^(checkbox|radio)$/.test(el.type)) t = el.closest('label') || el; if (!visible(t)) return; const [w, h] = hit(t);
-        if (Math.min(w, h) < 43.5) smallHit.push(`${name(t)}（${Math.round(w)}×${Math.round(h)}）`); });
+        if(enhanced&&Math.min(w,h)<44){
+          const rect=t.getBoundingClientRect(), style=getComputedStyle(t);
+          const base=parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const rule=(reason)=>evidence.push({reason,target:name(t),w,h});
+          // Only confirmed structures and measured minima can override the generic threshold.
+          if(t.matches('.gj-m-index-bar-item')&&w>=44&&t.closest('.gj-m-index-bar')&&
+              getComputedStyle(t,'::after').width==='44px'&&t.offsetHeight>=Math.floor(.16*base))
+            return rule('index-bar · 按整条索引的横向命中范围检查');
+          if(t.matches('.gj-m-filter-option')&&w>=44&&h>=40&&rect.height>=32&&
+              getComputedStyle(t,'::after').pointerEvents!=='none')return rule('filter · 选项触控区至少 44×40');
+          if(t.matches('.gj-m-cascader-column-item')&&t.closest('.gj-m-cascader-column')&&h>=40&&w>=44)
+            return rule('cascader · 密集分栏行至少 40px');
+          if(t.matches('.gj-m-file-list-actions > .gj-m-file-list-action')&&h>=44&&
+              Math.abs(parseFloat(style.width)-base*.28)<.02&&[...t.parentElement.querySelectorAll('.gj-m-file-list-action')].every(other=>{
+                const b=other.getBoundingClientRect();
+                return other===t||b.right<=rect.left||b.left>=rect.right;
+              }))
+            return rule('file-list · 文件操作按钮 28 设计单位 × 44px');
+          if(t.matches('.gj-m-chart-progress-toggle:is([aria-expanded],:disabled)')&&h>=34&&w>=44&&
+             t.closest('.gj-m-chart-progress-list-inline.is-expandable')&&
+             getComputedStyle(t.closest('.gj-m-chart-progress-list-inline')).rowGap==='0px')
+            return rule('chart · PR-004 可展开密集进度整行');
+          if(t.matches('label.gj-m-radio,label.gj-m-checkbox')&&h>=44&&w>=20&&t.contains(el)&&
+             !t.closest('table')&&getComputedStyle(t,'::after').pointerEvents!=='none'&&getComputedStyle(t,'::after').height==='44px')
+            return rule('radio / checkbox · 标签高度达到 44px，表格勾选另查');
+          if(t.matches('label.gj-m-checkbox')&&t.closest('table.gj-m-table')&&w<44){
+            const group=[...document.querySelectorAll('table.gj-m-table label.gj-m-checkbox')].filter(visible);
+            B.push('表格勾选热区宽度不足 44px：'+name(t)+'（'+w+'×'+h+'） · 第 '+(group.indexOf(t)+1)+' 项');return;
+          }
+        }
+        if (Math.min(w, h) < (enhanced?44:43.5)) smallHit.push(`${name(t)}（${Math.round(w)}×${Math.round(h)}）`); });
       if (smallHit.length) W.push('热区不足 44（密集列表等已批准例外可忽略）：' + smallHit.slice(0, 10).join('、'));
       // 7 可访问名称
       const noName = [];
@@ -134,7 +136,20 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       // 8 弹层
       document.querySelectorAll('[role=dialog]').forEach(el => { if (!visible(el)) return; if (el.getAttribute('aria-modal') !== 'true') W.push('弹窗缺少 aria-modal="true"：' + name(el)); if (!el.getAttribute('aria-labelledby') && !el.getAttribute('aria-label')) B.push('弹窗缺少标题关联：' + name(el)); });
       // 9 图标资源与颜色
-      document.querySelectorAll('.gj-icon').forEach(el => { const v = el.style.getPropertyValue('--gj-icon') || getComputedStyle(el).getPropertyValue('--gj-icon'); if (v && !/icons\/(iconfont|fileicon|glassicon|general)\//.test(v)) B.push('图标不是图标库资源：' + v.trim().slice(0, 60)); });
+      document.querySelectorAll('.gj-icon').forEach(el => {
+        const v = el.style.getPropertyValue('--gj-icon') || getComputedStyle(el).getPropertyValue('--gj-icon');
+        if (!v || /icons\/(iconfont|fileicon|glassicon|general)\//.test(v)) return;
+        // Business masks require a registered local file, a matching host and a resolved resource.
+        const file = v.trim().match(/^url\(\s*["']?(?:(?:\.\.?\/)*|\/)(?:assets\/)?icons\/(business\/[\w.-]+\/[\w.-]+\.svg)["']?\s*\)$/)?.[1];
+        if (file && businessMasks[file] && el.closest(businessMasks[file])) {
+          const mask = getComputedStyle(el).maskImage.match(/^url\("([^"]+)"\)$/)?.[1];
+          if (mask) {
+            const url = new URL(mask,document.baseURI);
+            if (url.origin===new URL(document.baseURI).origin && url.pathname.endsWith('/assets/icons/'+file)) return;
+          }
+        }
+        B.push('图标不是图标库资源：' + v.trim().slice(0, 60));
+      });
       const iconColor = [];
       document.querySelectorAll('.gj-m-button > .gj-icon, .gj-m-text-button > .gj-icon').forEach(el => { if (!visible(el)) return; const host = el.parentElement; const bg = el.matches('.gj-inline-icon') ? getComputedStyle(el).color : getComputedStyle(el).backgroundColor, fg = getComputedStyle(host).color; if (bg !== fg) iconColor.push(name(host)); });
       if (iconColor.length) W.push('按钮内图标颜色与文字不一致：' + [...new Set(iconColor)].slice(0, 6).join('、'));
@@ -155,16 +170,31 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       const vp = (document.querySelector('meta[name=viewport]') || {}).content || '';
       if (container !== 'miniprogram') { const tiny = [...document.querySelectorAll('input, textarea')].filter(el => visible(el) && parseFloat(getComputedStyle(el).fontSize) < 16); if (tiny.length && !/maximum-scale\s*=\s*1/.test(vp)) B.push(`H5 / web-view 中有 ${tiny.length} 个输入框字号 < 16，viewport 需加 maximum-scale=1`); }
       if (!/width=device-width/.test(vp)) B.push('viewport 缺少 width=device-width');
-      return { B, W };
-    }, { SCALE, container });
+      return enhanced?{B,W,evidence}:{B,W};
+    }, { SCALE, container, businessMasks, enhanced });
+    if (generated) {
+      const failures = await page.evaluate(() => {
+        const declared = document.querySelectorAll('[data-gj-component-key],[data-gj-component]');
+        if (!declared.length && !document.getElementById('gj-m-layer-catalog')) return [];
+        if (!window.GJLayerExport?.syncFigma) return ['请重新运行 embed-icons.cjs 更新图层及 Figma 协议'];
+        const problems = window.GJLayerExport.syncFigma();
+        for (const el of declared) {
+          if (el.hasAttribute('data-figma-compose')) continue;
+          if (!el.dataset.figmaKey || (el.dataset.gjComponentKey && el.dataset.gjComponentKey !== el.dataset.figmaKey))
+            problems.push('Figma 变体与图层来源不一致 ' + (el.dataset.gjComponent || el.tagName));
+        }
+        return [...new Set(problems)];
+      });
+      res.B.push(...failures);
+    }
     const contracts = await page.evaluate(verifyComponentContracts, { inventory });
     res.B.push(...contracts.B);
     res.W.push(...contracts.W);
     res.checks = contracts.checks;
     res.visibleComponents = contracts.present;
-    if (!isRemote && container !== 'miniprogram') {
+    if (pickers && container !== 'miniprogram') {
       res.openPanels = {};
-      const picker = await verifyPickerContracts(page, args.includes('--generated'), async panelId => {
+      const picker = await verifyPickerContracts(page, generated, async panelId => {
         const panel = await page.evaluate(verifyComponentContracts, { inventory, panelId });
         res.B.push(...panel.B.map(issue => `#${panelId} ${issue}`));
         res.W.push(...panel.W.map(issue => `#${panelId} ${issue}`));
@@ -174,6 +204,52 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
       res.B.push(...picker.blockers);
       res.W.push(...picker.warnings);
     }
+    return res;
+}
+
+module.exports = { scanMobile };
+if (require.main === module) {
+const args = process.argv.slice(2);
+if (args.some(a => /^--(task|plan|reference|catalog|library)(=|$)/.test(a))) {
+  require('./accept-ui.cjs')(args).catch(e => { console.error(e); process.exitCode = 2; });
+  return;
+}
+if (!args.length || args[0].startsWith('--')) { console.error('用法：node scripts/verify-page.cjs <页面> [--widths 375,420,320,768] [--container h5|webview|miniprogram] [--shots dir] [--json]'); process.exit(2); }
+const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : d; };
+const target = args[0];
+const http = require('http');
+const isRemote = /^https?:|^file:/.test(target);
+const useFile = args.includes('--file');
+function findRoot(p) { let d = path.dirname(path.resolve(p)); while (d !== path.dirname(d)) { if (fs.existsSync(path.join(d, 'SKILL.md'))) return d; d = path.dirname(d); } return process.cwd(); }
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.cjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.woff': 'font/woff' };
+function serve(root) { return new Promise(ok => { const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (general.serve(f, r)) return; if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); srv.listen(0, '127.0.0.1', () => ok(srv)); }); }
+let url, server;
+const widths = opt('widths', '375,420,320,768').split(',').map(Number);
+const container = opt('container', 'h5');
+const shots = opt('shots', null);
+const asJson = args.includes('--json');
+
+
+(async () => {
+  if (isRemote) url = target;
+  else if (useFile) url = 'file://' + path.resolve(target);
+  else { const root = findRoot(target); server = await serve(root); url = `http://127.0.0.1:${server.address().port}/` + path.relative(root, path.resolve(target)).split(path.sep).map(encodeURIComponent).join('/'); }
+  let browser;
+  try { browser = await chromium.launch(); } catch (e) {
+    console.error('无法启动 Chromium：Playwright 的浏览器还没有下载到本机。请在 Skill 目录运行 `npx playwright install chromium` 后重试。\n原始错误：' + String(e.message).split('\n')[0]);
+    if (server) server.close(); process.exit(2);
+  }
+  const report = { page: target, container, widths: {}, blockers: 0, warnings: 0 };
+  for (const w of widths) {
+    const page = await browser.newPage({ viewport: { width: w, height: 812 }, deviceScaleFactor: 2 });
+    const errors = [], failed = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('requestfailed', r => failed.push(r.url()));
+    page.on('response', r => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url()); });
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const res = await scanMobile(page, { container, pickers: !isRemote, generated: args.includes('--generated') });
     if (errors.length) res.B.push('脚本 / 控制台错误：' + errors.slice(0, 5).join(' | '));
     if (failed.length) res.B.push('资源加载失败：' + [...new Set(failed)].slice(0, 6).join('、'));
     if (shots) { fs.mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, `${path.basename(target).replace(/\W+/g, '_')}-${w}.png`), fullPage: true }); }
@@ -203,3 +279,4 @@ const SCALE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48];
   }
   process.exit(report.blockers ? 1 : 0);
 })();
+}

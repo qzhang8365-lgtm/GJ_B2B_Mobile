@@ -40,8 +40,30 @@ def top_rules(css):
         i = k
     return out
 
+def split_selectors(sel):
+    """只在选择器列表的顶层切分，保留函数、属性值和转义字符内的逗号。"""
+    start, depth, quote, escaped = 0, 0, None, False
+    for i, char in enumerate(sel):
+        if escaped:
+            escaped = False
+        elif char == '\\':
+            escaped = True
+        elif quote:
+            if char == quote:
+                quote = None
+        elif char in ('"', "'"):
+            quote = char
+        elif char in '([':
+            depth += 1
+        elif char in ')]':
+            depth -= 1
+        elif char == ',' and depth == 0:
+            yield sel[start:i].strip()
+            start = i + 1
+    yield sel[start:].strip()
+
 def scope_sel(sel):
-    parts = [p.strip() for p in sel.split(',') if p.strip()]
+    parts = split_selectors(sel)
     keep = [p for p in parts if any(x in p for x in PREFIXES)]
     return ', '.join(SCOPE + ' ' + p for p in keep)
 
@@ -76,21 +98,25 @@ EXTRA = """
 .playground .controls .gj-m-button { justify-self: start; }
 """
 
-tok = strip_comments(TOK.read_text(encoding='utf-8'))
-decls = []
-for pre, body in top_rules(tok):
-    if pre.strip() == ':root':
-        for d in body.split(';'):
-            d = d.strip()
-            if d.startswith('--') and 'rem' in d:
-                decls.append('  ' + rem2px(d) + ';')
-comp = strip_comments(COMP.read_text(encoding='utf-8'))
-out = ('/* 由 scripts/build-docs-controls.py 生成，请勿手改。属性控制面板使用基座组件（px 换算版，1rem = 100px）。 */\n'
-       + SCOPE + ' {\n' + '\n'.join(decls) + '\n}\n' + convert(comp) + '\n' + EXTRA)
-if '--check' in sys.argv:
-    if not OUT.exists() or OUT.read_text(encoding='utf-8') != out:
-        sys.exit('控制面板样式落后于基座：请运行 python3 scripts/build-docs-controls.py，并同步 phone-stage.js 里 docs-controls.css 的版本号')
-    print('Verified', OUT.relative_to(ROOT))
-else:
-    OUT.write_text(out, encoding='utf-8')
-    print(OUT, len(out), 'bytes,', len(decls), 'token decls')
+def main():
+    tok = strip_comments(TOK.read_text(encoding='utf-8'))
+    decls = []
+    for pre, body in top_rules(tok):
+        if pre.strip() == ':root':
+            for d in body.split(';'):
+                d = d.strip()
+                if d.startswith('--') and 'rem' in d:
+                    decls.append('  ' + rem2px(d) + ';')
+    comp = strip_comments(COMP.read_text(encoding='utf-8'))
+    out = ('/* 由 scripts/build-docs-controls.py 生成，请勿手改。属性控制面板使用基座组件（px 换算版，1rem = 100px）。 */\n'
+           + SCOPE + ' {\n' + '\n'.join(decls) + '\n}\n' + convert(comp) + '\n' + EXTRA)
+    if '--check' in sys.argv:
+        if not OUT.exists() or OUT.read_text(encoding='utf-8') != out:
+            sys.exit('控制面板样式落后于基座：请运行 python3 scripts/build-docs-controls.py，并同步 phone-stage.js 里 docs-controls.css 的版本号')
+        print('Verified', OUT.relative_to(ROOT))
+    else:
+        OUT.write_text(out, encoding='utf-8')
+        print(OUT, len(out), 'bytes,', len(decls), 'token decls')
+
+if __name__ == '__main__':
+    main()

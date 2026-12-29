@@ -32,7 +32,7 @@
     .panel.gray>.docs-stage-label{flex:none}
     .panel.gray>div:last-child{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
   </style>
-  <script src="../phone-stage.js?v=20261216-mobile"></script>
+  <script src="../phone-stage.js?v=20261228-controls"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -71,7 +71,7 @@
 
     <section class="docs-section">
       <header class="docs-section-head"><div><h2>状态</h2><p>移动端包含 default、pressed、disabled，没有 hover。各层级的 disabled 表现不同：Primary 换浅色底，Tertiary 文字变灰，Secondary 与 Ghost 整体透明度 40%。</p></div></header>
-      <div class="panel"><div data-demo="states"></div></div>
+      <div class="panel"><div data-demo="states" class="docs-sample-scroll" role="region" tabindex="0" aria-label="按钮状态矩阵，窄屏可横向滚动" style="--sample-width:560px"></div></div>
     </section>
 
     <section class="docs-section">

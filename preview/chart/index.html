@@ -45,7 +45,7 @@
     @media(max-width:960px){.grid2,.palette,.notes{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(5,minmax(0,1fr))}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.rules{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261216-mobile"></script>
+  <script src="../phone-stage.js?v=20261228-controls"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -312,7 +312,7 @@
   <article class="docs-sheet" id="chart-wordcloud">
     <header class="sheet-head"><div><h2>词云<span class="sub">Word Cloud</span></h2><p>气泡面积、字号和背景强度共同表达关键词权重；文字保持水平，不随机旋转。</p></div></header>
     <section class="docs-section">
-      <div class="panel gray"><span class="docs-stage-label">客户关注热词</span><div data-demo="cloud"></div></div>
+      <div class="panel gray"><span class="docs-stage-label">客户关注热词</span><div data-demo="cloud" class="docs-sample-scroll" role="region" tabindex="0" aria-label="词云预览，窄屏可横向滚动"></div></div>
       <div class="notes">
         <div><b>权重</b>强 / 中 / 弱三档只用气泡直径和字号（16 / 14 / 12）区分；气泡统一为系列所属色系的 BT_x20 底 + 同色系 09 号字（如 BT_B20 + B09），字重 Regular。气泡直径随权重递增。</div>
         <div><b>取色</b>按关键词类别依次取 CH01、CH02…，同一类别同色。</div>
@@ -519,7 +519,7 @@
     const G=$('pG').value==='solid',Xe=+$('pX').value,TK=$('pT').checked,Un=$('pU').checked,LB=$('pL').checked,LGd=$('pLg').checked,IND_ON=$('pI').checked,V=+$('pV').value,D=+$('pD').value,LP=$('pP').value;
     [...OFF].forEach(i=>{if(i>=N)OFF.delete(i)});if(OFF.size>=N)OFF.clear();
     const APPHTML=`<div class="app"><div class="nav">经营看板</div><div class="body"><section class="gj-m-card"><div class="gj-m-card-head"><div class="gj-m-card-header"><h3 class="gj-m-card-title">${C.t}</h3></div><p class="gj-m-card-subtitle">${C.sub}</p></div>
-      <div class="gj-m-card-body cbody">${has('seg')?`<div class="seg"><div class="gj-m-tabs" data-kind="segment" data-size="small" role="tablist" id="seg">${Object.entries(PER).map(([k,p])=>`<button type="button" class="gj-m-tab" role="tab" data-k="${k}" aria-selected="${k===CUR}"><span class="gj-m-tab-face">${p.label}</span></button>`).join('')}</div></div>`:''}${has('ind')&&IND_ON?'<div id="pick" class="gj-m-chart-unit"></div>':''}<div id="leg"></div><div id="ch" role="img" style="touch-action:pan-y"></div></div></section></div></div>`;
+      <div class="gj-m-card-body cbody">${has('seg')?`<div class="seg"><div class="gj-m-tabs" data-kind="segment" data-size="small" role="tablist" id="seg" aria-label="图表时间范围">${Object.entries(PER).map(([k,p])=>`<button type="button" class="gj-m-tab" role="tab" id="range-${k}" aria-controls="range-panel" tabindex="${k===CUR?0:-1}" data-k="${k}" aria-selected="${k===CUR}"><span class="gj-m-tab-face">${p.label}</span></button>`).join('')}</div></div>`:''}${has('seg')?`<div role="tabpanel" id="range-panel" aria-labelledby="range-${CUR}" class="cbody">`:''}${has('ind')&&IND_ON?'<div id="pick" class="gj-m-chart-unit"></div>':''}<div id="leg"></div><div id="ch" role="img" style="touch-action:pan-y"></div>${has('seg')?'</div>':''}</div></section></div></div>`;
     MOUNT(APPHTML,d=>{const ch=d.getElementById('ch'),leg=d.getElementById('leg');
       const bindLeg=redraw=>d.querySelectorAll('#leg button, #leg2 button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(OFF.has(i))OFF.delete(i);else if(OFF.size<N-1)OFF.add(i);redraw();const nb=d.querySelector(`#leg button[data-i="${i}"], #leg2 button[data-i="${i}"]`);nb&&nb.focus()}));
       const draw=()=>{const p=PER[CUR];let html='',lg='';
@@ -554,7 +554,26 @@
         else if(T==='ring'){const sz=S==='72'?'.72rem':null;html=N===1?`<div style="display:flex;align-items:center;gap:.16rem">${RING(V,'完成度',1,sz)}<div><div style="font-size:.16rem;line-height:.24rem;font-weight:600">季度开户任务</div><div style="margin-top:.04rem;font-size:.13rem;line-height:.2rem;color:var(--ds-text-secondary)">已开 ${V*20} 户 / 目标 2,000 户</div></div></div>`:`<div class="gj-m-chart-rings">${[V,48,82].slice(0,N).map((v,i)=>RING(v,RNG[i][0],i+1,sz)).join('')}</div>`}
         else if(T==='cloud'){html=`<div class="gj-m-chart-cloud" role="img" aria-label="热词">${CL.map(([t,w,s,x,y,dd])=>`<span class="gj-m-chart-cloud-item is-w${w} gj-m-chart-s${s}" style="--x:${x}%;--y:${y}%;--d:${(dd/3.11).toFixed(2)}cqw">${t}</span>`).join('')}</div>`}
         ch.innerHTML=html;leg.innerHTML=lg;leg.hidden=!lg;bindLeg(draw);};
-      const tabs=[...d.querySelectorAll('#seg .gj-m-tab')];tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));CUR=t.dataset.k;SEL=null;draw()}));
+      const tabs=[...d.querySelectorAll('#seg .gj-m-tab')];
+      const enabled=t=>!t.disabled&&t.getAttribute('aria-disabled')!=='true';
+      function selectRange(t){
+        if(!enabled(t))return;
+        tabs.forEach(x=>{x.tabIndex=x===t?0:-1;x.setAttribute('aria-selected',String(x===t))});
+        d.getElementById('range-panel').setAttribute('aria-labelledby',t.id);
+        CUR=t.dataset.k;SEL=null;draw();
+        t.focus({preventScroll:true});
+        t.scrollIntoView({block:'nearest',inline:'nearest'});
+      }
+      tabs.forEach(t=>{
+        t.addEventListener('click',()=>selectRange(t));
+        t.addEventListener('keydown',e=>{
+          if(!['Home','End','ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey)return;
+          const list=tabs.filter(enabled),i=list.indexOf(t);
+          if(i<0)return;
+          e.preventDefault();
+          selectRange(list[e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowLeft'?-1:1)+list.length)%list.length]);
+        });
+      });
       if((T==='line'||T==='curve')&&IND_ON){let down=false,start=null;
         const idxAt=e=>{const r=ch.querySelector('.gj-m-chart-plot').getBoundingClientRect();return Math.max(0,Math.min(9,Math.round((e.clientX-r.left)/r.width*9)))};
         const inPlot=e=>{const pl=ch.querySelector('.gj-m-chart-plot');if(!pl)return false;const r=pl.getBoundingClientRect();return e.clientY>=r.top-8&&e.clientY<=r.bottom+8&&e.clientX>=r.left-8&&e.clientX<=r.right+8};

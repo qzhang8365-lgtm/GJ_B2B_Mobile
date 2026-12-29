@@ -35,7 +35,7 @@
     .panel>.docs-stage-label{flex:none}
     .panel>div:last-child{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
   </style>
-  <script src="../phone-stage.js?v=20261216-mobile"></script>
+  <script src="../phone-stage.js?v=20261228-controls"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -61,7 +61,7 @@
     </section>
     <section class="docs-section">
       <header class="docs-section-head"><div><h2>颜色</h2><p>按语义选色：红色表示风险或上涨，绿色表示完成或下跌，橙色表示警示或待办，灰色表示中性状态；同一列表内同一含义保持同色。</p></div></header>
-      <div class="panel"><div data-demo="colors"></div></div>
+      <div class="panel"><div data-demo="colors" class="docs-sample-scroll" role="region" tabindex="0" aria-label="标签颜色矩阵，窄屏可横向滚动" style="--sample-width:480px"></div></div>
     </section>
     <section class="docs-section">
       <header class="docs-section-head"><div><h2>组合使用</h2><p>标签放在标题后或信息行内，同一区域保持同一尺寸与形状。</p></div></header>
@@ -119,7 +119,7 @@
     <section class="docs-section">
       <header class="docs-section-head"><div><h2>状态</h2><p>灰色（Default）表示未开通该市场账户；蓝色（active）表示已开通，即“点亮”。7 个市场按固定顺序成组展示。</p></div></header>
       <div class="showcase-grid">
-        <div class="panel"><span class="docs-stage-label">未开通 Default / 已开通 active · 2 倍显示</span><div data-demo="ccStates"></div></div>
+        <div class="panel"><span class="docs-stage-label">未开通 Default / 已开通 active · 2 倍显示</span><div data-demo="ccStates" class="docs-sample-scroll" role="region" tabindex="0" aria-label="双倍圆形标签，窄屏可横向滚动" style="--sample-width:352px"></div></div>
         <div class="panel gray"><span class="docs-stage-label">客户开户信息 · 375 宽</span><div data-demo="ccList"></div></div>
       </div>
     </section>

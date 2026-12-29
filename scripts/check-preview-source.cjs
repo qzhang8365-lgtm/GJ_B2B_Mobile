@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const general = require('./lib/general-icons.cjs');
 /*
  * 预览站示例来源检查（移动端）。
  * 组件页 / 模式页里展示出来的组件，必须和 skill 生成页面的效果一致：组件样式只来自基座
@@ -22,13 +23,13 @@ const ROOT = path.resolve(__dirname, '..');
 const asJson = process.argv.includes('--json');
 const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
-const serve = () => new Promise(ok => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); s.listen(0, '127.0.0.1', () => ok(s)); });
+const serve = () => new Promise(ok => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const f = path.join(ROOT, u); if (general.serve(f, r)) return; if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); s.listen(0, '127.0.0.1', () => ok(s)); });
 const PV = path.join(ROOT, 'preview');
 // 基础规范页（颜色、样式效果、圆角、字体、图标、指南、总览）展示的是 Token 本身，样例块是 Token 的载体而不是组件演示，不在检查范围
 const FOUNDATION = ['color', 'effects', 'radius', 'typography', 'icons', 'guide', 'overview', '_template', '_data'];
 const pages = only.length ? only : [
-  ...fs.readdirSync(PV).filter(d => d !== '_template' && fs.existsSync(path.join(PV, d, 'index.html'))).map(d => d + '/index.html'),
-  ...fs.readdirSync(path.join(PV, 'patterns')).filter(d => fs.existsSync(path.join(PV, 'patterns', d, 'index.html'))).map(d => 'patterns/' + d + '/index.html')
+  ...general.readdirSync(PV).filter(d => d !== '_template' && general.exists(path.join(PV, d, 'index.html'))).map(d => d + '/index.html'),
+  ...general.readdirSync(path.join(PV, 'patterns')).filter(d => general.exists(path.join(PV, 'patterns', d, 'index.html'))).map(d => 'patterns/' + d + '/index.html')
 ].filter(p => !FOUNDATION.includes(p.split('/')[0]));
 const COMPOSE = /^(scroll-margin(-(top|bottom|block|inline))?|margin(-(top|right|bottom|left|block|inline)(-(start|end))?)?|position|top|right|bottom|left|inset|z-index|flex|flex-(grow|shrink|basis)|order|align-self|justify-self|grid-(column|row|area)(-(start|end))?|width|max-width|min-width)$/;
 const SURF = /^(background(-color|-image)?|border(-(top|right|bottom|left))?(-(width|style|color))?|border-radius|box-shadow|outline)$/;

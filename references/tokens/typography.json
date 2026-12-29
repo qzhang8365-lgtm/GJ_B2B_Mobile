@@ -6,7 +6,7 @@
     "numericUpdatedAt": "2026-10-14（N1–N8 字号 / 行高按 Figma 最新 Text Style 更新）",
     "numericFontOverride": {
       "date": "2026-10-20",
-      "authority": "设计方确认替换为 GJTypeDisplay 三款；未重新读取 Figma",
+      "authority": "设计方确认使用 GJTypeDisplay。2026-12-29 在移动端本库重新读取，16 个数字样式的字体与已登记 Key 均匹配。",
       "previousFamily": "GJType",
       "family": "GJTypeDisplay",
       "files": [
@@ -26,6 +26,15 @@
           "sha256": "6d5122593d91d4c89c5d69a1f193804e301a45b95953d342ef7fcad2288a9c08"
         }
       ]
+    },
+    "textStyleAudit": {
+      "observedAt": "2026-12-29",
+      "source": "getLocalTextStylesAsync",
+      "localTextStyleCount": 30,
+      "mappedStyleCount": 30,
+      "previousNumericFontFamily": "GJType",
+      "previousObservation": "2026-12-28",
+      "publication": "not verified"
     }
   },
   "textStyles": [
@@ -612,7 +621,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N2_NUM-S",
@@ -652,7 +661,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N3_NUM-S",
@@ -692,7 +701,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N4_NUM-S",
@@ -732,7 +741,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N5_NUM-S",
@@ -772,7 +781,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N6_NUM-S",
@@ -812,7 +821,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N8_NUM-S",
@@ -852,7 +861,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N7_NUM-S",
@@ -892,7 +901,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N1_NUM-M",
@@ -932,12 +941,12 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N2_NUM-M",
-      "figmaId": "S:74181f33d4cdcb0f345ec1fba07f4646d3137d6c,",
-      "figmaKey": "74181f33d4cdcb0f345ec1fba07f4646d3137d6c",
+      "figmaId": null,
+      "figmaKey": "0bbd0c4d516cca6ae1fb1633663539c3149b71e5",
       "fontFamily": "GJTypeDisplay",
       "fontWeightName": "Medium",
       "fontSize": {
@@ -968,11 +977,15 @@
       "source": {
         "fileKey": "KCpwE2Lh1yCGQ86y8ckYFN",
         "location": "Local Text Style / N2_NUM-M",
-        "styleId": "S:74181f33d4cdcb0f345ec1fba07f4646d3137d6c,",
-        "referencePage": "181:1092"
+        "styleId": null,
+        "referencePage": "181:1092",
+        "previousStyleKey": "74181f33d4cdcb0f345ec1fba07f4646d3137d6c",
+        "previousStyleId": "S:74181f33d4cdcb0f345ec1fba07f4646d3137d6c,",
+        "keyObservedAt": "2026-12-28",
+        "styleIdVerification": "not re-read; do not use previous ID"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N3_NUM-M",
@@ -1012,7 +1025,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N4_NUM-M",
@@ -1052,7 +1065,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N5_NUM-M",
@@ -1092,7 +1105,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N6_NUM-M",
@@ -1132,7 +1145,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N7_NUM-M",
@@ -1172,7 +1185,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     },
     {
       "name": "N8_NUM-M",
@@ -1212,7 +1225,7 @@
         "referencePage": "181:1092"
       },
       "publication": "not verified",
-      "figmaExtractedFontFamily": "GJType"
+      "figmaExtractedFontFamily": "GJTypeDisplay"
     }
   ]
 }

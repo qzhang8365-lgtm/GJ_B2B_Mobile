@@ -216,7 +216,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .playground .controls .gj-m-button::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
-.playground .controls .gj-m-button:focus-visible { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
+.playground .controls .gj-m-button:focus-visible { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: 2px; }
 .playground .controls .gj-m-button > .gj-icon { width: var(--gj-m-btn-icon); height: var(--gj-m-btn-icon); background-color: currentColor; }
 .playground .controls .gj-m-button-large { --gj-m-btn-h: max(var(--control-L), 40px); --gj-m-btn-px: 20px; --gj-m-btn-radius: var(--Radius-MD); --gj-m-btn-icon: 20px; font-size: var(--ds-type-p2-cn-r-font-size); font-weight: var(--ds-type-p2-cn-r-font-weight); line-height: var(--ds-type-p2-cn-r-line-height); }
 .playground .controls .gj-m-button-small { --gj-m-btn-h: var(--control-S); --gj-m-btn-px: 12px; --gj-m-btn-radius: var(--Radius-SM); --gj-m-btn-icon: 12px; font-size: var(--ds-type-p5-cn-r-font-size); font-size: max(var(--ds-type-p5-cn-r-font-size), 12px); font-weight: var(--ds-type-p5-cn-r-font-weight); line-height: var(--ds-type-p5-cn-r-line-height); }
@@ -376,7 +376,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .playground .controls .gj-m-select::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; min-height: 44px; height: 100%; transform: translateY(-50%); }
-.playground .controls .gj-m-select:focus-visible { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
+.playground .controls .gj-m-select:focus-visible { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: 2px; }
 .playground .controls .gj-m-select .gj-icon { width: var(--gj-m-select-icon); height: var(--gj-m-select-icon); color: var(--ds-text-tiatery); }
 .playground .controls .gj-m-select-value { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .playground .controls .gj-m-select-value.is-placeholder { color: var(--ds-text-tiatery); }
@@ -421,7 +421,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.playground .controls .gj-m-selection-item:focus-visible { outline: 2px solid var(--ds-border-focused); outline-offset: -2px; }
+.playground .controls .gj-m-selection-item:focus-visible { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: -2px; }
 .playground .controls .gj-m-selection-item-content { display: flex; flex: 1 1 auto; align-items: center; align-self: stretch; gap: var(--space-12); min-width: 0; padding: var(--space-12) 0; box-shadow: inset 0 -1px 0 var(--ds-border-default); }
 .playground .controls .gj-m-selection-item:last-child .gj-m-selection-item-content { box-shadow: none; }
 .playground .controls .gj-m-selection-item-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
@@ -480,7 +480,7 @@
   transition: transform .2s ease;
 }
 .playground .controls .gj-m-switch::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
-.playground .controls .gj-m-switch:focus-visible { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
+.playground .controls .gj-m-switch:focus-visible { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: 2px; }
 .playground .controls .gj-m-switch[aria-checked="true"], .playground .controls .gj-m-switch:checked, .playground .controls .gj-m-switch.is-checked { background: var(--ds-feedback-brand); box-shadow: none; }
 .playground .controls .gj-m-switch[aria-checked="true"]::before, .playground .controls .gj-m-switch:checked::before, .playground .controls .gj-m-switch.is-checked::before { transform: translateX(calc(var(--gj-m-switch-w) - var(--gj-m-switch-knob) - 4px)); }
 .playground .controls .gj-m-switch-sm { --gj-m-switch-w: 32px; --gj-m-switch-h: var(--control-XXS); --gj-m-switch-knob: 16px; }
@@ -525,7 +525,7 @@
 }
 .playground .controls .gj-m-radio-input:checked + .gj-m-radio-icon, .playground .controls .gj-m-radio.is-checked .gj-m-radio-icon { box-shadow: none; }
 .playground .controls .gj-m-radio-input:checked + .gj-m-radio-icon::after, .playground .controls .gj-m-radio.is-checked .gj-m-radio-icon::after { display: block; }
-.playground .controls .gj-m-radio-input:focus-visible + .gj-m-radio-icon { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
+.playground .controls .gj-m-radio-input:focus-visible + .gj-m-radio-icon { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: 2px; }
 .playground .controls .gj-m-radio-label { min-width: 0; overflow-wrap: anywhere; }
 .playground .controls .gj-m-radio:has(> .gj-m-radio-input:disabled), .playground .controls .gj-m-radio.is-disabled { opacity: 0.4; cursor: not-allowed; }
 .playground .controls .gj-m-radio-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-24); min-width: 0; border: 0; margin: 0; padding: 0; }
@@ -569,7 +569,7 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpolyline points='5 9.375 8.75 13.125 15 6.875' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 .playground .controls .gj-m-checkbox-input:indeterminate + .gj-m-checkbox-icon::after, .playground .controls .gj-m-checkbox.is-indeterminate .gj-m-checkbox-icon::after { display: block; width: 12.5px; height: 2.5px; border-radius: var(--Radius-full); -webkit-mask: none; mask: none; }
-.playground .controls .gj-m-checkbox-input:focus-visible + .gj-m-checkbox-icon { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
+.playground .controls .gj-m-checkbox-input:focus-visible + .gj-m-checkbox-icon { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: 2px; }
 .playground .controls .gj-m-checkbox-label { min-width: 0; overflow-wrap: anywhere; }
 .playground .controls .gj-m-checkbox:has(> .gj-m-checkbox-input:disabled), .playground .controls .gj-m-checkbox.is-disabled { cursor: not-allowed; }
 .playground .controls .gj-m-checkbox:has(> .gj-m-checkbox-input:disabled) .gj-m-checkbox-label, .playground .controls .gj-m-checkbox.is-disabled .gj-m-checkbox-label { opacity: 0.4; }
@@ -623,8 +623,8 @@
 .playground .controls .gj-m-slider::-webkit-slider-thumb { width: var(--gj-m-slider-thumb); height: var(--gj-m-slider-thumb); margin-top: calc((var(--gj-m-slider-track) - var(--gj-m-slider-thumb)) / 2); border: 0; border-radius: 50%; background: var(--ds-background-container); box-shadow: var(--ds-effect-shadow-small); -webkit-appearance: none; appearance: none; }
 .playground .controls .gj-m-slider::-moz-range-thumb { width: var(--gj-m-slider-thumb); height: var(--gj-m-slider-thumb); border: 0; border-radius: 50%; background: var(--ds-background-container); box-shadow: var(--ds-effect-shadow-small); }
 .playground .controls .gj-m-slider:focus { outline: none; }
-.playground .controls .gj-m-slider:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
-.playground .controls .gj-m-slider:focus-visible::-moz-range-thumb { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
+.playground .controls .gj-m-slider:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: 2px; }
+.playground .controls .gj-m-slider:focus-visible::-moz-range-thumb { outline: 2px solid var(--ds-border-focused);outline-color:var(--ds-border-focused); outline-offset: 2px; }
 .playground .controls .gj-m-slider:disabled, .playground .controls .gj-m-slider.is-disabled, .playground .controls .gj-m-slider-step.is-disabled { opacity: 0.4; cursor: not-allowed; }
 .playground .controls .gj-m-slider-step { --gj-m-slider-n: 4; --gj-m-slider-inset: 13px; position: relative; display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; font-family: var(--ds-font-family-ui); }
 .playground .controls .gj-m-slider-labels { position: relative; height: var(--ds-type-p3-cn-r-line-height); margin: 0; padding: 0; list-style: none; color: var(--ds-text-tiatery); font-size: var(--ds-type-p3-cn-r-font-size); line-height: var(--ds-type-p3-cn-r-line-height); }
@@ -652,6 +652,9 @@
 .playground .controls .gj-m-table-head:has(> .gj-m-checkbox) { gap: 10px; }
 .playground .controls .gj-m-table-tip .gj-icon { width: 16px; height: 16px; }
 .playground .controls .gj-m-table-check .gj-m-checkbox { display: flex; width: 20px; }
+.playground .controls .gj-m-table :is(.gj-m-table-check, .gj-m-table-head) > .gj-m-checkbox::after {
+  left: 50%; right: auto; width: max(100%, 44px); transform: translate(-50%, -50%);
+}
 .playground .controls .gj-m-info-tip .gj-icon { width: 16px; height: 16px; }
 .playground .controls .gj-m-card-arrow .gj-icon { width: 20px; height: 20px; }
 .playground .controls .gj-m-chart-progress-detail-item > .gj-icon { flex: none; width: 16px; height: 16px; color: var(--ds-text-tiatery); }
@@ -679,7 +682,7 @@
 .playground .controls .gj-m-ai-task>.gj-m-checkbox::after {content:none}
 .playground .controls .gj-m-ai-task .gj-m-checkbox-icon {width:16px;height:16px}
 .playground .controls .gj-m-checkbox-agree .gj-m-checkbox-label {font-size:var(--ds-type-p5-cn-r-font-size);line-height:var(--ds-type-p5-cn-r-line-height);color:var(--ds-text-secondary)}
-.playground .controls .gj-m-checkbox-agree .gj-m-checkbox-label a {color:var(--ds-text-blue);text-decoration:none}
+.playground .controls .gj-m-checkbox-agree .gj-m-checkbox-label a {position:relative;z-index:1;color:var(--ds-text-blue);text-decoration:none}
 .playground .controls .gj-m-list-item.is-disabled .gj-m-switch {pointer-events:none}
 .playground .controls .gj-m-button.gj-m-button-option {height:auto;min-height:0;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;white-space:normal;text-align:left}
 .playground .controls .gj-m-button-option small {font-size:var(--ds-type-p4-cn-r-font-size);line-height:var(--ds-type-p4-cn-r-line-height)}

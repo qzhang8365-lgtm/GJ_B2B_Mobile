@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>国金移动端设计规范 · 字体 Typography</title>
-  <link rel="stylesheet" href="../../assets/styles/gj-b2b-mobile-tokens.css?v=20261020-display">
+  <link rel="stylesheet" href="../../assets/styles/gj-b2b-mobile-tokens.css?v=type-lineheight-1">
   <link rel="stylesheet" href="../site.css">
   <style>
     :root{--font:var(--ds-font-family-ui);--num:var(--ds-font-family-numeric);--tertiary:var(--ds-text-tiatery);--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
@@ -45,7 +45,7 @@
     @media(max-width:760px){.shell{padding:var(--docs-page-padding-compact)}.section{padding:20px}.intro h1{font-size:28px}.title-group{display:block}.section-heading{align-items:flex-start}.section-heading h2{font-size:22px}.weight-item{grid-template-columns:60px 1fr}.weight-rule{grid-column:1 / -1}.copyright{display:block}.num-scenarios{grid-template-columns:1fr}}
     .ty-dl{display:inline-flex;align-items:center;gap:8px;margin-top:20px;min-height:48px;padding:12px 28px;border-radius:10px;background:var(--ds-brand-gj-blue);color:#fff;text-decoration:none;font:600 16px/24px var(--ds-font-family-ui);box-shadow:0 6px 16px rgba(23,92,255,.25)}.ty-dl:hover{opacity:.92}.ty-dl .ic{width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
   </style>
-<script src="../_data/tokens.js?v=20261020-display"></script><script src="../phone-stage.js?v=20261216-mobile"></script></head>
+<script src="../_data/tokens.js?v=type-lineheight-1"></script><script src="../phone-stage.js?v=20261228-controls"></script></head>
 <body><main class="shell">
   <header class="intro"><div class="eyebrow">基础规范 · Foundations</div><h1>字体 Typography</h1><p>H5 中西文跟随运行设备的系统字体，数字样式使用 GJTypeDisplay。文字样式按整套使用，字号、行高、字重与字间距不拆开套用。示例按 375 基准显示（1rem = 100px），点击样式名或类名可复制。</p><a class="ty-dl" href="https://gjzq-ux-team.netlify.app/reports/font-downloads.html" target="_blank" rel="noopener"><span class="ic" style="--i:url('../../assets/icons/iconfont/icf_file_download.svg')" aria-hidden="true"></span>下载国金字体</a><p>重要金融数字优先 GJTypeDisplay，遵循组件字重。对比值比主要指标至少低一级。日期、时间及叙述中的数量随系统正文，日期默认常规字重。</p></header>
 
@@ -63,7 +63,7 @@
   </section>
 
   <section class="section"><div class="section-heading"><div class="title-group"><h2>中文文字样式</h2><span class="sub">Chinese type scale</span></div><span class="count" id="cnCount"></span></div>
-    <p class="section-desc">逐项展示样式名、字号、行高、字重、实际样例与使用说明。字号同时列出设计 px 与代码 rem。</p>
+    <p class="section-desc">逐项展示样式名、字号、行高、字重、实际样例与使用说明。字号同时列出设计 px 与代码 rem。同一字体家族、同一字号的不同字重默认使用相同行高。</p>
     <div class="type-table"><div class="type-head"><span>等级</span><span>字号</span><span>行高 / 字重</span><span>示例</span><span>使用场景</span></div><div id="cnRows"></div></div>
   </section>
 

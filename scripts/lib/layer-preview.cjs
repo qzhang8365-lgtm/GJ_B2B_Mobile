@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const general = require('./general-icons.cjs');
 const http = require('http');
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
@@ -10,7 +11,9 @@ async function preview(filename) {
   const roots = [path.resolve(__dirname, '../..'), path.dirname(path.resolve(filename))].map(p => fs.realpathSync(p));
   const server = http.createServer((request, response) => {
     try {
-      const file = fs.realpathSync(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+      const requested = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+      if (general.serve(requested, response)) return;
+      const file = fs.realpathSync(requested);
       if (!roots.some(root => file === root || file.startsWith(root + path.sep)) || !MIME[path.extname(file)] || !fs.statSync(file).isFile()) {
         response.writeHead(404).end();
         return;

@@ -11,11 +11,13 @@ const ROOT = path.resolve(__dirname, '..');
 const M = require(path.join(ROOT, 'assets/scripts/gj-m-markup.js'));
 const check = process.argv.includes('--check');
 M.root = '{ROOT}';
+const refs = require('./lib/references.cjs');
 const COMP = path.join(ROOT, 'references/components');
+if (refs.packed && !check) throw Error('修改模板请使用源码目录，安装包支持 --check');
 const bundle = {}; const stale = []; let n = 0;
 for (const d of fs.readdirSync(COMP).sort()) {
-  const f = path.join(COMP, d, 'mapping.json'); if (!fs.existsSync(f)) continue;
-  const m = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const f = path.join(COMP, d, 'mapping.json'); if (!refs.existsSync(f)) continue;
+  const m = JSON.parse(refs.readFileSync(f, 'utf8'));
   if (!m.templates) continue;
   bundle[d] = {};
   for (const [name, t] of Object.entries(m.templates)) {

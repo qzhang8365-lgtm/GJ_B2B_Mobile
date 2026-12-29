@@ -1,6 +1,6 @@
 {
-  "browser": "141.0.7390.37",
-  "date": "2026-10-14T07:18:18.026Z",
+  "browser": "159.0.8154.113",
+  "date": "2026-12-29T02:58:44.320Z",
   "viewports": [
     {
       "width": 320,
@@ -8,16 +8,16 @@
       "overflow": false,
       "inputSize": 16,
       "digitWidths": [
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125
       ],
       "types": [
         {
@@ -87,7 +87,7 @@
         {
           "name": "P1-CN-R",
           "fontSize": "15.36px",
-          "lineHeight": "23.8933px",
+          "lineHeight": "22.1867px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -127,7 +127,7 @@
         {
           "name": "P6_CN-R",
           "fontSize": "10px",
-          "lineHeight": "13.6533px",
+          "lineHeight": "11.9467px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -137,7 +137,7 @@
           "fontSize": "30.72px",
           "lineHeight": "44.3733px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -145,7 +145,7 @@
           "fontSize": "27.3067px",
           "lineHeight": "40.96px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -153,7 +153,7 @@
           "fontSize": "20.48px",
           "lineHeight": "30.72px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -161,7 +161,7 @@
           "fontSize": "17.0667px",
           "lineHeight": "25.6px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -169,7 +169,7 @@
           "fontSize": "15.36px",
           "lineHeight": "22.1867px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -177,7 +177,7 @@
           "fontSize": "13.6533px",
           "lineHeight": "20.48px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -185,7 +185,7 @@
           "fontSize": "10.24px",
           "lineHeight": "15.36px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -193,7 +193,7 @@
           "fontSize": "11.9467px",
           "lineHeight": "18.7733px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -201,7 +201,7 @@
           "fontSize": "30.72px",
           "lineHeight": "44.3733px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -209,7 +209,7 @@
           "fontSize": "27.3067px",
           "lineHeight": "40.96px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -217,7 +217,7 @@
           "fontSize": "20.48px",
           "lineHeight": "30.72px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -225,7 +225,7 @@
           "fontSize": "17.0667px",
           "lineHeight": "25.6px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -233,7 +233,7 @@
           "fontSize": "15.36px",
           "lineHeight": "22.1867px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -241,7 +241,7 @@
           "fontSize": "13.6533px",
           "lineHeight": "20.48px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -249,7 +249,7 @@
           "fontSize": "11.9467px",
           "lineHeight": "18.7733px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -257,7 +257,7 @@
           "fontSize": "10.24px",
           "lineHeight": "15.36px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         }
       ],
@@ -860,39 +860,39 @@
         },
         {
           "name": "Chart/CH02",
-          "backgroundColor": "rgb(249, 56, 56)"
-        },
-        {
-          "name": "Chart/CH03",
-          "backgroundColor": "rgb(18, 183, 106)"
-        },
-        {
-          "name": "Chart/CH04",
-          "backgroundColor": "rgb(251, 146, 60)"
-        },
-        {
-          "name": "Chart/CH05",
-          "backgroundColor": "rgb(245, 184, 0)"
-        },
-        {
-          "name": "Chart/CH06",
-          "backgroundColor": "rgb(34, 211, 238)"
-        },
-        {
-          "name": "Chart/CH07",
-          "backgroundColor": "rgb(14, 165, 233)"
-        },
-        {
-          "name": "Chart/CH08",
-          "backgroundColor": "rgb(47, 79, 184)"
-        },
-        {
-          "name": "Chart/CH09",
           "backgroundColor": "rgb(139, 92, 246)"
         },
         {
+          "name": "Chart/CH03",
+          "backgroundColor": "rgb(34, 211, 238)"
+        },
+        {
+          "name": "Chart/CH04",
+          "backgroundColor": "rgb(244, 114, 182)"
+        },
+        {
+          "name": "Chart/CH05",
+          "backgroundColor": "rgb(47, 79, 184)"
+        },
+        {
+          "name": "Chart/CH06",
+          "backgroundColor": "rgb(108, 233, 166)"
+        },
+        {
+          "name": "Chart/CH07",
+          "backgroundColor": "rgb(109, 159, 255)"
+        },
+        {
+          "name": "Chart/CH08",
+          "backgroundColor": "rgb(255, 217, 90)"
+        },
+        {
+          "name": "Chart/CH09",
+          "backgroundColor": "rgb(2, 132, 199)"
+        },
+        {
           "name": "Chart/CH10",
-          "backgroundColor": "rgb(236, 72, 153)"
+          "backgroundColor": "rgb(249, 168, 212)"
         },
         {
           "name": "Border/default",
@@ -1421,16 +1421,16 @@
       "overflow": false,
       "inputSize": 16,
       "digitWidths": [
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125
       ],
       "types": [
         {
@@ -1500,7 +1500,7 @@
         {
           "name": "P1-CN-R",
           "fontSize": "18px",
-          "lineHeight": "28px",
+          "lineHeight": "26px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -1540,7 +1540,7 @@
         {
           "name": "P6_CN-R",
           "fontSize": "10px",
-          "lineHeight": "16px",
+          "lineHeight": "14px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -1550,7 +1550,7 @@
           "fontSize": "36px",
           "lineHeight": "52px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1558,7 +1558,7 @@
           "fontSize": "32px",
           "lineHeight": "48px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1566,7 +1566,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1574,7 +1574,7 @@
           "fontSize": "20px",
           "lineHeight": "30px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1582,7 +1582,7 @@
           "fontSize": "18px",
           "lineHeight": "26px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1590,7 +1590,7 @@
           "fontSize": "16px",
           "lineHeight": "24px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1598,7 +1598,7 @@
           "fontSize": "12px",
           "lineHeight": "18px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1606,7 +1606,7 @@
           "fontSize": "14px",
           "lineHeight": "22px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1614,7 +1614,7 @@
           "fontSize": "36px",
           "lineHeight": "52px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1622,7 +1622,7 @@
           "fontSize": "32px",
           "lineHeight": "48px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1630,7 +1630,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1638,7 +1638,7 @@
           "fontSize": "20px",
           "lineHeight": "30px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1646,7 +1646,7 @@
           "fontSize": "18px",
           "lineHeight": "26px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1654,7 +1654,7 @@
           "fontSize": "16px",
           "lineHeight": "24px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1662,7 +1662,7 @@
           "fontSize": "14px",
           "lineHeight": "22px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -1670,7 +1670,7 @@
           "fontSize": "12px",
           "lineHeight": "18px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         }
       ],
@@ -2273,39 +2273,39 @@
         },
         {
           "name": "Chart/CH02",
-          "backgroundColor": "rgb(249, 56, 56)"
-        },
-        {
-          "name": "Chart/CH03",
-          "backgroundColor": "rgb(18, 183, 106)"
-        },
-        {
-          "name": "Chart/CH04",
-          "backgroundColor": "rgb(251, 146, 60)"
-        },
-        {
-          "name": "Chart/CH05",
-          "backgroundColor": "rgb(245, 184, 0)"
-        },
-        {
-          "name": "Chart/CH06",
-          "backgroundColor": "rgb(34, 211, 238)"
-        },
-        {
-          "name": "Chart/CH07",
-          "backgroundColor": "rgb(14, 165, 233)"
-        },
-        {
-          "name": "Chart/CH08",
-          "backgroundColor": "rgb(47, 79, 184)"
-        },
-        {
-          "name": "Chart/CH09",
           "backgroundColor": "rgb(139, 92, 246)"
         },
         {
+          "name": "Chart/CH03",
+          "backgroundColor": "rgb(34, 211, 238)"
+        },
+        {
+          "name": "Chart/CH04",
+          "backgroundColor": "rgb(244, 114, 182)"
+        },
+        {
+          "name": "Chart/CH05",
+          "backgroundColor": "rgb(47, 79, 184)"
+        },
+        {
+          "name": "Chart/CH06",
+          "backgroundColor": "rgb(108, 233, 166)"
+        },
+        {
+          "name": "Chart/CH07",
+          "backgroundColor": "rgb(109, 159, 255)"
+        },
+        {
+          "name": "Chart/CH08",
+          "backgroundColor": "rgb(255, 217, 90)"
+        },
+        {
+          "name": "Chart/CH09",
+          "backgroundColor": "rgb(2, 132, 199)"
+        },
+        {
           "name": "Chart/CH10",
-          "backgroundColor": "rgb(236, 72, 153)"
+          "backgroundColor": "rgb(249, 168, 212)"
         },
         {
           "name": "Border/default",
@@ -2834,16 +2834,16 @@
       "overflow": false,
       "inputSize": 19.2,
       "digitWidths": [
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125
       ],
       "types": [
         {
@@ -2913,7 +2913,7 @@
         {
           "name": "P1-CN-R",
           "fontSize": "21.6px",
-          "lineHeight": "33.6px",
+          "lineHeight": "31.2px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -2953,7 +2953,7 @@
         {
           "name": "P6_CN-R",
           "fontSize": "12px",
-          "lineHeight": "19.2px",
+          "lineHeight": "16.8px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -2963,7 +2963,7 @@
           "fontSize": "43.2px",
           "lineHeight": "62.4px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -2971,7 +2971,7 @@
           "fontSize": "38.4px",
           "lineHeight": "57.6px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -2979,7 +2979,7 @@
           "fontSize": "28.8px",
           "lineHeight": "43.2px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -2987,7 +2987,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -2995,7 +2995,7 @@
           "fontSize": "21.6px",
           "lineHeight": "31.2px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3003,7 +3003,7 @@
           "fontSize": "19.2px",
           "lineHeight": "28.8px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3011,7 +3011,7 @@
           "fontSize": "14.4px",
           "lineHeight": "21.6px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3019,7 +3019,7 @@
           "fontSize": "16.8px",
           "lineHeight": "26.4px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3027,7 +3027,7 @@
           "fontSize": "43.2px",
           "lineHeight": "62.4px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3035,7 +3035,7 @@
           "fontSize": "38.4px",
           "lineHeight": "57.6px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3043,7 +3043,7 @@
           "fontSize": "28.8px",
           "lineHeight": "43.2px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3051,7 +3051,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3059,7 +3059,7 @@
           "fontSize": "21.6px",
           "lineHeight": "31.2px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3067,7 +3067,7 @@
           "fontSize": "19.2px",
           "lineHeight": "28.8px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3075,7 +3075,7 @@
           "fontSize": "16.8px",
           "lineHeight": "26.4px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -3083,7 +3083,7 @@
           "fontSize": "14.4px",
           "lineHeight": "21.6px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         }
       ],
@@ -3686,39 +3686,39 @@
         },
         {
           "name": "Chart/CH02",
-          "backgroundColor": "rgb(249, 56, 56)"
-        },
-        {
-          "name": "Chart/CH03",
-          "backgroundColor": "rgb(18, 183, 106)"
-        },
-        {
-          "name": "Chart/CH04",
-          "backgroundColor": "rgb(251, 146, 60)"
-        },
-        {
-          "name": "Chart/CH05",
-          "backgroundColor": "rgb(245, 184, 0)"
-        },
-        {
-          "name": "Chart/CH06",
-          "backgroundColor": "rgb(34, 211, 238)"
-        },
-        {
-          "name": "Chart/CH07",
-          "backgroundColor": "rgb(14, 165, 233)"
-        },
-        {
-          "name": "Chart/CH08",
-          "backgroundColor": "rgb(47, 79, 184)"
-        },
-        {
-          "name": "Chart/CH09",
           "backgroundColor": "rgb(139, 92, 246)"
         },
         {
+          "name": "Chart/CH03",
+          "backgroundColor": "rgb(34, 211, 238)"
+        },
+        {
+          "name": "Chart/CH04",
+          "backgroundColor": "rgb(244, 114, 182)"
+        },
+        {
+          "name": "Chart/CH05",
+          "backgroundColor": "rgb(47, 79, 184)"
+        },
+        {
+          "name": "Chart/CH06",
+          "backgroundColor": "rgb(108, 233, 166)"
+        },
+        {
+          "name": "Chart/CH07",
+          "backgroundColor": "rgb(109, 159, 255)"
+        },
+        {
+          "name": "Chart/CH08",
+          "backgroundColor": "rgb(255, 217, 90)"
+        },
+        {
+          "name": "Chart/CH09",
+          "backgroundColor": "rgb(2, 132, 199)"
+        },
+        {
           "name": "Chart/CH10",
-          "backgroundColor": "rgb(236, 72, 153)"
+          "backgroundColor": "rgb(249, 168, 212)"
         },
         {
           "name": "Border/default",
@@ -4247,16 +4247,16 @@
       "overflow": false,
       "inputSize": 19.2,
       "digitWidths": [
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125
       ],
       "types": [
         {
@@ -4326,7 +4326,7 @@
         {
           "name": "P1-CN-R",
           "fontSize": "21.6px",
-          "lineHeight": "33.6px",
+          "lineHeight": "31.2px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -4366,7 +4366,7 @@
         {
           "name": "P6_CN-R",
           "fontSize": "12px",
-          "lineHeight": "19.2px",
+          "lineHeight": "16.8px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -4376,7 +4376,7 @@
           "fontSize": "43.2px",
           "lineHeight": "62.4px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4384,7 +4384,7 @@
           "fontSize": "38.4px",
           "lineHeight": "57.6px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4392,7 +4392,7 @@
           "fontSize": "28.8px",
           "lineHeight": "43.2px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4400,7 +4400,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4408,7 +4408,7 @@
           "fontSize": "21.6px",
           "lineHeight": "31.2px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4416,7 +4416,7 @@
           "fontSize": "19.2px",
           "lineHeight": "28.8px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4424,7 +4424,7 @@
           "fontSize": "14.4px",
           "lineHeight": "21.6px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4432,7 +4432,7 @@
           "fontSize": "16.8px",
           "lineHeight": "26.4px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4440,7 +4440,7 @@
           "fontSize": "43.2px",
           "lineHeight": "62.4px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4448,7 +4448,7 @@
           "fontSize": "38.4px",
           "lineHeight": "57.6px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4456,7 +4456,7 @@
           "fontSize": "28.8px",
           "lineHeight": "43.2px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4464,7 +4464,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4472,7 +4472,7 @@
           "fontSize": "21.6px",
           "lineHeight": "31.2px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4480,7 +4480,7 @@
           "fontSize": "19.2px",
           "lineHeight": "28.8px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4488,7 +4488,7 @@
           "fontSize": "16.8px",
           "lineHeight": "26.4px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -4496,7 +4496,7 @@
           "fontSize": "14.4px",
           "lineHeight": "21.6px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         }
       ],
@@ -5099,39 +5099,39 @@
         },
         {
           "name": "Chart/CH02",
-          "backgroundColor": "rgb(249, 56, 56)"
-        },
-        {
-          "name": "Chart/CH03",
-          "backgroundColor": "rgb(18, 183, 106)"
-        },
-        {
-          "name": "Chart/CH04",
-          "backgroundColor": "rgb(251, 146, 60)"
-        },
-        {
-          "name": "Chart/CH05",
-          "backgroundColor": "rgb(245, 184, 0)"
-        },
-        {
-          "name": "Chart/CH06",
-          "backgroundColor": "rgb(34, 211, 238)"
-        },
-        {
-          "name": "Chart/CH07",
-          "backgroundColor": "rgb(14, 165, 233)"
-        },
-        {
-          "name": "Chart/CH08",
-          "backgroundColor": "rgb(47, 79, 184)"
-        },
-        {
-          "name": "Chart/CH09",
           "backgroundColor": "rgb(139, 92, 246)"
         },
         {
+          "name": "Chart/CH03",
+          "backgroundColor": "rgb(34, 211, 238)"
+        },
+        {
+          "name": "Chart/CH04",
+          "backgroundColor": "rgb(244, 114, 182)"
+        },
+        {
+          "name": "Chart/CH05",
+          "backgroundColor": "rgb(47, 79, 184)"
+        },
+        {
+          "name": "Chart/CH06",
+          "backgroundColor": "rgb(108, 233, 166)"
+        },
+        {
+          "name": "Chart/CH07",
+          "backgroundColor": "rgb(109, 159, 255)"
+        },
+        {
+          "name": "Chart/CH08",
+          "backgroundColor": "rgb(255, 217, 90)"
+        },
+        {
+          "name": "Chart/CH09",
+          "backgroundColor": "rgb(2, 132, 199)"
+        },
+        {
           "name": "Chart/CH10",
-          "backgroundColor": "rgb(236, 72, 153)"
+          "backgroundColor": "rgb(249, 168, 212)"
         },
         {
           "name": "Border/default",
@@ -5660,16 +5660,16 @@
       "overflow": false,
       "inputSize": 19.2,
       "digitWidths": [
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83,
-        83
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125,
+        78.125
       ],
       "types": [
         {
@@ -5739,7 +5739,7 @@
         {
           "name": "P1-CN-R",
           "fontSize": "21.6px",
-          "lineHeight": "33.6px",
+          "lineHeight": "31.2px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -5779,7 +5779,7 @@
         {
           "name": "P6_CN-R",
           "fontSize": "12px",
-          "lineHeight": "19.2px",
+          "lineHeight": "16.8px",
           "fontWeight": "400",
           "fontFamily": "system-ui, sans-serif",
           "fontVariantNumeric": "normal"
@@ -5789,7 +5789,7 @@
           "fontSize": "43.2px",
           "lineHeight": "62.4px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5797,7 +5797,7 @@
           "fontSize": "38.4px",
           "lineHeight": "57.6px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5805,7 +5805,7 @@
           "fontSize": "28.8px",
           "lineHeight": "43.2px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5813,7 +5813,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5821,7 +5821,7 @@
           "fontSize": "21.6px",
           "lineHeight": "31.2px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5829,7 +5829,7 @@
           "fontSize": "19.2px",
           "lineHeight": "28.8px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5837,7 +5837,7 @@
           "fontSize": "14.4px",
           "lineHeight": "21.6px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5845,7 +5845,7 @@
           "fontSize": "16.8px",
           "lineHeight": "26.4px",
           "fontWeight": "700",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5853,7 +5853,7 @@
           "fontSize": "43.2px",
           "lineHeight": "62.4px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5861,7 +5861,7 @@
           "fontSize": "38.4px",
           "lineHeight": "57.6px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5869,7 +5869,7 @@
           "fontSize": "28.8px",
           "lineHeight": "43.2px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5877,7 +5877,7 @@
           "fontSize": "24px",
           "lineHeight": "36px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5885,7 +5885,7 @@
           "fontSize": "21.6px",
           "lineHeight": "31.2px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5893,7 +5893,7 @@
           "fontSize": "19.2px",
           "lineHeight": "28.8px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5901,7 +5901,7 @@
           "fontSize": "16.8px",
           "lineHeight": "26.4px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         },
         {
@@ -5909,7 +5909,7 @@
           "fontSize": "14.4px",
           "lineHeight": "21.6px",
           "fontWeight": "500",
-          "fontFamily": "GJType, system-ui, sans-serif",
+          "fontFamily": "GJTypeDisplay, system-ui, sans-serif",
           "fontVariantNumeric": "tabular-nums"
         }
       ],
@@ -6512,39 +6512,39 @@
         },
         {
           "name": "Chart/CH02",
-          "backgroundColor": "rgb(249, 56, 56)"
-        },
-        {
-          "name": "Chart/CH03",
-          "backgroundColor": "rgb(18, 183, 106)"
-        },
-        {
-          "name": "Chart/CH04",
-          "backgroundColor": "rgb(251, 146, 60)"
-        },
-        {
-          "name": "Chart/CH05",
-          "backgroundColor": "rgb(245, 184, 0)"
-        },
-        {
-          "name": "Chart/CH06",
-          "backgroundColor": "rgb(34, 211, 238)"
-        },
-        {
-          "name": "Chart/CH07",
-          "backgroundColor": "rgb(14, 165, 233)"
-        },
-        {
-          "name": "Chart/CH08",
-          "backgroundColor": "rgb(47, 79, 184)"
-        },
-        {
-          "name": "Chart/CH09",
           "backgroundColor": "rgb(139, 92, 246)"
         },
         {
+          "name": "Chart/CH03",
+          "backgroundColor": "rgb(34, 211, 238)"
+        },
+        {
+          "name": "Chart/CH04",
+          "backgroundColor": "rgb(244, 114, 182)"
+        },
+        {
+          "name": "Chart/CH05",
+          "backgroundColor": "rgb(47, 79, 184)"
+        },
+        {
+          "name": "Chart/CH06",
+          "backgroundColor": "rgb(108, 233, 166)"
+        },
+        {
+          "name": "Chart/CH07",
+          "backgroundColor": "rgb(109, 159, 255)"
+        },
+        {
+          "name": "Chart/CH08",
+          "backgroundColor": "rgb(255, 217, 90)"
+        },
+        {
+          "name": "Chart/CH09",
+          "backgroundColor": "rgb(2, 132, 199)"
+        },
+        {
           "name": "Chart/CH10",
-          "backgroundColor": "rgb(236, 72, 153)"
+          "backgroundColor": "rgb(249, 168, 212)"
         },
         {
           "name": "Border/default",

@@ -23,7 +23,7 @@ async function main() {
   if (!size || Number(size[1]) < 1 || Number(size[2]) < 1) throw new Error('viewport 需要使用宽x高，如 375x812');
   if (options.strict && !options.capture) throw new Error('--strict 需要与 --capture 一起使用');
   const original = fs.readFileSync(filename, 'utf8');
-  const next = embed(original);
+  const next = embed(require('./lib/color-source.cjs').normalizeHTML(original), options);
   if (options.check && original !== next) throw new Error('图层携带区块缺失或已过期：' + filename);
   if (!options.check && next !== original) fs.writeFileSync(filename, next);
   if (!options.capture) {

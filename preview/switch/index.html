@@ -20,7 +20,7 @@
     .lab>div{width:100%}
     @media(max-width:960px){.grid2{grid-template-columns:1fr}}
   </style>
-  <script src="../phone-stage.js?v=20261216-mobile"></script>
+  <script src="../phone-stage.js?v=20261228-controls"></script>
 </head>
 <body>
 <main class="docs-shell">
@@ -82,10 +82,10 @@
 </main>
 <script>
 (()=>{
-  const sw=(on,o={})=>`<button type="button" class="gj-m-switch${o.sm?' gj-m-switch-sm':''}" role="switch" aria-checked="${!!on}"${o.dis?' disabled':''}${o.label?` aria-label="${o.label}"`:''}></button>`;
+  const sw=(on,o={})=>`<button type="button" class="gj-m-switch${o.sm?' gj-m-switch-sm':''}" role="switch" aria-checked="${!!on}"${o.dis?' disabled':''} aria-label="${o.label||(o.dis?(on?'交易通知':'审批提醒'):o.sm?(on?'客户编号':'风险等级'):(on?'消息通知':'自动保存'))}"></button>`;
   const row=(t,on,o={})=>`<div class="gj-m-list-item${o.dis?' is-disabled':''}" data-row${o.dis?' aria-disabled="true"':''}><span class="gj-m-list-item-content"><span class="gj-m-list-item-main"><span class="gj-m-list-item-text">${t}</span>${o.desc?`<span class="gj-m-list-item-desc">${o.desc}</span>`:''}</span><span class="gj-m-list-item-action">${sw(on,Object.assign({label:t},o,{dis:0})).replace('role="switch"','role="switch"'+(o.dis?' aria-disabled="true"':''))}</span></span></div>`;
   const CSS='html,body{overflow-y:hidden}.scr{width:100%;max-width:3.75rem;margin:0 auto;padding:.16rem var(--space-page-margin-x);background:var(--ds-background-container);box-sizing:border-box}.scr.g{background:var(--ds-background-background)}.scr.l{padding:.12rem 0;background:var(--ds-background-background)}'+
-    '.row{display:flex;align-items:center;justify-content:center;gap:.32rem}.tip{padding:.08rem var(--space-page-margin-x) 0;font-size:.13rem;line-height:.2rem;color:var(--ds-text-tiatery)}.err{color:var(--ds-feedback-error-rise)}'+
+    '.row{display:flex;align-items:center;justify-content:center;gap:.32rem;flex-wrap:wrap}@media(max-width:319px){.row:has(>:nth-child(4)){display:grid;grid-template-columns:repeat(2,max-content);gap:.16rem .32rem}}.tip{padding:.08rem var(--space-page-margin-x) 0;font-size:.13rem;line-height:.2rem;color:var(--ds-text-tiatery)}.err{color:var(--ds-feedback-error-rise)}'+
     '';
   const show=(k,html)=>GJPhone.swatch(document.querySelector('[data-demo="'+k+'"]'),{html,css:CSS,height:'auto'});
   show('zD',`<div class="scr"><div class="row">${sw(0)}${sw(1)}</div></div>`);

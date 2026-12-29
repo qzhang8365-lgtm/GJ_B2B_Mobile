@@ -11,6 +11,8 @@ import json, os, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'references/components'
 CLOSED = re.compile(r"已关闭|已修复|已定|已处理|closed|✅|已确认|已解决|已完成|已同步|已按|不需处理|无需处理")
 ROW = re.compile(r"^\|\s*([A-Z]{1,5}-M-\d+)([^|]*)\|([^|]*)\|")
+if (ROOT.parent/'guide-index.json').exists():
+    raise SystemExit('请在完整源码目录同步组件目录，安装包内规范只读')
 inv_path = ROOT / 'inventory.json'
 inv = json.loads(inv_path.read_text(encoding='utf-8'))
 changed = []

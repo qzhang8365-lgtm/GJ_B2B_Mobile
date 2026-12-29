@@ -1,10 +1,17 @@
 # 国金 B 端设计 Skill（移动端）
 
+**v1.1.0 · 2026-12-29**　核实 30 个文字样式与 267 个变量 Key。HTML 统一组件、文字与变量标记，保留图层导出。新增增量验收与离线预览，精简安装文件，同步组件基座、控制面板与验证页。
+
+
 面向国金内部员工使用的 B 端移动产品（H5 / 小程序）的设计系统 Skill。它把 Figma 移动端规范中的 Token、组件、页面模式，以及设计审查沉淀下来的页面生成规则整理成 AI 可读取的资料，用于生成高保真原型、检查已有页面和辅助组件选型。
 
 - 设计源：[【移动端】新版 B 端设计规范（Figma）](https://www.figma.com/design/KCpwE2Lh1yCGQ86y8ckYFN)
 - 设计基准：375 × 812 逻辑画板，按屏宽换算 rem 适配，320–359 宽度单独兜底
 - 不适用：PC 端页面、面向消费者的产品、推断真实前端组件库 API
+
+## 独立安装后的增量验收
+
+在本端 Skill 根目录执行 `npm ci --include=dev` 和 `npx playwright install chromium` 准备验收依赖。运行 `node scripts/ui-acceptance/incremental.cjs --check` 核对随包基线，使用 `node scripts/ui-acceptance/incremental.cjs --list tag` 查看受影响页面，去掉 `--list` 开始复测。无需安装另一端。个人报告和缓存保存在安装目录之外，详见[共用验收说明](scripts/ui-acceptance/README.md)。
 
 ## 快速开始
 
@@ -105,12 +112,13 @@ python3 -m http.server 8000
 4. GitHub 上新建 Release，标签 `v<版本>`，上传 `dist/` 里的 zip。附件名必须与 `release.json` 的 `file` 一致，下载地址为 `https://github.com/qzhang8365-lgtm/GJ_B2B_Mobile/releases/download/v<版本>/<file>`。
 5. 规范网站由 Netlify 从仓库部署（发布目录为根目录、无构建命令）；根目录 `index.html` 跳转到 `preview/index.html`。不要改用 `_redirects` 的 200 重写：规范站用相对路径，地址停在根路径时样式与图标会加载失败。
 
-发布包内容：SKILL.md、package.json、README.md、references、assets、preview、scripts；不带端到端示例与过程文档（`planning/`）、截图与核对记录。包内规范站的「页面模式」页会隐藏端到端示例区块并说明去处。
+发布包内容：SKILL.md、package.json、package-lock.json、README.md、references、assets、preview、scripts；不带端到端示例与过程文档（`planning/`）、截图与核对记录。包内规范站的「页面模式」页会隐藏端到端示例区块并说明去处。
 
 ## 版本
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |
+| v1.1.0 | 2026-12-29 | 同步 30 个 Figma 文字样式和 267 个变量 Key，统一 HTML 导入标记，增加独立增量验收、离线预览和精简安装包。 |
 | v1.0.3 | 2026-12-16 | 12 月 17 日补充指标分层、跨记录共享列宽、分行对齐与长值处理规则。更新 Metric 预览的规格矩阵、缺省示例、三种对齐、同级与主次布局、趋势和交互演示。 新增股票概念色块与交互预览，补齐 L1–L5 页签规格矩阵、推荐搭配和多层间距规则。调整底部弹窗主标题、图表刻度和锚点，完善金融数据层级、筛选、缺省状态、参考画幅保留及图层来源校验。 |
 | v1.0.2 | 2026-10-29 | 新增 AI 对话底部输入框（单行、模式、展开、录音滚动波形、识别中）；新增 220 员工端业务组件（章节标题、客户标签、待办、客户动态 / APP 触达卡片、任务步骤条、分享面板），可供其它业务复用或做变体；新增业务图标清单（AI 发送、220 员工端、分享渠道）；图标资源同步为 382 个。 |
 | v1.0.1 | 2026-10-22 | 增加升级自检与自动更新；发布包补齐 package.json、校验版本一致性，保留用户依赖并将备份放入 ~/.cache。 |

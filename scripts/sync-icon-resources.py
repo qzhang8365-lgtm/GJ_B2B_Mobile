@@ -14,12 +14,20 @@ def emit(path,text):
  if args.check:assert dst.exists() and dst.read_text()==text,'Stale: '+str(path)
  elif not dst.exists() or dst.read_text()!=text:dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(text)
 manifest=json.loads((root/'references/icons/manifest.json').read_text());icons=manifest['icons'];font=readjs('assets/icons/iconfont/font/iconfont-map.js','ICONFONT_MAP')
+cachejs=root/'assets/icons/icon-content.js';cachejson=root/'assets/icons/icon-content.json'
+cache=readjs('assets/icons/icon-content.js','GJ_ICON_CONTENT') if cachejs.exists() else json.loads(cachejson.read_text())
+bundled = not any((root/'assets/icons/iconfont').glob('*.svg'))
+if bundled and not args.check:
+ raise SystemExit('请在保留独立 SVG 的源码目录同步资源。安装包可使用 --check。')
+def icon_text(item):
+ if not bundled:return (root/'assets/icons'/item['file']).read_text()
+ return cache['svg'][pathlib.Path(item['file']).name]
 assert len(icons)==manifest['count']
 assert collections.Counter(x['style'] for x in icons)=={style:len(entries) for style,entries in font.items()}
 assert len({i['name'] for i in icons})==len(icons)
 for i in icons:
  assert i['name'] in font[i['style']],i['name']
- assert (root/'assets/icons'/i['file']).is_file()
+ assert '<svg' in icon_text(i)
  assert font[i['style']][i['name']]['unicode']=='U+'+font[i['style']][i['name']]['codepoint'].lstrip('\\')
 assert font['fill']['icf_system_delete-fill']['codepoint']=='F080'
 # Keep historical runtime alias tables intact, separate from the canonical list.
@@ -41,14 +49,12 @@ for i in sm['icons']:
  for field in ['sourceNodeId','sourceVerifiedOn']:
   if field in byname[canonical]:i[field]=byname[canonical][field]
   else:i.pop(field,None)
- emit(pathlib.Path('assets/icons/general')/i['file'],(root/'assets/icons'/byname[canonical]['file']).read_text())
+ emit(pathlib.Path('assets/icons/general')/i['file'],icon_text(byname[canonical]))
 sm['count']=len(sm['icons']);sm['relationship']['role']='derived-svg-audit-mirror';sm['relationship']['verification']={'sourceCount':len(sm['icons']),'compiledSystemCount':sum(i['category']=='System' for i in icons),'byteIdenticalSvgCount':sum(byname[i['compiledName']]['category']=='System' for i in sm['icons']),'categoryReassignments':['system/icon-attachment.svg → File/icf_file_attachment','system/link-line.svg → File/icf_file_link-line'],'note':'Derived audit mirror synchronized 2026-10-26 from current canonical SVG. Includes 2 File-class aliases; not an independent selectable catalog or original Figma export. Existing source filenames preserved.'}
 emit('references/icons/system-manifest.json',json.dumps(sm,ensure_ascii=False,indent=2)+'\n')
 emit('assets/icons/general/system-icons.js','window.SYSTEM_ICONS='+json.dumps(sm['icons'],ensure_ascii=False,separators=(',',':'))+';\n')
 # Source text for copy/download uses the exact canonical SVG; retain other catalogs.
-cachejs=root/'assets/icons/icon-content.js';cachejson=root/'assets/icons/icon-content.json'
-cache=readjs('assets/icons/icon-content.js','GJ_ICON_CONTENT') if cachejs.exists() else json.loads(cachejson.read_text())
-for i in icons:cache['svg'][pathlib.Path(i['file']).name]=(root/'assets/icons'/i['file']).read_text()
+for i in icons:cache['svg'][pathlib.Path(i['file']).name]=icon_text(i)
 for i in sm['icons']:
  name=pathlib.Path(i['file']).name
  if name in cache['svg']:cache['svg'][name]=(root/'assets/icons/general'/i['file']).read_text()
@@ -60,5 +66,5 @@ for style in ['line','fill']:
  def fonturl(m):
   file=m[1];h=hashlib.sha256((root/'assets/icons/iconfont/font'/file).read_bytes()).hexdigest()[:12];return 'url("'+file+'?v='+h+'")'
  css=re.sub(r'url\("([^"?]+\.(?:woff2?|ttf))(?:\?[^\"]*)?"\)',fonturl,css);emit(path,css)
-rev=hashlib.sha256(''.join((root/'assets/icons'/i['file']).read_text() for i in icons).encode()).hexdigest()[:12]
+rev=hashlib.sha256(''.join(icon_text(i) for i in icons).encode()).hexdigest()[:12]
 print(json.dumps({'root':str(root),'count':len(icons),'styles':dict(collections.Counter(i['style'] for i in icons)),'revision':rev,'auditMirrors':len(sm['icons']),'check':args.check},ensure_ascii=False))

@@ -69,3 +69,9 @@ button, input, select, textarea { font-family: inherit; }
 统一机器包保留 figmaId / figmaKey，CSS 提供实现值。页面使用 embed-icons 或 export-layers 后，来源目录和图层采集模块随 HTML 携带，契约见 [layer-export.md](../layer-export.md)。CSS 计算值、原始表达式、Variable 引用及 Text / Effect / Paint / Grid Style 分开记录。
 
 直接 Token 引用、计算表达式、显式样式声明和动态状态分别验收。实际 CSS px 与设计原值受 rem、画幅和字号下限影响，回写时不能把两者混为一值。语义间距无独立 Figma Key，保留其别名链至基础间距。未知来源保留实际值并列出待核对项。
+
+## Figma 文字样式交付元数据（2026-12-28）
+
+30 项 TEXT Style Key 已比对；N2_NUM-M 更新为源库当前 Key，旧本地 ID 不再作为当前 ID 使用。2026-12-29 重新读取本库，16 个数字样式均为 GJTypeDisplay，与网页登记一致。267 个颜色/尺寸 Key 与源库一致；Interval/space12 的源名称现为 Interval/space-12，Key 与 CSS 名 --space-12 均不变。
+
+生成时使用原样式 CSS + 显式 data-gj-text-style，embed-icons 补入可靠的 data-figma-text-style-key；字体或源 Key 冲突不强绑。插件必须独立处理样式与变量，实际 Figma 绑定另验。

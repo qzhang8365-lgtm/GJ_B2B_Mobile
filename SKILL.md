@@ -5,6 +5,16 @@ description: 为国金内部员工使用的 B 端移动端产品生成或检查�
 
 # 国金 B 端移动端设计系统
 
+## 精简安装包的本地使用
+
+若存在 `preview/pages.js`，直接打开 `preview/index.html` 进行离线预览，使用导航切换页面。组件清单中的 `preview/…/index.html` 是逻辑路径。增量验收继续使用原页面路径或组件 ID，按单页及实际资源判定影响范围。可用 `node scripts/lib/references.cjs preview/button/index.html` 读取原页面。图片与辅助图标按原路径生成，需要单独文件时用 `node scripts/lib/general-icons.cjs --extract <原路径> <新文件路径>` 按需提取。业务页面使用原有资源归档和内嵌流程，不复制预览合集。开发测试用例在源码工作区运行。
+
+## 读取组件资料
+
+先按下文的组件索引定位组件。安装包中如有 `references/guide-index.json`，本文件及规范里提到的 rules.md、mapping.json、schema.json、audit.md 等是逻辑路径。直接打开 `references/components/<id>/guide.md`，按原路径标题查找对应段落，保持任务规定的阅读顺序和范围。移动端的 colors、dimensions、controls、spacing-semantic、styles、typography 六份 Token 源数据按原路径收在 `references/tokens/sources.md`，统一 Token 包和目录索引仍可直接读取。
+
+支持 Node 的环境可用 `node scripts/lib/references.cjs references/components/button/mapping.json` 单独读取原文，把参数换成索引中的任一原路径即可。无 Node 时直接按标题读 Markdown，不需要解包或加载全部组件。引用出处沿用原路径。遇到缺失或校验异常时报告具体路径。维护规范时在源码目录编辑原文件，合并文档由打包脚本生成。
+
 ## 范围与边界
 
 服务于产品经理的原型生成与规范化，以及前端开发所需的设计说明、组件覆盖检查和页面还原。业务包括内部管理平台、项目跟踪、表单填写和人事流程。优先支持移动网页/H5；每次任务仍须确认实际运行容器与目标设备。iOS、Android 原生界面或其他容器的专属规则须另有依据，不将 H5 规则直接套用。
@@ -45,6 +55,33 @@ description: 为国金内部员工使用的 B 端移动端产品生成或检查�
 
 局部替换不自动套用桌面撑满、多列或新外框。组件尺寸冲突先在约定画幅实测，不凭预判重排；按PR-036～038保留行分组和字段关系，优先局部可伸缩内容、已有紧凑变体或组件内滚动，完整保留重要数据和操作；确须改变整体画幅、区域结构或交互时，列出具体冲突、影响和建议方案，再请求尚未获得的确认，不受影响的工作继续执行。
 
+## 颜色变量与导入检查
+
+- 文字、背景、边框、图标按语义引用已登记的颜色 Token。优先单独写 color、background-color、border-color、fill、stroke。边框有单边差异时保留对应方向。自定义别名应能沿 var() 追溯到来源，不能按相同色值猜 Key。无母版绑定的间距和尺寸保留实测值。
+- 渐变逐个保留色标来源，阴影保留颜色引用，伪元素单独检查。涉及混色、透明度或多个来源时保留表达式，不能把结果强绑到其中一个变量。自定义业务色单列说明。
+- embed-icons.cjs 为内嵌样式和行内样式中可识别的边框、轮廓简写补齐独立颜色声明。--check 检查这些声明。外链样式和动态生成样式在源文件处理。交付时分别核查 CSS 来源、插件提取的各属性 token、Figma 实际绑定。组件 Key 命中或截图一致不能替代变量验收。插件未识别的来源列为待联调。
+- 可用 `node scripts/audit-colors.cjs 文件.json` 复核插件 extractPage 的单页结果或移动端图层快照。前者按 RGBA 记录列出缺少 Token 的路径，含备用图层和重复项。后者检查已声明的颜色来源是否有 Key，并列出待确认表达式。结果只用于复核，不能当成实际 Figma 绑定数。
+
+## 文字样式 Key 与静态导入验收
+
+- 选定本端已登记的完整文字样式时，在实际文字承载元素标记 `data-gj-text-style="<规范样式原名>"`；交付运行 `embed-icons.cjs` 会从本端统一 Token JSON 补充 `data-figma-text-style-key`。不得根据相同字号/字重、页面宽度或另一端样式猜 Key。已经明确标注的 Key 冲突由 `--check` 拒绝；未标注的文字不自动绑定。
+- TEXT Style Key 与独立字体变量 Key 是不同机制。样式 Key 命中不保证插件识别、库已发布、实际绑定或视觉一致。检查实际字号/行高/字重和字体来源；数字字体与源样式冲突时保留批准的网页样式，标记待核实。非 375 的移动端画幅要确认 Figma 实际目标尺寸与 rem 换算；不得因绑定而回退到 375 尺寸。
+- 静态导入的渐变优先逐个保留真实色标 `var()`，单边边框只在其他边视觉不受影响时补通用 `border-color`。伪元素的 Token 若插件丢失，仅对明确确认的装饰性静态状态可使用 `scripts/lib/color-source.cjs` 的 `prepareStaticColorPlan(page, plan, {baselineScreenshot})`：指定 selector/pseudo/count/Token 声明，严格对比同条件截图，失败撤销；正式序列化输出须重新加载复验。不要修改网页站点、交互源、图标/内容/触控伪元素。无来源的业务尺寸/圆角或混色结果保留实测值。
+- 验收分别报告声明来源、IR Key、Figma 实际绑定及视觉差异；明确区分有意固定值、无 Key、未提取、数值/字体冲突、未发布/无权限和未验证状态。不得将 IR 提取通过称为 Figma 绑定通过。
+
+
+## 属性级显式变量 Key 交付协议
+
+- 生成使用已登记语义变量的 HTML 时，将实际使用的属性和真实 Token 名在目标元素写入 `data-gj-variable-tokens='{"background-color":"--ds-background-container","border-radius":"<本端真实圆角 Token>"}'`。双端 `embed-icons.cjs` 通过本端变量登记表补出 `data-figma-variables`，每个属性为 `{token,key,type}`，其中 key 是真实 Figma Variable Key，type 是 COLOR/FLOAT；CSS 仍负责视觉。组件母版、文字样式原有 Key 协议不变，已有原生实例内部变量绑定优先保留。
+- 明示属性级来源，不以数值匹配推导变量。同一个颜色/数值可有多个语义 Key；按声明的本端语义选择，禁止跨端复用同名 Key。四边间距/边框、各角圆角、row-gap/column-gap 分别声明；渐变单层色标使用 `background-image.stop[0]` 等，装饰伪元素例如 `::after.background-color`。混色、非直接来源、复杂表达式、无登记业务值保持原 CSS 并记录待插件适配；不要制造 Key。如修改来源需同步更新/删除过期输出字段再生成。
+- `node scripts/embed-icons.cjs <页面.html> --check` 校验生成的属性 Key。可用 `node scripts/lib/variable-key.cjs <页面.html> --render --width=375`（PC 换成实际画幅）在 Chromium 对照明示 Token 的 CSS 实测值；这不等同于证明真实 CSS 胜出声明关联或 Figma 建图绑定。未声明属性、未观测状态和不匹配字段不可计入通过。动态 DOM 应在冻结/导入前明确生成标记并复验，不把初始静态标记扩展为未经验证的动态状态。
+
+## HTML 设计画幅与 Figma 导入
+
+- 生成原型、验证页、独立 HTML 和静态导入版时，在根标签写入 `<html lang="zh-CN" data-gj-platform="mobile" data-gj-width="375">`。宽度为实际设计画板的 CSS 像素正整数，示例值仅用于没有其他依据的页面。不要使用内容区最大宽度、截图物理像素或当前浏览器窗口宽度。
+- 原样保留已有 viewport 和响应式布局。新建自适应页面使用 `width=device-width, initial-scale=1`。两个 data 属性仅供导入工具读取，禁止用它们设置 CSS 宽度或改变浏览器视口。
+- 交付时运行 `node scripts/embed-icons.cjs 页面.html --design-width=375`，将示例数字换成约定画幅，再用同一命令加 `--check` 核对。不同画幅分别处理。未传参时依次沿用根标签宽度、canvas-manifest 的 page.viewport.width、已有数字 viewport 宽度，最后回退 375。静态导出后也须保留根标签标记。插件需支持读取 data-gj-width 才能按此宽度导入。
+
 ## 页面生成流程
 
 新建或授权改造先识别业务来源、画幅、筛选范围和信息层级。涉及指标列表时按 PR-024 统一同类记录的列宽，分别对齐数值、名称与附属行，并按规定顺序处理长值。涉及指标或金融数据先读 `references/tokens/numeric-font-usage.md` 和 `references/components/metric/rules.md`。选组件后核对组合并实际渲染，按生成验收中的场景回归检查。
@@ -60,13 +97,17 @@ description: 为国金内部员工使用的 B 端移动端产品生成或检查�
 页签默认左对齐、按内容宽度排列，等分仅作可选布局，不能由 L2 自动推断。页签先读 references/components/tabs/rules.md 的选型矩阵与 A–I。先按业务从属确定 Depth，再选 Level 和强调程度。允许跳级、同级上强下弱，局部分段控制单独判断。连续双层Tab按tabs/rules.md及PR-013使用正式layout/stack：业务文档描述职责/从属/切换/滚动，无需填写CSS高度；所有任务类型计算一致。分别验收视觉边缘、点击行与安全护栏，禁止父gap与两层完整留白叠加，不把82当通用常量。
 5. **生成**：按 MAPPING.md 的页面基础写法引入 Token 与基座样式；基础写法中的100vw及断点只在业务viewport等于适配宽度时直接使用，固定画幅优先沿用参考外壳/iframe，不能按桌面窗口放大；尺寸、间距、圆角与字号下限按 `references/quick-reference.md`，页面级间距用语义间距变量；图标只用图标库资源。示意实现明确标为原型。生成完成后运行 `node scripts/embed-icons.cjs <页面>`：把页面用到的图标 SVG 与图片（文件图标、空状态、头像、Logo 等）写进页面本身，打开后图标由 CSS 遮罩换成内嵌 SVG、图片换成页面内数据、内阴影描边换成等宽 border（视觉不变；Figma「网页导入」不支持 CSS 遮罩与内阴影描边、读不到本地图片，不做这步图标、文件图标和组件描边会丢失）。仅新建且未约定参考外框/状态栏的验证页、原型页默认在顶部加手机状态栏示意（9:41、信号、电池，吸顶、背景跟随顶部导航，页面里吸顶的导航与页签下移到状态栏下方）；参考任务保留已有状态栏及吸顶偏移；原稿无状态栏时用 `--no-statusbar`，不因内嵌图标而新增状态栏。交付真实 H5 代码时也用该参数（系统自带状态栏）。数字字体 GJTypeDisplay 需在使用 Figma 的电脑上安装（`assets/fonts/`），否则导入后数字回退为其他字体。直接改写同一份文件，页面改动后重新运行。
 图层来源按 [layer-export.md](references/layer-export.md) 和 PR-039 携带：组件声明实际变体 Key 与 Figma 属性，文字/效果等整体样式可显式声明；embed-icons 会一并嵌入图层来源模块。交付前用 export-layers 采集约定画幅及各交互状态，核对来源、实际值和未解析项。需要画板重建时，按契约声明关键容器及子项的宽高策略，并核对父级相对坐标、间距、对齐和滚动裁切。 遇到无法从 DOM 唯一辨认的变体，按导出契约声明登记节点或完整变体轴及实际图标槽。 这项要求覆盖生成页面每个实际使用的库组件和子件，包括无预览模板的变体。
-6. **验收**：按 `references/generation-verification.md` 执行：新生成的本地 H5 原型运行 `node scripts/verify-page.cjs <页面> --generated` 直到阻断项为 0。Select / DatePicker 的触发器用 aria-controls 关联实际底部面板，按组件规范设置提交时机。查看报告中的组件契约样本数和提示，逐个触发主要交互并复查脚本未覆盖的状态；按验收模板逐条核对参考结构、组件语义与视觉关系。
+   - **Figma 导入**。沿用移动端 `data-gj-component-key` 和 `data-gj-props` 登记真实变体与属性。运行 `embed-icons.cjs` 时自动写入与 PC 共用的 `data-figma-key`、`data-figma-props`、`data-figma-overrides`。动态节点也要保留来源。不要手抄第二套 Key。子实例、节点地址、组合保留及动态页复核见 [导入协议](references/layer-export.md#html-导入协议)。交付时用原参数加 `--check`，按 `--generated` 做页面验收。引用相对路径的 CSS、字体和业务脚本须随页面一起交付。插件本地提取不代表已创建真实 Figma 实例。
+6. **验收**：按 `references/generation-verification.md` 执行：新生成的本地 H5 原型运行 `node scripts/verify-page.cjs <页面> --task delivery --generated` 直到阻断项为 0。Select / DatePicker 的触发器用 aria-controls 关联实际底部面板，按组件规范设置提交时机。查看报告中的组件契约样本数和提示，逐个触发主要交互并复查脚本未覆盖的状态；按验收模板逐条核对参考结构、组件语义与视觉关系。
 
 设计方对产出的修改意见：先改页面；判断是否适用于同类场景，适用的写入 `page-rules.md`（新编号），涉及组件的同步更新组件 `rules.md`、`mapping.json` 与基座。
 
 ## 图标
 
 图标库与 PC 端完全一致，资源在 `assets/icons/`。图标清单唯一入口为 `references/icons/index.json`；普通图标的分类与 line/fill 风格按 manifest 和字体映射判断，不按名称后缀猜测。保留文件名、调用名、Unicode、CSS 类与兼容别名。查找时先读 `references/icons/index.json` 判断类型（General / Effect / File / Motion / Business），再打开对应 manifest 解析资源路径；不得使用 Emoji、临时 Unicode、CSS 手绘或未登记名称。General Icon 用 `.gj-icon` + `--gj-icon`（`assets/styles/gj-b2b-mobile-components.css`，尺寸类以 rem 书写），颜色继承文字色；其余类型按原文件引用；Business 为图标库没有的业务专用图标（AI 对话发送、220 员工端、分享渠道），只在对应业务场景使用，按 `references/icons/business-manifest.json` 的 `colored` 区分：彩色用 `<img>`，单色用 `.gj-icon` 遮罩。小屏功能图标下限见 `references/h5-small-screen.md`。
+
+安装包保留字体及普通图标 SVG 合集。`assets/icons/iconfont/icf_*.svg` 是可解析的逻辑路径，生成时仍按 manifest 写原名称及路径，运行 `scripts/embed-icons.cjs` 并用 `--check` 核对。不要因为安装目录没有单个 SVG 就换用其他图标。需要交给外部工具的独立文件可用 `node scripts/lib/general-icons.cjs --extract icf_system_search.svg ./search.svg` 导出到新路径。
+安装包把系统与通用图标、文件图标、高清玻璃 PNG 和移动业务图标按类合并。仍按清单写原始相对路径，禁止在业务 HTML 中直接加载 packed-*.js。玻璃图标只取 `glass-manifest.json` 的 `png` 路径，保留透明留白，不使用旧版 PNG 或玻璃 SVG 代替。交付前执行上述内嵌及复查。外部工具需要单个文件时，按需提取，例如 `node scripts/lib/general-icons.cjs --extract assets/icons/glassicon/png/account.png ./account.png`，输出路径须为新文件。不要直接复制整套图标。
 
 毛玻璃 / Effect Icon 必须优先使用 `assets/icons/glassicon/png/` 下已渲染完成的高清 PNG，按 `references/icons/glass-manifest.json` 的 `png` 字段查找。网页展示、宫格入口及后续页面生成均遵循此规则；保留完整透明画布与留白，按组件尺寸等比显示，不裁切、不改色。SVG 仅作源资产，旧版根目录 PNG 不再用于页面展示。
 
@@ -98,9 +139,13 @@ H5 中西文跟随系统字体，不把 Figma Text Style 中记录的具体字�
 
 ## 生成后自检
 
+- **日常组件库维护**使用本端[随包基线和增量入口](scripts/ui-acceptance/README.md)，暂停扩展检查维度。在当前 Skill 根目录运行 `node scripts/ui-acceptance/incremental.cjs <受影响的组件ID或端内文件路径...>`，按影响范围复测页面、宿主和原有状态。可先加 `--list` 查看范围。已知输入稳定时加 `--stable` 复用有效的个人实测，存疑时用 `--force`。纯说明修改只检查文档与链接。历史对照不计作本次实测，待核不计通过，不自动替换基线。新生成页面、双页走查及交付仍走下方原流程。
+
+- **统一验收入口**。先按任务选择范围，咨询跳过浏览器，快速预览用 `quick`，修复用 `repair`，交付用 `delivery`，双页走查用 `review`。运行 `node scripts/verify-page.cjs <被测页> --task delivery --generated`（--generated 只用于新生成的本地 H5），双页改用 `--task review --reference <原型页>`。多状态及增量复验见 [共用验收说明](scripts/ui-acceptance/README.md)。增强入口已调用下列原有页面自动检查，同范围只跑一次，保留未覆盖的专项、交互及人工检查。待确认、未验证与通过分列。
+
 按 `references/generation-verification.md` 验收，只对实际产出的页面与可运行状态作结论；无法运行或没有来源的项目列为“未验证/待确认”，不写成已通过。
 
-- **自动检查**：`node scripts/verify-page.cjs <页面> --container <h5|webview|miniprogram>`，新生成的本地 H5 原型加 `--generated`，响应式任务默认375 / 420 / 320 / 768，涉及600/960分栏时补断点两侧；固定画幅按原业务画幅及窄外层窗口验证，并在桌面宽窗口核对画幅不变（PR-034）；阻断项（溢出、字号 < 10、缺可访问名称、非登记图标、资源加载失败等）必须为 0，提示项逐条判断。
+- **自动检查**：`node scripts/verify-page.cjs <页面> --task delivery --container <h5|webview|miniprogram>`，新生成的本地 H5 原型加 `--generated`，响应式任务默认375 / 420 / 320 / 768，涉及600/960分栏时补断点两侧；固定画幅按原业务画幅及窄外层窗口验证，并在桌面宽窗口核对画幅不变（PR-034）；阻断项（溢出、字号 < 10、缺可访问名称、非登记图标、资源加载失败等）必须为 0，提示项逐条判断。
 - **Tabs组合**：检查连续区域的业务从属、同级权重和唯一实心组，单层及多层、卡片内外分别检查文字/线/胶囊间距、视觉高/实际点击行/护栏；横滚中实测命中边缘、邻层不误触、选中可见及键盘/锚点联动，不能只查44伪元素。
 - **交互实测**：逐个触发页面支持的选择、输入、浮层、异步状态，在各状态下复查；弹层关闭后焦点回到触发控件。
 - **人工核对**：逐条对照 `page-rules.md`：卡片层级（PR-016）、间距按视觉边缘只算一次（PR-007 / 013）、组件选档与标签风格（PR-001 / 002 / 005 / 009 / 012）、操作位置与顶部区域高度（PR-017 / 018）、收起摘要紧凑，允许多行的对象头按实际宽度排标签（PR-020）、空状态居中（PR-015）、左右并列信息优先等行且避免右侧更多行（PR-024，核对窄屏与长值）；参考画幅/列数/滚动/固定区/主要交互逐项对照（PR-034），补查内部信息关系、完整变体的实际部件位置、计算字号/行高/字重/颜色及截断状态，以及真实换行原因（PR-036/037/038），填写组件内部结构差异表；自动检查不替代结构验收；导航与容器、信息层级。 图表分层高度（PR-022）：默认绘图166不等于整卡上限，检查空详情与导航热区是否撑高布局。

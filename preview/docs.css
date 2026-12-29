@@ -68,3 +68,7 @@ button,input,select{font:inherit}
 
 @media(max-width:980px){.playground{grid-template-columns:1fr}}
 @media(max-width:650px){.docs-shell{padding:var(--docs-page-padding-compact)}.docs-sheet{padding:20px}.docs-section{padding:24px 0}.docs-section-head{display:block}.docs-page-head h1{font-size:26px;line-height:36px}.control-fields{grid-template-columns:1fr}.phone-toolbar .phone-meta{margin-left:0}}
+
+/* 固定尺寸的文档矩阵在窄面板内独立滚动，保持组件字号和触控尺寸。 */
+.docs-sample-scroll { min-width:0; max-width:100%; overflow-x:auto; }
+.docs-sample-scroll > .phone-swatch { min-width:var(--sample-width,375px); flex:none; }
