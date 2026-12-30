@@ -94,6 +94,12 @@
 
 • 支持辅助技术识别选中状态和页签与面板关系，并允许键盘方向键切换焦点。
 
+## 业务文字覆盖与导入验收（2026-12-30）
+- 页签文案来源是各独立 `.gj-m-tab-label`；徽标、红点、计数、图标另按各自业务语义匹配。不要将同一标签整组的 innerText 写进一个文字层。
+- 移动端按已登记 TEXT 属性：Indicator L2 `Text#911:285`，Indicator L3 `Tab#911:282`，Text `Label`，Segmented `Tab1#911:298` / `Tab2#911:305` / `Tab3#911:312`。选中、禁用、数量分别保留；Label 与 CountText 或徽标分开时使用对应实际属性；不套用 PC 的 text:Tab/text:Tabs。
+- Round/Rectangle 整组若仅有数量/尺寸变体而尚缺逐个文字目标或独立成员登记，不猜测路径、不把空覆盖算通过：应保留业务文字和结构（必要时组合）或标记真实导入内容回读待验收，再补登记后启用整组显式覆盖。
+- 生成与交互更新都须重新运行/同步原有交付协议，核对所有页面状态的标签顺序、字符串和 Key，不能只验证默认首屏。
+
 ## H5 基座
 - 原型CSS使用gj-m-tabs、gj-m-tab及gj-m-tab-face；不是生产组件API。
 - 保持单一选中项，role=tablist/tab/tabpanel、aria-selected、aria-controls、aria-labelledby与roving tabindex关联。方向键/Home/End切换并自动滚动当前项；禁用项跳过。

@@ -13,7 +13,7 @@ function protocol(catalog) {
   const marker = 'data-gj-h2f';
   const field = name => 'data-figma-' + name;
   const owns = a => (a[marker] || '').split(',').filter(n => ['key','props','overrides','compose'].includes(n));
-  const selector = '[data-gj-component-key],[data-gj-component],[data-gj-h2f],button.gj-m-button,.gj-m-text-button,.gj-m-switch,.gj-m-tag';
+  const selector = '[data-gj-component-key],[data-gj-component],[data-gj-h2f],button.gj-m-button,.gj-m-text-button,.gj-m-switch,.gj-m-tag,.gj-m-tabs,.gj-m-tab';
   const json = (a, name, list = false) => {
     const v = JSON.parse(a[name] ?? (list ? '[]' : '{}'));
     if (!v || typeof v !== 'object' || Array.isArray(v) !== list) throw Error(name + ' 格式错误');
@@ -53,10 +53,63 @@ function protocol(catalog) {
         State:state, Icon:'None', Shape:has('button-pill')?'pill':'regular'}, {'Label#2410:0':text}];
     }
   }
-  function project(a, tag, text, slots) {
+
+  const has = (a,name)=>(a?.class||'').split(/\s+/).includes('gj-m-'+name);
+  const tabTree = a=>has(a,'tabs')||has(a,'tab');
+  function tabProjection(a,parts,ctx={}) {
+    const compose=reason=>({compose:{component:'tabs',mode:'preserve-dom',sources:[],reason}});
+    const bind=(id,axes,overrides)=>{
+      const matches=unique((byOwner.get('tabs')||[]).filter(d=>d.setNodeId===id &&
+        Object.keys(d.properties||{}).length===Object.keys(axes).length &&
+        Object.entries(axes).every(([k,v])=>d.properties?.[k]===v)));
+      if(matches.size!==1)return compose('页签变体未唯一登记');
+      const d=matches.values().next().value;
+      return {key:d.key,props:d.properties,overrides};
+    };
+    const flat=nodes=>nodes.flatMap(n=>typeof n==='string'?[]:[n,...flat(n.parts||[])]);
+    const text=nodes=>nodes.map(n=>typeof n==='string'?n:text(n.parts||[])).join('').trim();
+    const info=nodes=>{
+      const all=flat(nodes), labels=all.filter(n=>has(n.a,'tab-label'));
+      const label=labels.length===1?text(labels[0].parts):all.length===0?text(nodes):'';
+      const supported=all.every(n=>['span','div'].includes(n.tag) &&
+        ['tab-label','tab-face','tab-dot'].some(k=>has(n.a,k)));
+      return {label,dot:all.some(n=>has(n.a,'tab-dot')),valid:!!label&&supported&&
+        !all.some(n=>has(n.a,'tab-count')||has(n.a,'tab-badge'))};
+    };
+    const selected=x=>x['aria-selected']==='true';
+    const disabled=x=>'disabled' in x||x['aria-disabled']==='true'||(x.class||'').split(/\s+/).includes('is-disabled');
+    if(has(a,'tabs')) {
+      const kind=a['data-kind'];
+      if(kind!=='segment')return compose('保留页签容器与子项业务内容');
+      const kids=parts.filter(n=>typeof n!=='string'), entries=kids.map(n=>info(n.parts||[]));
+      const active=kids.filter(n=>selected(n.a));
+      if(parts.length!==kids.length||![2,3].includes(kids.length)||active.length!==1||
+        !kids.every((n,i)=>has(n.a,'tab')&&['true','false'].includes(n.a['aria-selected'])&&!disabled(n.a)&&entries[i].valid&&!entries[i].dot))
+        return compose('分段页签内容或状态未核实');
+      return bind('179:1417',{count:String(kids.length),Size:a['data-size']==='large'?'Large':a['data-size']||'medium',
+        Selected:['first','second','third'][kids.indexOf(active[0])],style:a['data-shape']||'card'},
+        Object.fromEntries(entries.map((v,i)=>[['Tab1#911:298','Tab2#911:305','Tab3#911:312'][i],v.label])));
+    }
+    if(!has(a,'tab')||!has(ctx.parent,'tabs'))return;
+    const kind=ctx.parent['data-kind'], level=ctx.parent['data-level'];
+    if(['segment','round','rectangle'].includes(kind))return {};
+    const item=info(parts);
+    if(!item.valid||!['true','false'].includes(a['aria-selected']))return compose('页签文案或附加内容地址未核实');
+    const active=selected(a), off=disabled(a);
+    if(kind==='text')return bind('2385:11824',{Level:level,State:off?'Disabled':active?'Selected':'Default'},
+       {Label:item.label,ShowBadge:item.dot,ShowCount:false});
+    if((kind==='secondary'||kind==='indicator'&&level==='L3')&&!off&&!item.dot)
+      return bind('161:7863',{state:active?'selected':'default'},{'Tab#911:282':item.label});
+    if(kind==='primary'||kind==='indicator'&&level==='L2')
+      return bind('58:682',{Badge:String(item.dot),ActiveLineMode:active?'fixed':'none',Status:off?'disabled':active?'active':'default'},
+       {'Text#911:285':item.label});
+    return compose('未登记页签文字或状态');
+  }
+  function project(a, tag, text, slots, parts=[],ctx={}) {
     const explicit = a['data-gj-component-key'], owner = a['data-gj-component'], node = a['data-gj-figma-node'];
     const existing = a[field('key')];
     const supplied = json(a,'data-gj-props');
+    if (!explicit && !owner && !existing && tabTree(a)) return tabProjection(a,parts,ctx)||{};
     const auto = simple(a, tag, text);
     if (!explicit && !owner && !auto) return {};
     if (explicit && !/^[0-9a-f]{40}$/.test(explicit)) throw Error('无效组件 Key');
@@ -110,7 +163,7 @@ function protocol(catalog) {
     }
     return {key:d.key, props, overrides};
   }
-  function resolve(attributes, tag, text, report, slots = []) {
+  function resolve(attributes, tag, text, report, slots = [], parts=[],ctx={}) {
     const a = Object.assign(Object.create(null),attributes);
     const owned = owns(a);
     for (const key of owned) delete a[field(key)];
@@ -120,7 +173,7 @@ function protocol(catalog) {
     if (!declared && field('key') in a) return result;
     try {
       if (declared && (!a['data-gj-component'] && !a['data-gj-component-key'])) throw Error('缺少组件来源');
-      const plan = project(a, tag, text, slots);
+      const plan = project(a, tag, text, slots,parts,ctx);
       if (!plan.key && !plan.compose) return result;
       for (const n of ['children','nodes']) if (field(n) in a) json(a,field(n),true);
       for (const [k,v] of Object.entries(plan)) {
@@ -152,6 +205,7 @@ function install(make) {
   const problems = new Map();
   const read = el => Object.fromEntries(Array.from(el.attributes,x => [x.name,x.value]));
   const owner = '[data-gj-component],[data-gj-component-key]';
+  const partsOf=el=>Array.from(el.childNodes).map(n=>n.nodeType===3?n.textContent.trim():n.nodeType===1?{tag:n.localName,a:read(n),parts:partsOf(n)}:null).filter(Boolean);
   function sync(el) {
     const a = read(el);
     if (!el.matches(selector)) return;
@@ -161,7 +215,7 @@ function install(make) {
     }
     const plan = resolve(a, el.localName, el.childElementCount ? '' : el.textContent.trim(),
       message => problems.set(el,message), el.matches(owner) ?
-        Array.from(el.querySelectorAll('[data-gj-icon-slot]')).filter(n => n.closest(owner) === el).map(read) : []);
+        Array.from(el.querySelectorAll('[data-gj-icon-slot]')).filter(n => n.closest(owner) === el).map(read) : [],partsOf(el),{parent:el.parentElement&&read(el.parentElement)});
     for (const n of owns(a)) if (!(n in plan)) el.removeAttribute(field(n));
     for (const [n,v] of Object.entries(plan)) if (el.getAttribute(field(n)) !== v) el.setAttribute(field(n),v);
     const names = Object.keys(plan).join(',');
@@ -181,6 +235,8 @@ function install(make) {
       const el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
       if (el?.matches(selector)) dirty.add(el);
       const parent = el?.closest(owner);
+      const tab=el?.closest('.gj-m-tab'), group=el?.closest('.gj-m-tabs');
+      if(tab)dirty.add(tab);if(group){dirty.add(group);group.querySelectorAll('.gj-m-tab').forEach(x=>dirty.add(x));}
       if (parent) dirty.add(parent);
       for (const node of r.addedNodes) if (node.nodeType === 1) {
         if (node.matches(selector)) dirty.add(node);
@@ -190,7 +246,7 @@ function install(make) {
     dirty.forEach(sync);
   }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,
     attributeFilter:['class','aria-checked','checked','disabled','aria-disabled','data-gj-component',
-      'data-gj-component-key','data-gj-figma-node','data-gj-props','data-gj-content','data-gj-icon-slot','data-gj-icon','data-gj-src','src']});
+      'data-gj-component-key','data-gj-figma-node','data-gj-props','data-gj-content','data-gj-icon-slot','data-gj-icon','data-gj-src','src','aria-selected','data-kind','data-level','data-size','data-shape']});
   document.addEventListener('change',e => { if (e.target.matches?.(selector)) sync(e.target); },true);
   window.GJLayerExport.syncFigma = refresh;
 }
@@ -211,8 +267,16 @@ function annotate(html,catalog,check) {
   const tags = /<!--[\s\S]*?-->|<(script|style|textarea|title|noscript)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<(\/?[a-z][\w:-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
   const attrs = /\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
   const stack = [], edits = [];
+  let previous=0;
   for (const token of html.matchAll(tags)) {
     const [raw,,name] = token, at = token.index;
+    const parent=stack.at(-1);
+    if(parent?.parts) {
+      const content=decode(html.slice(previous,at)).trim();
+      if(content)parent.parts.push(content);
+      if(token[1])parent.parts.push({tag:token[1],a:{},parts:[]});
+    }
+    previous=at+raw.length;
     if (!name) continue;
     const tag = name.toLowerCase();
     if (tag.startsWith('/')) {
@@ -221,27 +285,34 @@ function annotate(html,catalog,check) {
     }
     const frame = {tag, owner:stack.at(-1)?.owner};
     if (!/^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag) && !raw.endsWith('/>')) stack.push(frame);
-    if (!/data-gj-(?:component|h2f|icon-slot)|gj-m-(?:button|switch|tag|text-button)\b/i.test(raw)) continue;
+    if (!parent?.parts && !/data-gj-(?:component|h2f|icon-slot)|gj-m-(?:button|switch|tag|text-button|tabs?|tab-face|tab-label)\b/i.test(raw)) continue;
     const a = Object.create(null), spans = [];
     for (const m of raw.matchAll(attrs)) {
       const key = m[1].toLowerCase();
       a[key] = decode(m[2] ?? m[3] ?? m[4] ?? '');
       spans.push([key,m.index,m[0].length]);
     }
+    frame.a=a;
+    const isTab=/(?:^|\s)gj-m-tabs?(?:\s|$)/.test(a.class||'');
+    if (parent?.parts || isTab) {
+      frame.parts=[];
+      parent?.parts?.push({tag,a,parts:frame.parts});
+    }
+    if(!isTab&&!/data-gj-(?:component|h2f|icon-slot)|gj-m-(?:button|switch|tag|text-button)\b/i.test(raw))continue;
     if ('data-gj-icon-slot' in a) frame.owner?.slots.push(a);
-    const edit = {raw, tag, at, a, spans, slots:[]};
+    const edit = {raw, tag, at, a, spans, slots:[],parts:frame.parts||[],ctx:{parent:parent?.a}};
     if ('data-gj-component' in a || 'data-gj-component-key' in a) frame.owner = edit;
     edits.push(edit);
   }
   let output = '', last = 0;
-  for (let {raw,tag,at,a,spans,slots} of edits) {
+  for (let {raw,tag,at,a,spans,slots,parts,ctx} of edits) {
     output += html.slice(last,at);
     last = at + raw.length;
     const from = at + raw.length;
     const end = html.indexOf('<',from);
     const text = end >= from && html.slice(end,end+tag.length+2).toLowerCase() === '</'+tag.toLowerCase()
       ? decode(html.slice(from,end)).trim() : '';
-    const plan = resolve(a,tag.toLowerCase(),text,s => errors.add(s),slots);
+    const plan = resolve(a,tag.toLowerCase(),text,s => errors.add(s),slots,parts,ctx);
     const owned = new Set(owns(a).map(field));
     for (const [name,start,len] of spans.reverse()) if (owned.has(name) || name === marker)
       raw = raw.slice(0,start) + raw.slice(start+len);

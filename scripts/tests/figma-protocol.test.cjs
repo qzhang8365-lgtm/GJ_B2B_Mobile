@@ -81,3 +81,39 @@ test('动态创建、文案更新、禁用与开关状态同步，原图层导�
     assert.equal(Object.keys(report.components).length,2);
   } finally {await b.close()}
 });
+
+test('移动端页签业务文案显式覆盖：L2、L3、Text、Segmented 分别使用各自登记字段',()=>{
+  const tab=(label,active)=>'<button class="gj-m-tab" role="tab" aria-selected="'+active+'"><span class="gj-m-tab-face"><span class="gj-m-tab-label">'+label+'</span></span></button>';
+  const group=(kind,extra='')=>'<div class="gj-m-tabs" data-kind="'+kind+'"'+(extra?' '+extra:'')+'>'+tab('业务甲','true')+tab('业务乙','false')+'</div>';
+  for (const [kind,extra,field] of [['primary','','Text#911:285'],['secondary','','Tab#911:282'],['text','data-level="L1"','Label']]) {
+    const result=apply(group(kind,extra));
+    const records=[...result.matchAll(/ data-figma-overrides\s*='([^']*)'/g)].map(x=>JSON.parse(x[1]));
+    assert.deepEqual(records.map(x=>x[field]).filter(Boolean),['业务甲','业务乙']);
+    assert.equal(apply(result),result);
+    const changed=apply(result.replace('>业务甲<','>业务新甲<'));
+    const updated=[...changed.matchAll(/ data-figma-overrides\s*='([^']*)'/g)].map(x=>JSON.parse(x[1]));
+    assert.deepEqual(updated.map(x=>x[field]).filter(Boolean),['业务新甲','业务乙']);
+  }
+  const segment=apply(group('segment','data-size="medium"'));
+  const records=[...segment.matchAll(/ data-figma-overrides\s*='([^']*)'/g)].map(x=>JSON.parse(x[1]));
+  assert.ok(records.some(x=>x['Tab1#911:298']==='业务甲'&&x['Tab2#911:305']==='业务乙'));
+});
+test('页签嵌套文字动态变更与未知计数安全回退',async()=>{
+ const group='<div class="gj-m-tabs" data-kind="primary"><button class="gj-m-tab" aria-selected="true"><span class="gj-m-tab-face"><span class="gj-m-tab-label">甲</span></span></button></div>';
+ const unknown=group.replace('甲</span>','甲</span><span class="gj-m-tab-count">3</span>');
+ assert.doesNotMatch(apply(unknown),/data-figma-key\s*=/);
+ assert.match(apply(unknown),/data-figma-compose/);
+ const round=group.replace('primary','round');
+ assert.doesNotMatch(apply(round),/data-figma-key\s*=/);
+ const b=await require('playwright').chromium.launch();
+ try{
+  const page=await b.newPage(); await page.setContent(embed('<html><body>'+group+'<script>window.ready=true</script></body></html>'));
+  const tab=page.locator('.gj-m-tab');
+  assert.equal(JSON.parse(await tab.getAttribute('data-figma-overrides'))['Text#911:285'],'甲');
+  await tab.locator('.gj-m-tab-label').evaluate(el=>el.textContent='乙');
+  assert.equal(JSON.parse(await tab.getAttribute('data-figma-overrides'))['Text#911:285'],'乙');
+  const key=await tab.getAttribute('data-figma-key');
+  await tab.evaluate(el=>el.setAttribute('aria-selected','false'));
+  assert.notEqual(await tab.getAttribute('data-figma-key'),key);
+ } finally {await b.close()}
+});

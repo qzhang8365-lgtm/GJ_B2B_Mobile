@@ -118,7 +118,7 @@ def main():
     # 发布包里的总览页读 preview/_data/release.js（file:// 也能读）；体积打包后才知道，先写其余信息
     url = f'https://github.com/{REPO}/releases/download/v{ver}/{zname}'
     # v1.1.0 的下载资源由独立 Git 分支托管。
-    if ver == '1.1.0':
+    if ver in ('1.1.0', '1.1.1'):
         url = f'https://raw.githubusercontent.com/{REPO}/refs/heads/release-packages/v{ver}/{zname}'
     write_release_js({'version': ver, 'file': zname, 'url': url, 'built': datetime.date.today().isoformat()})
     copy, generated, _ = package_plan()

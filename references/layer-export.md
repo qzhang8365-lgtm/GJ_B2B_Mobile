@@ -32,6 +32,8 @@ Token 标识取 `<类别>:<Figma 原名>`，类别包括 `color`、`dimension`�
 
 布局容器及其需要重排的子项可在实际元素声明 `data-gj-layout='{"width":"fill","height":"hug"}'`。两轴独立，允许 `fixed`（固定）、`hug`（随内容）、`fill`（填充父级可用空间）。声明应与实际 CSS 及窄屏表现一致；未声明记录 `unspecified`，无效取值报 issue。浏览器解析出的像素宽高不能区分三种策略。
 
+固定区域占位是布局还原的独立验收门禁：不因 Key 或文字覆盖校验通过而跳过。涉及吸顶、固定导航、页签及底栏时按 [固定区域导入验收](generation-verification.md#固定区域占位与-figma-导入验收2026-12-30) 核对流内占位、主体边界及实际 Figma 导入回读。
+
 ## HTML 导入协议
 
 两条原有命令 `embed-icons.cjs`、`export-layers.cjs` 共用转换器。交付原型仍按原流程运行前者并以相同参数加 `--check` 复核。后者可独立补图层来源或采集 JSON。生成端只维护一套来源，图层导出接口和 JSON 版本不变。
