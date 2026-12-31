@@ -12,6 +12,19 @@
 (function () {
   var I = window.GJ_M_ICONS;
   if (!I || typeof document === 'undefined') return;
+  // Dynamic template mounts and state changes use the same glyphs as the static export.
+  function syncTrend(el) {
+    var names = window.GJ_M_TREND_ICONS;
+    if (!names || !el.classList.contains('gj-m-trend')) return;
+    var first = el.firstElementChild;
+    var old = first && first.hasAttribute('data-gj-trend-icon') ? first : null;
+    var state = Array.from(el.classList).find(function (c) { return Object.prototype.hasOwnProperty.call(names, c); });
+    var name = el.classList.contains('is-empty') ? null : names[state];
+    if (old && old.getAttribute('data-gj-icon') === name) return;
+    if (old) old.remove();
+    if (!name || !I[name] || el.querySelector(':scope > svg, :scope > img')) return;
+    el.insertAdjacentHTML('afterbegin', I[name].replace('<svg ', '<svg data-gj-trend-icon="" data-gj-icon="'+name+'" '));
+  }
   var NAME = /(icf_[\w.-]+?|business\/[\w-]+\/[\w.-]+?)\.svg/; // 图标库图标与 assets/icons/business 下的业务图标
   var nameOf = function (v) { var m = NAME.exec(v || ''); return m && I[m[1]] ? m[1] : null; };
   var base = document.createElement('style');
@@ -115,9 +128,23 @@
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
       if (el.namespaceURI === 'http://www.w3.org/2000/svg') continue;
+      syncTrend(el);
       var cs = getComputedStyle(el);
       // 1. 元素自身：优先读 --gj-icon（内嵌后遮罩已去掉，变量仍在），否则读 mask-image
       var n = nameOf(cs.getPropertyValue('--gj-icon')) || nameOf(cs.webkitMaskImage || cs.maskImage);
+      // The static and live progress arrows share the line font and component keys.
+      var button = el.classList.contains('gj-m-chart-progress-caret') && el.closest('.gj-m-chart-progress-toggle');
+      var glyphs = window.GJ_M_PROGRESS_GLYPHS;
+      if (glyphs && button && !button.disabled && (!el.children.length || el.hasAttribute('data-gj-progress-icon'))) {
+        var icon = button.getAttribute('aria-expanded') === 'true' ? 'icf_Arrow_up' : 'icf_Arrow_down';
+        if (el.hasAttribute('data-gj-progress-icon') || !el.hasAttribute('data-figma-key')) {
+          if (el.dataset.gjProgressIcon !== icon) el.dataset.gjProgressIcon = icon;
+          if (el.dataset.figmaKey !== glyphs[icon].key) el.dataset.figmaKey = glyphs[icon].key;
+          var character = String.fromCharCode(parseInt(glyphs[icon].code,16));
+          if (el.textContent !== character) el.textContent = character;
+        }
+      }
+      if (el.hasAttribute('data-gj-progress-icon')) continue;
       if (n && (el.classList.contains('gj-inline-icon') || !el.children.length)) {
         if (el.getAttribute('data-gj-icon') !== n) {
           el.innerHTML = I[n];

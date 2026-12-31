@@ -22,6 +22,7 @@ function buildCatalog() {
   recordSource('assets/scripts/gj-m-layer-export.js');
   recordSource('scripts/lib/layer-catalog.cjs');
   recordSource('scripts/lib/figma-protocol.cjs');
+  recordSource('scripts/lib/figma-style.cjs');
   function token(kind, name, item) {
     const id = kind + ':' + name;
     const ref = { id, kind, name, value: item.value, resolvedValue: item.resolvedValue, aliasOf: item.aliasOf,

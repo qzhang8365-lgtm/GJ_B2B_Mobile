@@ -148,7 +148,7 @@
     const count = String(items.length);
     if (kind === 'secondary') return mappedVariant('161:7882', { count }, fields);
     if (kind === 'round') return mappedVariant('161:7956', { count, Size: size === 'small' ? 'Small' : 'Medium' }, fields);
-    if (kind !== 'segment' || items.length !== 3) return null;
+    if (kind !== 'segment' || ![2,3].includes(items.length)) return null;
     return mappedVariant('179:1417', { count, Size: size, Selected: ['first', 'second', 'third'][selectedIndex],
       style: element.dataset.shape || 'card' }, { ...fields, properties: {
       'Tab1#911:298': labels[0], 'Tab2#911:305': labels[1], 'Tab3#911:312': labels[2]
@@ -203,7 +203,19 @@
       presentation: { numberSize: ['n3', 'n5', 'n6'].find(size => classes.contains('gj-m-metric-' + size)) || 'default' }
     });
   }
+  function projectedMapping(element) {
+    if (!element.getAttribute('data-gj-h2f')?.split(',').includes('key')) return null;
+    const defs = catalog.components[element.getAttribute('data-figma-key')] || [];
+    const matches = defs.filter(d => d.kind === 'component');
+    if (matches.length !== 1) return null;
+    return {definition:matches[0],content:{text:text(element)},declared:true};
+  }
   function automaticMapping(element) {
+    if (element.matches('.gj-m-upload-head > .gj-m-button-tertiary') && text(element)==='上传') {
+      const icon=element.querySelector('.gj-icon');
+      if (icon && iconReference(icon)?.name==='icf_file_upload')
+        return mappedVariant('1114:883',{size:element.matches('.gj-m-button-large')?'Large':'Medium'});
+    }
     if (element.matches('.gj-m-navbar')) return navbarMapping(element);
     if (element.matches('.gj-m-tabs')) return tabsMapping(element);
     if (element.matches('.gj-m-tag')) return tagMapping(element);
@@ -364,7 +376,7 @@
     if (has('gj-m-empty')) {
       const image = query('.gj-m-empty-image');
       const asset = image?.getAttribute('data-gj-src') || image?.getAttribute('src') || '';
-      const type = !image ? 'text' : /\/(network|permission|error)\.[^/?#]+(?:[?#].*)?$/.exec(asset)?.[1];
+      const type = !image ? 'text' : /\/(empty|search|network|permission|error)\.[^/?#]+(?:[?#].*)?$/.exec(asset)?.[1];
       if (!type || !query('.gj-m-empty-copy')) return null;
       return mappedVariant('161:5439', { Type: type, Text: 'true', button: bool(query('.gj-m-button')) }, {
         content: { title: text(query('.gj-m-empty-title')), description: text(query('.gj-m-empty-description')) }
@@ -468,14 +480,14 @@
       const multi = has('gj-m-textarea');
       const control = query(multi ? 'textarea' : 'input');
       if (!control) return null;
-      const state = control.matches(':disabled') ? 'disabled'
-        : has('is-over') ? 'over-limit' : has('is-error') || control.matches('[aria-invalid="true"]') ? 'error'
+      const state = control.matches(':disabled') || element.matches('.is-disabled,[aria-disabled="true"]') ? 'disabled'
+        : has('is-over') ? 'over-limit' : has('is-error') || element.matches('[aria-invalid="true"]') || control.matches('[aria-invalid="true"]') ? 'error'
           : element.matches(':focus-within, .is-focused') ? 'typing' : control.value ? 'filled' : 'default';
       const mode = multi ? 'textarea' : 'input';
       const style = has('gj-m-' + mode + '-line') ? 'stroke' : 'default';
       const Size = has('gj-m-' + mode + '-m') ? 'M' : 'L';
       return mappedVariant(multi ? '161:4842' : '155:2373',
-        multi ? { state, textlimited: bool(control.hasAttribute('maxlength')), style, Size } : { State: state, Style: style, Size },
+        multi ? { state, textlimited: bool(query(':scope > .gj-m-textarea-count')), style, Size } : { State: state, Style: style, Size },
         { content: { placeholder: control.placeholder, ...(control.type !== 'password' && { value: control.value }) } });
     }
     if (has('gj-m-stepper')) {
@@ -851,7 +863,7 @@
         .filter(a => a.name.startsWith('data-') || a.name.startsWith('aria-')).map(a => [a.name, a.value]));
       if (!key) {
         const rootClass = Array.from(element.classList).find(name => catalog.componentRoots[name]);
-        const automatic = owner ? declaredMapping(element, owner, issues) : automaticMapping(element);
+        const automatic = owner ? declaredMapping(element, owner, issues) : automaticMapping(element) || projectedMapping(element);
         if (automatic) {
           const { definition, properties, icons = [], content, composition, presentation, declared } = automatic;
           const instanceSwaps = [];

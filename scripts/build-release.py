@@ -108,6 +108,7 @@ def main():
     # 统一来源校验：控制面板样式 = 基座换算、组件写法 markup = 模板、预览数据 = JSON（且预览站不用 fetch）
     subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build-docs-controls.py'), '--check'], check=True)
     subprocess.run(['node', os.path.join(ROOT, 'scripts', 'build-markup.cjs'), '--check'], check=True)
+    subprocess.run(['node', os.path.join(ROOT, 'scripts', 'figma-coverage.cjs')], check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build-preview-data.py'), '--check'], check=True)
     # 预览展示与生成同一来源（page-rules PR-025）：需要 Playwright；未安装时提示，不阻断打包
     r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'check-preview-source.cjs')])

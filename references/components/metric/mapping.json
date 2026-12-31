@@ -15,7 +15,7 @@
     "Metric_Grid number=4 / 3": ".gj-m-metric-grid / .gj-m-metric-grid.gj-m-metric-grid-3",
     "Metric_Grid align=left": ".gj-m-metric-grid.gj-m-metric-grid-left",
     "Metric_Card": ".gj-m-metric-card（-head / -title / -desc）+ .gj-m-metric-grid",
-    "metric_item/trend trend=rise|decline|flat": ".gj-m-trend.is-rise / .is-decline / .is-flat",
+    "metric_item/trend trend=rise|decline|flat": ".gj-m-trend.is-rise / .is-decline / .is-flat，交付时由 embed-icons.cjs 生成单个 svg[data-gj-trend-icon]，is-empty 无图标",
     "Performance_Card": ".gj-m-metric-tile",
     "数字字号 16–24": ".gj-m-metric-n3（24）/ 默认（20）/ .gj-m-metric-n5（18）/ .gj-m-metric-n6（16），可加在任意外层",
     "绩效卡两列排布": ".gj-m-metric-tiles",

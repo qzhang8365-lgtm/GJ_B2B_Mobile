@@ -1,20 +1,20 @@
 {
   "$schema": "gj-design-skill/mobile-page-pattern-metadata/v1",
   "description": "移动端页面模式的机器可读生成契约。详细区域规则、状态与已确认取值见各模式 .md；本文件用于按需求匹配模式、确定必需组件与必测状态。",
-  "updated": "2026-10-19",
+  "updated": "2026-12-30",
   "howToMatch": "把需求里的页面类型和关键词与各模式的 match 对照；命中后检查 notFor；一个应用通常由多个模式组合（如 一级页 list-filter / workbench + 二级页 detail + form），底部导航只出现在一级页面。",
   "common": {
     "responsiveRules": [
       "适用范围：先执行PR-034任务类型与参考画幅约束；以下断点只用于新建未指定固定画幅的H5或已授权响应式改造，局部替换保留参考画幅/列数/外框/导航/交互，不自动重构。",
-      "375 为基准，320 宽检查不溢出、正文不低于 12",
+      "375 为基准，420 检查等比间距与固定轴字号，320 宽检查不溢出、正文不低于 12",
       "768 代表大屏：尺寸封顶、宽度撑满，≥600 按尺寸适配文档改多列，单列内容限制最大宽度",
       "页面左右边距 16，卡片间距 12",
       "固定底栏 / 底部导航预留栏高 + 安全区"
     ],
     "containerRules": [
       "参考原型局部替换先保留既有导航/状态栏和固定区域；下列容器默认规则不授权重排或新增参考入口。",
-      "小程序原生页面不自绘顶部导航；H5 / web-view 自绘",
-      "H5 / web-view 用 M 尺寸输入时 viewport 加 maximum-scale=1",
+      "小程序原生页面不自绘顶部导航，H5 / web-view 仅在宿主未提供且页面需要时自绘",
+      "H5 / web-view 含输入框时按 quick-reference.md 设置 viewport 的 maximum-scale=1",
       "容器已有原生 TabBar 时不重复绘制"
     ],
     "copyRules": [
@@ -103,22 +103,24 @@
       "notFor": "少于约 8 项且无需查找 → 直接用 ListBar 或卡片；需要批量勾选处理 → batch；按日期浏览 → records",
       "layoutSkeleton": [
         "顶部导航",
-        "搜索区（白底上下 8，与筛选栏一起吸顶）",
+        "搜索区（白底上下 8，与筛选栏一起吸顶，按 PR-018 选尺寸）",
         "筛选栏（1–4 个条件）",
         "结果概要（可选）",
-        "列表（通栏 ListBar 或一级卡片列表，不混用）",
+        "列表（requiredOneOf 二选一，默认通栏 ListBar，信息超过 3 行或需要多个指标时用一级卡片）",
         "列表尾（加载 / 没有更多了）",
         "回到顶部（可选）",
         "底部导航（一级页面时）"
       ],
       "requiredComponents": [
-        "searchbar",
-        "listbar"
+        "searchbar"
+      ],
+      "requiredOneOf": [
+        "listbar",
+        "card"
       ],
       "optionalComponents": [
         "navbar",
         "filter",
-        "card",
         "tag",
         "info-list",
         "skeleton",

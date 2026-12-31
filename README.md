@@ -1,6 +1,8 @@
 # 国金 B 端设计 Skill（移动端）
 
-**v1.1.1 · 2026-12-30**　补充页签业务文案覆盖与固定区域防遮挡导入验收。上一版的文字样式、变量标记、图层导出及增量验收能力保持不变。
+**v1.1.1 · 2026-12-30**　合并组件样式覆盖、CSS 类差异识别和单色图标变量交付规则，保留页签文案及固定区域验收要求。完善表单、日历、标题、时间轴和信息行的导入结构。
+
+生成带样式覆盖的 HTML 前，请在安装目录执行 `npm ci --include=dev` 和 `npx playwright install chromium`。静态生成按导入画幅离线测量。插件需要支持 `data-figma-style-overrides` 才能将这些字段应用到实例。
 
 
 面向国金内部员工使用的 B 端移动产品（H5 / 小程序）的设计系统 Skill。它把 Figma 移动端规范中的 Token、组件、页面模式，以及设计审查沉淀下来的页面生成规则整理成 AI 可读取的资料，用于生成高保真原型、检查已有页面和辅助组件选型。
@@ -36,7 +38,7 @@
 ├── README.md                本文件
 ├── references/              AI 读取的设计依据
 │   ├── page-rules.md        页面生成规则（PR-xxx），选组件、定尺寸前先查
-│   ├── patterns/            7 种页面模式（index.json + 各模式 .md）
+│   ├── patterns/            7 种页面模式（page-pattern-metadata.json + 各模式 .md）
 │   ├── components/          51 个清单条目：inventory.json + 每个组件的 rules / schema / mapping / audit
 │   ├── tokens/              颜色、字体、间距、圆角、效果 Token 与调用约定
 │   ├── icons/               图标索引与 manifest
@@ -77,7 +79,7 @@ python3 -m http.server 8000
 
 - **页面生成规则优先**：生成或检查页面时先查 `references/page-rules.md`，再查组件 `rules.md`。
 - **资源可追溯**：图标只用 `assets/icons/` 中登记的资源；未登记的组件不自造样式，标为待确认。
-- **运行容器**：小程序原生页面由容器提供导航与输入行为；H5 / web-view 自绘导航，viewport 加 `maximum-scale=1`。
+- **运行容器**：小程序原生页面由容器提供导航与输入行为；H5 / web-view 只自绘宿主未提供的必要导航，含输入框时 viewport 加 `maximum-scale=1`。
 - **原型不是工程 API**：`gj-m-*` 基座与示意类名只用于原型，真实项目的组件、属性与事件以实际代码为准。
 - **审计不上网页**：组件的待确认项与审计记录保存在各组件 `audit.md`，不在规范站展示。
 
@@ -91,7 +93,7 @@ python3 -m http.server 8000
 | 修改组件 mapping 的 templates 后 | `node scripts/build-markup.cjs`（用模板示例更新 markup，打包 `assets/scripts/gj-m-templates.js`） |
 | 修改组件基座、mapping、预览页或 kit.js 后 | `node scripts/check-mapping.cjs`（mapping 片段可渲染、类名存在于基座；预览页与示例用到的写法都已收录进 mapping） |
 | 生成页面后 / 需要复制到 Figma 前 | `node scripts/embed-icons.cjs <页面>`（把用到的图标 SVG 和图片写进页面，图标由 CSS 遮罩换成内嵌 SVG、图片换成页面内数据、内阴影描边换成 border，Figma 网页导入才能保留图标、文件图标与组件描边；默认在页面顶部加手机状态栏示意，交付真实 H5 代码时加 `--no-statusbar`；改写同一份文件。导入前在电脑上安装 `assets/fonts/` 里的 GJTypeDisplay，数字字体才能保留） |
-| 页面验收 | `node scripts/verify-page.cjs <页面> --container h5`（判定见 `references/generation-verification.md`） |
+| 页面验收 | `node scripts/verify-page.cjs <页面> --task delivery --container h5`，仅新生成的本地 H5 原型加 `--generated`。其他任务按 `SKILL.md` 分流 |
 | 发布新版本 | 见下方「发布」 |
 
 新的设计审查意见：先修改页面，再判断是否适用于同类场景，适用的写入 `page-rules.md`（新编号，写明场景、做法、原因、避免与来源），并同步组件规则与基座。

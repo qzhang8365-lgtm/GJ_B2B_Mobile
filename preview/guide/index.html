@@ -93,7 +93,7 @@
         <button type="button" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1"><b>没有匹配的模式或组件</b><span>组合已有能力，缺口标待确认</span></button>
       </div>
       <div class="ptab-panels">
-        <div class="ptab-panel" role="tabpanel" id="p1" aria-labelledby="t1"><p class="prompt-text">先读取「[Skill目录]/SKILL.md」，为内部员工生成「[页面名称]」移动端原型，运行在[小程序原生 / H5 / web-view]。角色是[角色]，核心任务是[任务]，业务数据是[数据]。先查 references/page-rules.md 与 references/patterns/index.json，再查组件规则、Token 与图标。以 375 逻辑宽度设计，兼顾 320；复用 gj-m-* 基座。不清楚的业务信息标记待确认。</p></div>
+        <div class="ptab-panel" role="tabpanel" id="p1" aria-labelledby="t1"><p class="prompt-text">先读取「[Skill目录]/SKILL.md」，为内部员工生成「[页面名称]」移动端原型，运行在[小程序原生 / H5 / web-view]。角色是[角色]，核心任务是[任务]，业务数据是[数据]。从 references/patterns/page-pattern-metadata.json 选择合适的模式，再查对应页面规则、组件、Token 与图标。以 375 逻辑宽度设计，兼顾 320；复用 gj-m-* 基座。不清楚的业务信息标记待确认。</p></div>
         <div class="ptab-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p class="prompt-text">读取移动端 Skill。参考附图「[项目名]」，用 Skill 的组件库重新制作这些页面：[页面与底部导航说明]。
 1. 先逐页列出区域树：区域顺序、字段、操作入口、分割边界（分割线 / 背景切换 / 留白）及范围，把原图已知内容和推导内容分开，发给我确认。
 2. 确认后再选组件，按 references/page-rules.md 的 PR-033 / PR-034 还原结构，不增加原图没有的头像、字段、指标或入口。
@@ -101,7 +101,7 @@
         <div class="ptab-panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><p class="prompt-text">对照移动端 Skill 的 SKILL.md、references/page-rules.md 以及相关组件 rules.md，检查「[文件路径]」。核对组件选型、字号行高、边距、控件尺寸、卡片层级、底部安全区、长文案、滚动和遮挡。先列出问题、依据和影响，不直接修改。</p></div>
         <div class="ptab-panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><p class="prompt-text">刚才对「[页面]」的修改意见是：[意见]。先查 references/page-rules.md 与相关组件 rules.md：已有规则覆盖的，只按规则修改页面，并说明原来哪里没执行到；没有覆盖、且适用于同类场景的，修改页面后新增 PR 编号（写明场景、做法、原因、避免与来源），涉及组件的同步更新组件 rules.md、mapping.json 与基座；只针对这一页的意见不写规则。</p></div>
         <div class="ptab-panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden><p class="prompt-text">读取移动端 Skill，判断「[业务场景]」适合哪些组件。从 references/components/inventory.json 查询，说明变体、尺寸、状态、图标、关键 Token 和交互边界；需要组合页面时查 references/patterns/。先不要写代码。</p></div>
-        <div class="ptab-panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden><p class="prompt-text">运行「[页面路径]」，按移动端 Skill 的生成后自检，实测 375、320、768 逻辑宽度以及[目标设备宽度]。检查溢出、遮挡、热区、安全区、长文案、金融数字与加载 / 空 / 错误状态，触发页面实际支持的交互。汇报实测结果和未验证项。</p></div>
+        <div class="ptab-panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden><p class="prompt-text">运行「[页面路径]」，按移动端 Skill 的生成后自检，响应式页面实测 375、420、320、768 及[目标设备宽度]，固定画幅按原稿和外层窗口分别验收。检查溢出、遮挡、热区、安全区、长文案、金融数字与加载 / 空 / 错误状态，触发页面实际支持的交互。汇报实测结果和未验证项。</p></div>
         <div class="ptab-panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden><p class="prompt-text">读取移动端 Skill，为「[页面 / 功能]」生成原型。先查 references/patterns/page-pattern-metadata.json 与 references/components/inventory.json：
 · 没有匹配的页面模式时，按 references/page-rules.md 用已有组件组合，并说明参考了哪些模式和规则；
 · 没有对应组件时，不自造外观，用最接近的已登记组件表达并标为待确认，在交付报告中写明缺什么、建议补什么。</p></div>

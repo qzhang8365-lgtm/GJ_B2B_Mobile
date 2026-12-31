@@ -11,12 +11,14 @@
   },
   "aiWorkflow": {
     "entry": "SKILL.md",
+    "orderScope": "order 仅供完整页面生成时定位资料。先按 SKILL.md 分流，咨询、局部修复、走查、维护只取对应章节。模式和组件的 pageRules 需合并任务、场景和交付物适用的规则。",
     "order": [
       "references/quick-reference.md",
       "references/patterns/page-pattern-metadata.json",
       "references/page-rules.md",
       "references/components/inventory.json",
       "references/components/<id>/mapping.json",
+      "references/layer-export.md",
       "references/generation-verification.md"
     ],
     "core": {
@@ -26,9 +28,11 @@
       "patterns": "references/patterns/<id>.md",
       "componentIndex": "references/components/inventory.json",
       "componentMappingGuide": "references/components/MAPPING.md",
+      "layerExport": "references/layer-export.md",
       "generationVerification": "references/generation-verification.md"
     },
     "onDemand": {
+      "maintenance": "references/workflows/maintenance.md",
       "component": {
         "mapping": "references/components/<id>/mapping.json",
         "rules": "references/components/<id>/rules.md",
@@ -71,7 +75,7 @@
   },
   "maintenanceScripts": {
     "uiAcceptance": "node scripts/verify-page.cjs --plan plan.json",
-    "verifyPage": "node scripts/verify-page.cjs <页面> [--widths 375,320,768] [--container h5|webview|miniprogram]",
+    "verifyPage": "node scripts/verify-page.cjs <页面> --task delivery --container <h5|webview|miniprogram>（仅新生成的本地 H5 加 --generated，画幅按 generation-verification.md）",
     "buildTokens": "python3 scripts/build-tokens.py",
     "validateTokens": "python3 scripts/validate-tokens.py",
     "syncInventory": "python3 scripts/sync-inventory.py",
